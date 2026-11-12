@@ -103,21 +103,6 @@
               </span>
             </div>
             <div class="table-cell px-1 py-2 grp-now grp-start">
-              <div v-if="row.loading" class="ltp-cell">...</div>
-              <div v-else-if="row.lasttradedprice > 0" class="ltp-cell">
-                <span>{{ $filters.decimal2(row.lasttradedprice) }}</span>
-                <button
-                  class="tooltip"
-                  type="button"
-                  :aria-label="'Use LTP as buy price for ' + row.symbol"
-                  @click="onUseLtp(row.symbol)"
-                >
-                  <i class="font13px material-icons" aria-hidden="true">east</i>
-                  <tooltip Value="Use LTP as buy price" Location="above end" />
-                </button>
-              </div>
-            </div>
-            <div class="table-cell px-1 py-2 grp-now">
               <span class="view">{{ row.holdQty || "-" }}</span>
               <input
                 v-model.number="editHold"
@@ -146,6 +131,21 @@
               />
             </div>
             <div class="table-cell px-1 py-2 grp-now">
+              <div v-if="row.loading" class="ltp-cell">...</div>
+              <div v-else-if="row.lasttradedprice > 0" class="ltp-cell">
+                <button
+                  class="tooltip"
+                  type="button"
+                  :aria-label="'Use LTP as buy price for ' + row.symbol"
+                  @click="onUseLtp(row.symbol)"
+                >
+                  <i class="font13px material-icons" aria-hidden="true">west</i>
+                  <tooltip Value="Use LTP as buy price" Location="above end" />
+                </button>
+                <span>{{ $filters.decimal2(row.lasttradedprice) }}</span>
+              </div>
+            </div>
+            <div class="table-cell px-1 py-2 grp-now">
               <span
                 v-if="row.holdAvg && row.price > 0"
                 class="tooltip"
@@ -163,6 +163,9 @@
               <span v-else>-</span>
             </div>
             <div class="table-cell px-1 py-2 grp-buy grp-start">
+              {{ row.counted ? row.qty : "-" }}
+            </div>
+            <div class="table-cell px-1 py-2 grp-buy">
               <span class="view">
                 {{ row.price ? $filters.decimal2(row.price) : "-" }}
               </span>
@@ -177,9 +180,6 @@
                 @keydown.enter="onSaveRow(row.symbol)"
                 @keydown.esc="editSymbol = null"
               />
-            </div>
-            <div class="table-cell px-1 py-2 grp-buy">
-              {{ row.counted ? row.qty : "-" }}
             </div>
             <div class="table-cell px-1 py-2 grp-buy">
               {{ row.counted ? $filters.decimal2(row.cost) : "-" }}
@@ -262,14 +262,14 @@
             <div class="table-cell"></div>
             <div class="table-cell"></div>
             <div class="table-cell grp-now grp-start"></div>
-            <div class="table-cell grp-now"></div>
             <div class="table-cell px-1 py-2 trade-pnl-cell grp-now">
               <span class="trade-pnl-label">Invested</span>
               <span>{{ $filters.decimal2(result.invested) }}</span>
             </div>
             <div class="table-cell grp-now"></div>
-            <div class="table-cell grp-buy grp-start"></div>
-            <div class="table-cell px-1 py-2 grp-buy">{{ result.totalShares }}</div>
+            <div class="table-cell grp-now"></div>
+            <div class="table-cell px-1 py-2 grp-buy grp-start">{{ result.totalShares }}</div>
+            <div class="table-cell grp-buy"></div>
             <div class="table-cell px-1 py-2 trade-pnl-cell grp-buy">
               <span class="trade-pnl-label">Total</span>
               <span>{{ $filters.decimal2(result.spent) }}</span>
@@ -295,12 +295,12 @@ import { SYMBOL_PATTERN, normalizeSymbol } from "../../common/splitPlan";
 const SORT_STORAGE_KEY = "splitPlanSort";
 
 const COLUMNS = [
-  { key: "ltp", label: "LTP", group: "now", groupLabel: "Now", tip: "Last traded price on NSE", value: (r) => r.lasttradedprice || null },
-  { key: "held", label: "Held", group: "now", tip: "Shares you already own", value: (r) => r.holdQty || null },
+  { key: "held", label: "Held Qty", group: "now", groupLabel: "Now", tip: "Shares you already own", value: (r) => r.holdQty || null },
   { key: "avg", label: "Avg Price", group: "now", tip: "Your average buy price so far", value: (r) => r.holdAvg || null },
+  { key: "ltp", label: "LTP", group: "now", tip: "Last traded price on NSE", value: (r) => r.lasttradedprice || null },
   { key: "pnl", label: "P&L %", group: "now", tip: "Profit or loss on shares held, at Buy Price", value: (r) => (r.holdAvg && r.price > 0 ? r.pnlPercent : null) },
-  { key: "price", label: "Buy Price", group: "buy", groupLabel: "This buy", tip: "Price you plan to buy at. Starts as LTP, edit it for a limit price", value: (r) => r.price || null },
-  { key: "qty", label: "Buy Qty", group: "buy", tip: "New shares to buy with this plan", value: (r) => (r.counted ? r.qty : null) },
+  { key: "qty", label: "Buy Qty", group: "buy", groupLabel: "This buy", tip: "New shares to buy with this plan", value: (r) => (r.counted ? r.qty : null) },
+  { key: "price", label: "Buy Price", group: "buy", tip: "Price you plan to buy at. Starts as LTP, edit it for a limit price", value: (r) => r.price || null },
   { key: "cost", label: "Buy Amount", group: "buy", tip: "Buy Qty x Buy Price", value: (r) => (r.counted ? r.cost : null) },
   { key: "diff", label: "vs Target", group: "buy", tip: "Buy Amount minus this stock share of the plan amount. Negative means under target because only whole shares can be bought", value: (r) => (r.counted ? r.diff : null) },
   { key: "finalQty", label: "Total Qty", group: "after", groupLabel: "After", tip: "Held + Buy Qty", value: (r) => r.finalQty || null },
