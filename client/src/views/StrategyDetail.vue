@@ -63,7 +63,23 @@
               </option>
             </select>
           </div>
-          <div class="strategy-field" v-if="!PropStrategy.ismultiplesymbol">
+          <div class="strategy-field" v-if="PropStrategy.symboltype == 'Equity'">
+            <span class="text-xs block text-gray-500">Stocks</span>
+            <span class="view">
+              {{ isBasket ? "Multiple stocks" : "Single stock" }}
+            </span>
+            <label class="edit basket-toggle">
+              <input
+                type="checkbox"
+                class="mini-checkbox"
+                :checked="isBasket"
+                :disabled="isBasket && basketSymbolCount > 1"
+                @change="onBasketToggle($event)"
+              />
+              <span>Multiple stocks</span>
+            </label>
+          </div>
+          <div class="strategy-field" v-if="!isBasket">
             <label
               class="text-xs block text-gray-500"
               :for="'st-symbol-' + PropStrategy._id"
@@ -180,7 +196,7 @@
             "
             :disabled="!canShowPayoffChart && hideChart"
             @click="onHideChart($event)"
-            v-if="!this.PropStrategy.isarchive"
+            v-if="!this.PropStrategy.isarchive && !isBasket"
           >
             <i class="material-icons" aria-hidden="true">{{
               hideChart ? "show_chart" : "hide_source"
@@ -261,7 +277,8 @@
       </div>
     </div>
     <div class="p-2 sm:p-3">
-      <div class="strategy-body" v-if="!this.PropStrategy.isarchive">
+      <BasketHoldings v-if="isBasket" :PropStrategy="PropStrategy" />
+      <div class="strategy-body" v-else-if="!this.PropStrategy.isarchive">
         <div class="strategy-trades" :class="{ 'with-chart': !hideChart }">
           <TradeList
             :PropStrategy="PropStrategy"
@@ -313,7 +330,7 @@
           </div>
         </div>
       </div>
-      <div class="grid" v-if="this.PropStrategy.isarchive">
+      <div class="grid" v-else>
         <TradeList
           :PropStrategy="PropStrategy"
           :PropSelectedTraded="SelectedTraded"
@@ -327,12 +344,13 @@
 import { inject } from "vue";
 import { mapActions, mapGetters } from "vuex";
 import TradeList from "./TradeList";
+import BasketHoldings from "./basket/BasketHoldings.vue";
 import myMixins from "../shared/chart";
 import { confirmDelete } from "../shared/confirmDialog";
 
 export default {
   name: "StrategyDetail",
-  components: { TradeList },
+  components: { TradeList, BasketHoldings },
 
   computed: {
     ...mapGetters({
@@ -356,6 +374,22 @@ export default {
       return this.Symbols.filter(
         (x) => (x.symboltype || "").toLowerCase() === type
       );
+    },
+    isBasket: function () {
+      return (
+        this.PropStrategy.symboltype == "Equity" &&
+        !!this.PropStrategy.ismultiplesymbol
+      );
+    },
+    basketSymbolCount: function () {
+      const symbols = new Set();
+      (this.PropStrategy.trades || []).forEach((t) => {
+        const s = String(t.symbol || "").trim().toUpperCase();
+        if (s) {
+          symbols.add(s);
+        }
+      });
+      return symbols.size;
     },
     canShowPayoffChart: function () {
       return this.hasDerivative(this.PropStrategy);
@@ -426,6 +460,30 @@ export default {
       }
       this.EditStrategy(this.PropStrategy);
       this.GenerateChart(this.PropStrategy);
+    },
+    onBasketToggle: function (event) {
+      const on = event.target.checked;
+      const strategy = this.PropStrategy;
+      if (on) {
+        const symbol = String(strategy.symbol || "").trim().toUpperCase();
+        (strategy.trades || []).forEach((t) => {
+          if (!t.symbol && symbol) {
+            t.symbol = symbol;
+          }
+        });
+        strategy.ismultiplesymbol = true;
+        strategy.symbol = "";
+        strategy.hidechart = this.hideChart = true;
+      } else {
+        if (this.basketSymbolCount > 1) {
+          event.target.checked = true;
+          return;
+        }
+        const only = (strategy.trades || []).find((t) => t.symbol);
+        strategy.ismultiplesymbol = false;
+        strategy.symbol = only ? String(only.symbol).trim().toUpperCase() : "";
+      }
+      this.EditStrategy(strategy);
     },
     onDeleteStrategy: async function () {
       const name = this.PropStrategy?.name || "this strategy";
@@ -581,6 +639,13 @@ export default {
 
 .isStrategyEdit .view {
   display: none;
+}
+
+.basket-toggle {
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  min-height: 2rem;
 }
 
 .isStrategyEdit .dropdown.view {
