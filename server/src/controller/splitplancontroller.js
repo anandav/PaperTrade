@@ -3,8 +3,8 @@ const splitplancontroller = express.Router();
 const SplitPlan = require("../models/splitplan");
 const commonUtility = require("../models/commonUtility");
 const ApiError = require("../common/ApiError");
-const logger = require("../common/logs");
 const { SYMBOL_PATTERN, normalizeSymbol, positiveOrZero, splitPlanMaxItems } = require("../common/symbols");
+const { getEquityQuotes } = require("../common/equityQuotes");
 
 const activeFilter = commonUtility.activeFilter;
 const ALLOCATION_MODES = ["equal", "profit_desc", "profit_asc"];
@@ -111,24 +111,6 @@ splitplancontroller.post("/delete", async (req, res) => {
   res.json({ plans: await listPlans(req.user._id) });
 });
 
-async function fetchQuote(nse, symbol) {
-  try {
-    const data = await nse.GetEquitiyDetail(symbol);
-    const lastPrice = data && data.priceInfo ? Number(data.priceInfo.lastPrice) : NaN;
-    if (!Number.isFinite(lastPrice) || lastPrice <= 0) {
-      return { symbol, lastPrice: null, error: "No NSE price found for this symbol." };
-    }
-    return {
-      symbol,
-      lastPrice,
-      companyName: (data.info && data.info.companyName) || "",
-    };
-  } catch (err) {
-    logger.warn("Split plan quote failed", { symbol, message: err && err.message });
-    return { symbol, lastPrice: null, error: "Could not reach NSE for this symbol." };
-  }
-}
-
 splitplancontroller.post("/quotes", async (req, res) => {
   if (!(global.appConfig && global.appConfig.enableDataApi)) {
     throw new ApiError(503, "Live prices are turned off on this server. Enter prices by hand.");
@@ -144,12 +126,7 @@ splitplancontroller.post("/quotes", async (req, res) => {
     throw new ApiError(400, `Ask for at most ${MAX_QUOTES} symbols at a time.`);
   }
 
-  const nse = require("../dataprovidercontroller/nse");
-  const quotes = [];
-  for (let i = 0; i < symbols.length; i += QUOTE_BATCH) {
-    const batch = symbols.slice(i, i + QUOTE_BATCH);
-    quotes.push(...(await Promise.all(batch.map((s) => fetchQuote(nse, s)))));
-  }
+  const quotes = await getEquityQuotes(symbols, { concurrency: QUOTE_BATCH });
   res.json({ quotes, fetchedon: new Date() });
 });
 

@@ -1,5 +1,6 @@
 const SYMBOL_PATTERN = /^[A-Z0-9&_.-]{1,20}$/;
 const DEFAULT_SPLITPLAN_MAX_ITEMS = 32;
+const DEFAULT_BASKET_MAX_SYMBOLS = 200;
 
 function normalizeSymbol(value) {
   return String(value || "")
@@ -20,4 +21,9 @@ function splitPlanMaxItems() {
   return Number.isInteger(n) && n > 0 ? n : DEFAULT_SPLITPLAN_MAX_ITEMS;
 }
 
-module.exports = { SYMBOL_PATTERN, normalizeSymbol, positiveOrZero, splitPlanMaxItems };
+function basketMaxSymbols() {
+  const n = Number(global.appConfig && global.appConfig.basketMaxSymbols);
+  return Number.isInteger(n) && n > 0 ? n : DEFAULT_BASKET_MAX_SYMBOLS;
+}
+
+module.exports = { SYMBOL_PATTERN, normalizeSymbol, positiveOrZero, splitPlanMaxItems, basketMaxSymbols };

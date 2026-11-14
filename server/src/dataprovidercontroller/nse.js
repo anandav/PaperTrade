@@ -2,6 +2,8 @@ const axios = require("axios").default;
 const jmespath = require("jmespath");
 const logger = require("../common/logs");
 const ttlCache = require("../common/ttlCache");
+const { SYMBOL_PATTERN, normalizeSymbol, basketMaxSymbols } = require("../common/symbols");
+const { getEquityQuotes } = require("../common/equityQuotes");
 
 let currencyFutList = null;
 let equityFutList = null;
@@ -144,8 +146,11 @@ module.exports = {
       }
       return result;
     } else {
-      let symbol = this.resolveSymbol(startegy);
       let symboltype = (startegy.symboltype || "").toLowerCase().trim();
+      if (symboltype == "equity" && startegy.ismultiplesymbol) {
+        return this.refreshBasket(startegy, action);
+      }
+      let symbol = this.resolveSymbol(startegy);
       let allTradeType = this.getTradeTypes(startegy) || [];
       let hasEquity =
         allTradeType.includes("Equity") || allTradeType.includes("Stock");
@@ -204,7 +209,11 @@ module.exports = {
       if (symboltype == "indices") {
         let nseData = null;
         if (hasFutures) {
-          await this.GetIndicesFutures(symbol);
+          const futuresData = await this.GetIndicesFutures(symbol);
+          const quote = this.bindIndexFutureData(startegy, futuresData, action, symbol);
+          if (!quote && ["updateltp", "updateexit", "updateall"].includes(action)) {
+            startegy.quoteError = `Could not refresh ${symbol} futures for expiry ${startegy.expiry || "not set"}. Existing prices were kept.`;
+          }
         }
         if (hasOptions) {
           nseData = await this.GetIndicesOptionChain(
@@ -416,8 +425,9 @@ module.exports = {
     return this.getData(url);
   },
   GetIndicesFutures: async function (indices) {
-    const url = this.buildNseUrl(global.appConfig.nseIndicesFuturesApi, indices);
-    return this.getData(url);
+    const symbol = encodeURIComponent(indices);
+    const url = `https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=${symbol}`;
+    return this.getData(url, { warmPath: `/get-quotes/derivatives?symbol=${symbol}` });
   },
   GetIndicesOptionChain: async function (indices, date) {
     const base = this.buildNseUrl(
@@ -458,6 +468,31 @@ module.exports = {
     );
     return this.getData(url);
   },
+  bindIndexFutureData(startegy, inputData, action, symbol) {
+    const expiry = /^\d{4}-\d{2}-\d{2}$/.test(startegy.expiry || "")
+      ? this.formatDate(startegy.expiry)
+      : null;
+    const quote = expiry && Array.isArray(inputData?.data)
+      ? inputData.data.find((item) =>
+          item.instrumentType === "FUTIDX" &&
+          String(item.underlying || "").toUpperCase() === symbol.toUpperCase() &&
+          String(item.expiryDate || "").toLowerCase() === expiry.toLowerCase() &&
+          item.lastPrice != null && Number.isFinite(Number(item.lastPrice)) && Number(item.lastPrice) > 0
+        )
+      : null;
+    if (!quote) return false;
+    const price = Number(quote.lastPrice);
+    startegy.trades.forEach((trade) => {
+      if (trade.tradetype !== "Future") return;
+      if (action === "updateltp" || action === "updateexit" || action === "updateall") {
+        trade.lasttradedprice = price;
+        if (action === "updateall" || (action === "updateexit" && trade.isexit)) {
+          trade.price = price;
+        }
+      }
+    });
+    return true;
+  },
   bindEquityData(startegy, inputData, action) {
     if (!inputData) {
       logger.warn("bindEquityData skipped: no NSE payload");
@@ -482,6 +517,74 @@ module.exports = {
           tradeId: trade._id,
           tradetype: trade.tradetype,
         });
+      }
+    });
+    return startegy;
+  },
+  refreshBasket: async function (startegy, action) {
+    const trades = Array.isArray(startegy?.trades) ? startegy.trades : [];
+    const symbols = [];
+    const seen = new Set();
+    const invalid = [];
+    trades.forEach((trade) => {
+      const symbol = normalizeSymbol(trade.symbol);
+      if (!symbol || seen.has(symbol)) {
+        return;
+      }
+      seen.add(symbol);
+      if (SYMBOL_PATTERN.test(symbol)) {
+        symbols.push(symbol);
+      } else {
+        invalid.push(symbol);
+      }
+    });
+    const limit = basketMaxSymbols();
+    logger.info("NSE basket quote request", {
+      action,
+      strategyId: startegy?._id,
+      strategyName: startegy?.name,
+      tradeCount: trades.length,
+      symbolCount: symbols.length,
+    });
+    if (!symbols.length) {
+      startegy.quoteError = "Add stocks to this basket before refreshing prices.";
+      return startegy;
+    }
+    if (symbols.length > limit) {
+      startegy.quoteError = `This basket has ${symbols.length} stocks. Prices refresh for at most ${limit} at a time.`;
+      return startegy;
+    }
+    const quotes = await getEquityQuotes(symbols);
+    const priceMap = {};
+    const missing = [...invalid];
+    quotes.forEach((q) => {
+      if (q.lastPrice) {
+        priceMap[q.symbol] = q.lastPrice;
+      } else {
+        missing.push(q.symbol);
+      }
+    });
+    startegy = this.bindBasketEquityData(startegy, priceMap, action);
+    if (missing.length) {
+      startegy.quoteError = `No NSE price for ${missing.length} of ${symbols.length + invalid.length} stocks: ${missing.join(", ")}. Their existing prices were kept.`;
+    }
+    return startegy;
+  },
+  bindBasketEquityData(startegy, priceMap, action) {
+    startegy.trades.forEach((trade) => {
+      const lastPrice = priceMap[normalizeSymbol(trade.symbol)];
+      if (!lastPrice) {
+        return;
+      }
+      if (action == "updateltp") {
+        trade.lasttradedprice = lastPrice;
+      } else if (action == "updateexit") {
+        trade.lasttradedprice = lastPrice;
+        if (trade.isexit) {
+          trade.price = lastPrice;
+        }
+      } else if (action == "updateall") {
+        trade.price = trade.lasttradedprice = lastPrice;
       }
     });
     return startegy;
@@ -523,6 +626,7 @@ module.exports = {
       return startegy;
     }
     startegy.trades.forEach((trade) => {
+      if (trade.tradetype !== "Call" && trade.tradetype !== "Put") return;
       logger.debug("bindOptionData", {
         expiryRaw: startegy.expiry,
         expiryFormatted: this.formatDate(startegy.expiry),
