@@ -66,9 +66,10 @@ export default {
                 action
             };
             let url = `${apiUrl}data/`;
-            axios.post(url, postData).then(function (res) {
+            return axios.post(url, postData).then(function (res) {
                 if (res.status == 200) {
-                    dispatch("strategyModule/AddStrategyFromDataModule", res.data, { root: true });
+                    const { quoteError, ...updatedStrategy } = res.data;
+                    return dispatch("strategyModule/EditStrategy", updatedStrategy, { root: true }).then(() => quoteError);
                 }
             });
         },
