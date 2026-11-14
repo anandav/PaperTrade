@@ -1,5 +1,7 @@
 const EPSILON = 1e-9;
 
+export const BASKET_MAX_SYMBOLS = 200;
+
 function num(value) {
   const n = Number(value);
   return Number.isFinite(n) ? n : 0;

@@ -1,6 +1,6 @@
 <template>
   <div class="basket">
-    <div class="basket-summary" role="group" aria-label="Basket totals">
+    <div class="basket-summary border-b border-gray-300 dark:border-gray-600" role="group" aria-label="Basket totals">
       <div class="sum-cell">
         <span class="sum-label">Stocks</span>
         <span class="sum-value">{{ totals.openStocks }} open / {{ holdings.length }}</span>
@@ -62,9 +62,18 @@
           aria-label="Buy price, leave empty to use the last price"
           placeholder="Price (LTP)"
         />
-        <button class="btn btn-text" type="submit" :disabled="busy">
+        <button class="btn btn-text dark:text-orange-400" type="submit" :disabled="busy">
           <i class="material-icons" aria-hidden="true">add</i>
           <span>Add stock</span>
+        </button>
+        <button
+          class="btn btn-text dark:text-orange-400"
+          type="button"
+          :aria-expanded="showAddPanel ? 'true' : 'false'"
+          @click="showAddPanel = !showAddPanel"
+        >
+          <i class="material-icons" aria-hidden="true">library_add</i>
+          <span>Add many</span>
         </button>
       </form>
       <div class="toolbar-right">
@@ -97,10 +106,17 @@
         </button>
       </div>
     </div>
+    <BasketAddPanel
+      v-if="showAddPanel && !readonly"
+      :PropStrategy="PropStrategy"
+      :Holdings="holdings"
+      @close="showAddPanel = false"
+      @added="onBulkAdded"
+    />
     <p
       v-if="message"
       class="basket-message"
-      :class="{ 'is-error': messageIsError }"
+      :class="messageIsError ? 'text-red-700 dark:text-red-400' : 'text-gray-700 dark:text-gray-300'"
       role="status"
     >
       {{ message }}
@@ -110,7 +126,7 @@
     </p>
 
     <div class="basket-empty" v-if="!holdings.length">
-      No stocks yet. Add an NSE symbol above to start this basket.
+      No stocks yet. Add one NSE symbol above, or use Add many to paste a list or split an amount.
     </div>
 
     <div class="basket-scroll" v-else>
@@ -151,7 +167,7 @@
         </thead>
         <tbody v-for="row in visibleRows" :key="row.symbol">
           <tr
-            class="holding-row text-right"
+            class="holding-row text-right border-t border-gray-300 dark:border-gray-600"
             :class="{ 'is-closed': !row.isOpen, 'is-excluded': isExcluded(row.symbol) }"
           >
             <td class="text-left">
@@ -230,7 +246,7 @@
           <tr v-if="expanded === row.symbol" class="detail-row">
             <td></td>
             <td colspan="9">
-              <table class="detail-table w-full text-xs">
+              <table class="detail-table w-full text-xs border-l-2 border-yellow-500">
                 <thead>
                   <tr class="text-right">
                     <th class="text-left">Side</th>
@@ -245,14 +261,14 @@
                   <tr v-for="trade in row.trades" :key="trade._id" class="text-right">
                     <template v-if="editTradeId === trade._id">
                       <td class="text-left">
-                        <select class="detail-input" v-model="draft.buyorsell" aria-label="Buy or Sell">
+                        <select class="detail-input bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600" v-model="draft.buyorsell" aria-label="Buy or Sell">
                           <option value="Buy">Buy</option>
                           <option value="Sell">Sell</option>
                         </select>
                       </td>
                       <td>
                         <input
-                          class="detail-input"
+                          class="detail-input border border-gray-300 dark:border-gray-600 bg-transparent"
                           type="number"
                           min="1"
                           step="1"
@@ -263,7 +279,7 @@
                       </td>
                       <td>
                         <input
-                          class="detail-input"
+                          class="detail-input border border-gray-300 dark:border-gray-600 bg-transparent"
                           type="number"
                           min="0"
                           step="0.05"
@@ -274,7 +290,7 @@
                       </td>
                       <td>{{ $filters.decimal2(trade.lasttradedprice) }}</td>
                       <td class="text-left">
-                        <input class="detail-input detail-note" v-model="draft.note" aria-label="Note" />
+                        <input class="detail-input detail-note border border-gray-300 dark:border-gray-600 bg-transparent" v-model="draft.note" aria-label="Note" />
                       </td>
                       <td>
                         <div class="row-actions">
@@ -341,6 +357,7 @@ import {
 } from "../../common/basket";
 import { normalizeSymbol, SYMBOL_PATTERN } from "../../common/splitPlan";
 import { confirmDelete, openConfirmDialog } from "../../shared/confirmDialog";
+import BasketAddPanel from "./BasketAddPanel.vue";
 
 const moneyFormat = new Intl.NumberFormat("en-IN", {
   minimumFractionDigits: 2,
@@ -349,6 +366,7 @@ const moneyFormat = new Intl.NumberFormat("en-IN", {
 
 export default {
   name: "BasketHoldings",
+  components: { BasketAddPanel },
   props: {
     PropStrategy: { type: Object, required: true },
   },
@@ -365,6 +383,7 @@ export default {
       addQty: 1,
       addPrice: "",
       busy: false,
+      showAddPanel: false,
       message: "",
       messageIsError: false,
       refreshedOn: "",
@@ -436,6 +455,10 @@ export default {
       this.excluded = this.isExcluded(symbol)
         ? this.excluded.filter((s) => s !== symbol)
         : [...this.excluded, symbol];
+    },
+    onBulkAdded(text) {
+      this.showAddPanel = false;
+      this.setMessage(text, false);
     },
     onToggleAll(checked) {
       this.excluded = checked ? [] : this.holdings.map((row) => row.symbol);
@@ -680,11 +703,6 @@ export default {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem 1rem;
   padding: 0.5rem 0.25rem;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-:global(.dark) .basket-summary {
-  border-color: #374151;
 }
 
 .sum-cell {
@@ -723,19 +741,6 @@ export default {
 .basket-message {
   margin: 0;
   font-size: 0.8125rem;
-  color: #374151;
-}
-
-:global(.dark) .basket-message {
-  color: #d1d5db;
-}
-
-.basket-message.is-error {
-  color: #b91c1c;
-}
-
-:global(.dark) .basket-message.is-error {
-  color: #f87171;
 }
 
 .basket-toolbar {
@@ -805,14 +810,6 @@ export default {
 .basket-table thead th {
   font-weight: 500;
   white-space: nowrap;
-}
-
-.holding-row {
-  border-top: 1px solid #e5e7eb;
-}
-
-:global(.dark) .holding-row {
-  border-color: #374151;
 }
 
 .holding-row.is-closed {
@@ -886,10 +883,6 @@ export default {
   padding-bottom: 0.6rem;
 }
 
-.detail-table {
-  border-left: 2px solid #f59e0b;
-}
-
 .detail-table th {
   font-weight: 500;
   color: #6b7280;
@@ -900,9 +893,7 @@ export default {
   width: 5rem;
   height: 1.8rem;
   padding: 0.15rem 0.35rem;
-  border: 1px solid #d1d5db;
   border-radius: 0.375rem;
-  background: transparent;
   color: inherit;
   text-align: right;
 }
@@ -910,11 +901,6 @@ export default {
 .detail-note {
   width: 9rem;
   text-align: left;
-}
-
-:global(.dark) .detail-input {
-  border-color: #4b5563;
-  background-color: #1f2937;
 }
 
 @media (min-width: 768px) {

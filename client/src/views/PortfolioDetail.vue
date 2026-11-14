@@ -189,7 +189,7 @@
     <import-dialog
       :open="importOpen"
       :title="getLableConst.importTrades"
-      hint="Upload the positions or holdings export from your broker. Each underlying becomes one strategy in this portfolio. Nothing is saved until you review and import."
+      hint="Upload the positions or holdings export from your broker. Each underlying becomes one strategy in this portfolio, or you can combine all stock holdings into one basket. Nothing is saved until you review and import."
       :confirm-label="importConfirmLabel"
       :can-confirm="importSelected.length > 0"
       :extract="onImportExtract"
@@ -200,6 +200,23 @@
         <p v-if="!result.strategies.length" class="import-empty">
           No positions were found in this document.
         </p>
+        <div v-if="importEquityTotal >= 2" class="import-basket">
+          <label class="import-basket-toggle">
+            <input type="checkbox" class="mini-checkbox" v-model="importCombine" />
+            <span>
+              Combine {{ importEquityTotal }} stock holdings (plain equity only) into one basket strategy
+            </span>
+          </label>
+          <label v-if="importCombine" class="import-basket-name" for="imp-basket-name">
+            <span class="text-gray-500">Basket name</span>
+            <input
+              id="imp-basket-name"
+              class="normal-edit"
+              v-model="importBasketName"
+              placeholder="Imported holdings"
+            />
+          </label>
+        </div>
         <div
           v-for="(strategy, sIndex) in result.strategies"
           :key="strategy.symbol + strategy.symboltype"
@@ -295,6 +312,15 @@ import StrategyDetail from "./StrategyDetail.vue";
 import myMixins from "../shared/chart";
 import { confirmDelete } from "../shared/confirmDialog";
 import ImportDialog from "../components/ui/ImportDialog.vue";
+
+function isStockHolding(strategy) {
+  return (
+    strategy.symboltype == "Equity" &&
+    Array.isArray(strategy.trades) &&
+    strategy.trades.length > 0 &&
+    strategy.trades.every((t) => t.tradetype == "Equity")
+  );
+}
 export default {
   name: "PortfolioDetail",
   components: {
@@ -312,8 +338,44 @@ export default {
         ? this.importResult.strategies.filter((s) => s.include)
         : [];
     },
+    importEquityTotal: function () {
+      return this.importResult
+        ? this.importResult.strategies.filter((s) => isStockHolding(s)).length
+        : 0;
+    },
+    importBasketActive: function () {
+      return (
+        this.importCombine &&
+        this.importSelected.filter((s) => isStockHolding(s)).length >= 2
+      );
+    },
+    importPlanned: function () {
+      if (!this.importBasketActive) {
+        return this.importSelected;
+      }
+      const equity = this.importSelected.filter((s) => isStockHolding(s));
+      const others = this.importSelected.filter((s) => !isStockHolding(s));
+      let order = 0;
+      const basket = {
+        name: (this.importBasketName || "").trim() || "Imported holdings",
+        symbol: "",
+        symboltype: "Equity",
+        ismultiplesymbol: true,
+        lotsize: 1,
+        strikepricestep: equity[0].strikepricestep,
+        hidechart: true,
+        trades: equity.flatMap((strategy) =>
+          strategy.trades.map((trade) => ({
+            ...trade,
+            symbol: trade.symbol || strategy.symbol,
+            order: order++,
+          }))
+        ),
+      };
+      return [basket, ...others];
+    },
     importConfirmLabel: function () {
-      const n = this.importSelected.length;
+      const n = this.importPlanned.length;
       return `Import ${n} ${n === 1 ? "strategy" : "strategies"}`;
     },
     TotalPortfolioAmount: {
@@ -383,7 +445,10 @@ export default {
       });
     },
     onImportConfirm: async function () {
-      const strategies = this.importSelected.map((strategy) => {
+      const basketStocks = this.importBasketActive
+        ? this.importSelected.filter((s) => isStockHolding(s)).length
+        : 0;
+      const strategies = this.importPlanned.map((strategy) => {
         const clean = { ...strategy };
         delete clean.include;
         return clean;
@@ -400,6 +465,9 @@ export default {
         );
       }
       this.importMessage = `Imported ${saved} ${saved === 1 ? "strategy" : "strategies"} with ${trades} ${trades === 1 ? "trade" : "trades"}.`;
+      if (basketStocks) {
+        this.importMessage += ` ${basketStocks} stocks were combined into one basket.`;
+      }
     },
     onOpenImport: function () {
       this.importMessage = "";
@@ -408,6 +476,8 @@ export default {
     onImportClose: function () {
       this.importOpen = false;
       this.importResult = null;
+      this.importCombine = true;
+      this.importBasketName = "Imported holdings";
     },
     onAddNewStrategy: function () {
       if (!this.Portfolio?._id) {
@@ -460,6 +530,8 @@ export default {
       editPortfolio: null,
       importOpen: false,
       importResult: null,
+      importCombine: true,
+      importBasketName: "Imported holdings",
       importMessage: "",
     };
   },
@@ -471,6 +543,23 @@ export default {
 </script>
 
 <style scoped>
+.import-basket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #f59e0b;
+  border-radius: 0.375rem;
+}
+.import-basket-toggle,
+.import-basket-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+}
 .import-empty {
   margin: 0.5rem 0;
   color: #6b7280;
