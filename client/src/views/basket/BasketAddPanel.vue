@@ -216,6 +216,7 @@ function newItem(symbol, fields) {
     included: true,
     loading: false,
     error: "",
+    note: "",
     ...fields,
   };
 }
@@ -426,28 +427,40 @@ export default {
       this.symbolText = "";
       await this.loadEntries(valid.map((symbol) => ({ symbol })), invalid);
     },
-    async onPickPlan(event) {
+    onPickPlan(event) {
       const plan = this.Plans.find((p) => p._id === event.target.value);
       event.target.value = "";
       if (!plan || !(plan.items || []).length) {
         return;
       }
-      if (plan.amount > 0) {
-        this.amount = plan.amount;
-        this.allocationMode = plan.allocationmode || "equal";
-        this.useLeftover = plan.useleftover !== false;
-        this.mode = "split";
-      }
-      await this.loadEntries(
-        plan.items.map((item) => ({
-          symbol: item.symbol,
+      const result = computeSplit(plan.amount, plan.items, plan.useleftover, plan.allocationmode);
+      const rows = result.rows.filter((row) => row.finalQty > 0);
+      const skipped = result.rows.length - rows.length;
+      const { added, overCap } = this.addSymbols(
+        rows.map((row) => ({
+          symbol: row.symbol,
           fields: {
-            price: item.price || 0,
-            lasttradedprice: item.lasttradedprice || 0,
-            included: item.included !== false,
+            price: row.finalAvg || Number(row.price) || 0,
+            lasttradedprice: Number(row.lasttradedprice) || 0,
+            qty: row.finalQty,
+            note: "Split plan copy",
           },
         }))
       );
+      this.mode = "manual";
+      const notes = [];
+      if (added.length) {
+        notes.push(`Copied ${added.length} ${added.length === 1 ? "stock" : "stocks"} from ${plan.name || "the plan"} with Total Qty at New Avg.`);
+      } else {
+        notes.push("Those stocks are already in the list.");
+      }
+      if (skipped) {
+        notes.push(`${skipped} with no held or buy quantity ${skipped === 1 ? "was" : "were"} skipped.`);
+      }
+      if (overCap.length) {
+        notes.push(`A basket holds at most ${BASKET_MAX_SYMBOLS} stocks, so ${overCap.length} were left out.`);
+      }
+      this.setMessage(notes.join(" "), overCap.length > 0);
     },
     onToggleAll(checked) {
       this.items.forEach((item) => {
@@ -475,7 +488,7 @@ export default {
         quantity: row.buyQty,
         price: row.price,
         lasttradedprice: row.lasttradedprice || 0,
-        note: this.mode === "split" ? "Basket split" : "Basket add",
+        note: row.note || (this.mode === "split" ? "Basket split" : "Basket add"),
         order: order++,
       }));
       this.saving = true;
