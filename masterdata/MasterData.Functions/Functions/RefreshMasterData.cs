@@ -9,11 +9,11 @@ namespace MasterData.Functions.Functions;
 public sealed class RefreshMasterData(MasterDataRefresher refresher, ILogger<RefreshMasterData> logger)
 {
     [Function("RefreshMasterData")]
-    public async Task RunNightly([TimerTrigger("0 30 18 * * *")] TimerInfo timer, CancellationToken cancellationToken)
+    public async Task RunWeekly([TimerTrigger("0 30 18 * * 4")] TimerInfo timer, CancellationToken cancellationToken)
     {
         if (timer.IsPastDue)
         {
-            logger.LogWarning("Nightly master data refresh is running late");
+            logger.LogWarning("Weekly master data refresh is running late");
         }
         await refresher.RunAsync("timer", cancellationToken);
     }
