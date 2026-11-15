@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "MASTERDATA_DBCONNECTIONSTRING": "mongodb://<account>:<key>@<account>.mongo.cosmos.azure.com:10255/?ssl=true&replicaSet=globaldb&retrywrites=false&maxIdleTimeMS=120000&appName=@<account>@",
+    "MASTERDATA_DBNAME": "papertrade_master",
+    "NSE_INDICES_LIST_API": "https://www.nseindia.com/api/allIndices",
+    "NSE_EQUITIES_FUTURES_LIST_API": "https://www.nseindia.com/api/master-quote",
+    "NSE_CURRENCY_FUTURES_LIST_API2": "https://www.nseindia.com/api/refrates?index=currencyspotrates",
+    "NSE_MKT_LOTS": "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv",
+    "NSE_EQUITY_LIST_CSV": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  }
+}

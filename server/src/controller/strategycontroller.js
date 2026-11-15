@@ -63,8 +63,10 @@ strategycontoller.post("/save", async (req, res) => {
       modifiedon: new Date(),
     };
 
-    if (trades) {
-      _data.trades = trades;
+    if (Array.isArray(trades)) {
+      _data.trades = trades.map((trade) =>
+        trade && trade._id ? trade : { ...trade, _id: new mongoose.Types.ObjectId() }
+      );
     }
 
     if (_id) {

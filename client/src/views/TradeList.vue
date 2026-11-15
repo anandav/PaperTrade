@@ -464,7 +464,7 @@ export default {
     },
     onGetLiveData: function (action) {
       const symbol = (this.PropStrategy?.symbol || "").toString().trim();
-      if (!symbol) {
+      if (!symbol && !this.PropStrategy?.ismultiplesymbol) {
         window.alert(
           "Set a Symbol on this strategy before refreshing prices."
         );
@@ -474,8 +474,11 @@ export default {
         portfolio: this.Portfolio,
         strategy: this.PropStrategy,
         action: action,
-      }).then(() => {
+      }).then((quoteError) => {
+        if (quoteError) window.alert(quoteError);
         this.refreshPayoffChart();
+      }).catch(() => {
+        window.alert("Could not refresh prices. Please try again.");
       });
     },
     onInlineEditTrade: function (trade) {

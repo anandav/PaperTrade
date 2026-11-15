@@ -130,12 +130,18 @@ const strategyModule = {
                 }
             })
 
-            if (DestinationStrategy && SourceStrategy.symbol == DestinationStrategy.symbol
+            const intoBasket = DestinationStrategy && DestinationStrategy.ismultiplesymbol
+                && DestinationStrategy.symboltype == "Equity" && SourceStrategy.symboltype == "Equity";
+            if (DestinationStrategy && (intoBasket || (SourceStrategy.symbol == DestinationStrategy.symbol
                 && SourceStrategy.lotsize == DestinationStrategy.lotsize
-                && SourceStrategy.strikepricestep == DestinationStrategy.strikepricestep) {
+                && SourceStrategy.strikepricestep == DestinationStrategy.strikepricestep))) {
 
-
-                SourceStrategy.trades.forEach(x => { x._id = undefined; });
+                SourceStrategy.trades.forEach(x => {
+                    x._id = undefined;
+                    if (intoBasket && !x.symbol) {
+                        x.symbol = SourceStrategy.symbol;
+                    }
+                });
                 DestinationStrategy.trades = [...DestinationStrategy.trades, ...SourceStrategy.trades];
                 return axios.post(apiUrl + "strategy/save", DestinationStrategy).then(function () {
                     return axios.post(apiUrl + "strategy/delete", SourceStrategy).then(function (res2) {

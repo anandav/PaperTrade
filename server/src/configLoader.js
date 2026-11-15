@@ -42,6 +42,9 @@ class ConfigLoader {
       'AUTHPROVIDER': 'authProvider',
       'CACHEDURATION': 'cacheDuration',
       'SPLITPLANMAXITEMS': 'splitPlanMaxItems',
+      'BASKETMAXSYMBOLS': 'basketMaxSymbols',
+      'MASTERDATADBCONNECTIONSTRING': 'masterDataDbConnectionString',
+      'MASTERDATADBNAME': 'masterDataDbName',
       'ENABLEDOCIMPORT': 'enableDocImport',
       'ENABLEDOCINTEL': 'enableDocIntel',
       'AZUREOPENAIENDPOINT': 'azureOpenAIEndpoint',
@@ -108,6 +111,7 @@ class ConfigLoader {
     this.config.authProvider = String(this.config.authProvider || 'b2c').toLowerCase();
     this.config.cacheDuration = parseInt(this.config.cacheDuration || '60', 10);
     this.config.splitPlanMaxItems = parseInt(this.config.splitPlanMaxItems || '32', 10);
+    this.config.basketMaxSymbols = parseInt(this.config.basketMaxSymbols || '200', 10);
     this.config.enableDocImport = String(this.config.enableDocImport || 'false').toLowerCase() === 'true';
     this.config.enableDocIntel = String(this.config.enableDocIntel || 'false').toLowerCase() === 'true';
     this.config.azureOpenAIDeployment = this.config.azureOpenAIDeployment || 'gpt-5.4-mini';
@@ -128,6 +132,9 @@ class ConfigLoader {
       clientUri: process.env.CLIENT_URI || 'http://localhost:8080',
       cacheDuration: parseInt(process.env.CACHE_DURATION || '60', 10),
       splitPlanMaxItems: parseInt(process.env.SPLITPLAN_MAX_ITEMS || '32', 10),
+      basketMaxSymbols: parseInt(process.env.BASKET_MAX_SYMBOLS || '200', 10),
+      masterDataDbConnectionString: process.env.MASTERDATA_DBCONNECTIONSTRING,
+      masterDataDbName: process.env.MASTERDATA_DBNAME || 'papertrade_master',
       enableDocImport: String(process.env.ENABLE_DOCIMPORT || 'false').toLowerCase() === 'true',
       enableDocIntel: String(process.env.ENABLE_DOCINTEL || 'false').toLowerCase() === 'true',
       azureOpenAIEndpoint: process.env.AZURE_OPENAI_ENDPOINT,

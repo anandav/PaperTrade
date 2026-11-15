@@ -1,0 +1,40 @@
+name: Deploy Master Data Function App
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'masterdata/**'
+      - '.github/workflows/deploy-masterdata.yml'
+  workflow_dispatch:
+
+env:
+  FUNCTION_APP_NAME: func-papertrade-masterdata
+  PROJECT_PATH: masterdata/MasterData.Functions
+  PUBLISH_DIR: masterdata/publish
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Publish
+      run: dotnet publish ${{ env.PROJECT_PATH }} -c Release -o ${{ env.PUBLISH_DIR }}
+
+    - name: Log in to Azure
+      uses: azure/login@v2
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS_SERVICE }}
+
+    - name: Deploy to Azure Functions
+      uses: Azure/functions-action@v1
+      with:
+        app-name: ${{ env.FUNCTION_APP_NAME }}
+        package: ${{ env.PUBLISH_DIR }}
