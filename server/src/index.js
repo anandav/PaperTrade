@@ -27,6 +27,7 @@ const logger = require("./common/logs");
 const ApiError = require('./common/ApiError');
 const errorHandler = require('./middleware/errorHandler');
 const ConfigLoader = require('./configLoader');
+const masterData = require('./common/masterData');
 
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger.json');
@@ -111,6 +112,7 @@ async function startServer() {
         if (conn_string) {
             await mongoose.connect(conn_string);
             logger.info("MongoDB connected");
+            masterData.start();
         } else {
             logger.error("Empty connection string!");
             throw new Error("Database connection string not provided");
