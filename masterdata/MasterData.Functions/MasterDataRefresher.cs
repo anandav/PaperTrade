@@ -29,7 +29,14 @@ public sealed class MasterDataRefresher(Sources sources, MasterDataStore store, 
             }
             run.FinishedOn = DateTime.UtcNow;
             run.Ok = run.Results.All(r => r.Ok);
-            await store.SaveRunAsync(run, cancellationToken);
+            try
+            {
+                await store.SaveRunAsync(run, cancellationToken);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+            {
+                logger.LogWarning("Master data run log not saved: {Error}", ex.Message);
+            }
             logger.LogInformation(
                 "Master data refresh finished: {Saved} of {Total} datasets saved in {Seconds:0.0} s",
                 run.Results.Count(r => r.Saved),
