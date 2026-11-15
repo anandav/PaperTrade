@@ -15,6 +15,7 @@ export const CHANGECHECKSTATE = 'ChangeCheckState';
 //data
 export const SETEXCHANGEDETAIL = 'SetExchangeDetail';
 export const SETCURRENTEXCHANGE = 'SetCurrentExchange';
+export const SETLOADEDEXCHANGE = 'SetLoadedExchange';
 //splitplan
 export const SETSPLITPLANS = 'SetSplitPlans';
 

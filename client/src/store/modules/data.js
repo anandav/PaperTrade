@@ -3,10 +3,13 @@ import {
 
     SETEXCHANGEDETAIL,
     SETCURRENTEXCHANGE,
+    SETLOADEDEXCHANGE,
 } from "../mutationtype";
 import axios from "axios";
 
 const apiUrl = process.env.APIURL || "/";
+let pendingLoad = null;
+let pendingExchange = "";
 
 export default {
     namespaced: true,
@@ -15,6 +18,7 @@ export default {
         Exchanges: [],
         SymbolTypes: [],
         Symbols: [],
+        LoadedExchange: null,
     },
     getters: {
         CurrentExchange: state => {
@@ -40,24 +44,47 @@ export default {
         [SETCURRENTEXCHANGE](state, currentExchange) {
             state.CurrentExchange = currentExchange;
         },
+        [SETLOADEDEXCHANGE](state, exchange) {
+            state.LoadedExchange = exchange;
+        },
     },
     actions: {
-        PortfolioLoad({ commit, getters }, { portfolio, action }) {
+        PortfolioLoad({ commit, state }, { portfolio, action }) {
+            const exchange = portfolio.exchange || "";
+            const loaded = state.LoadedExchange === exchange && state.SymbolTypes.length > 0 && state.Symbols.length > 0;
+            if (loaded) {
+                commit(SETCURRENTEXCHANGE, exchange || state.CurrentExchange);
+                return Promise.resolve();
+            }
+            if (pendingLoad && pendingExchange === exchange) {
+                return pendingLoad;
+            }
             let postData = {
                 portfolio,
                 action,
             };
             let url = `${apiUrl}data/`;
-            if (portfolio.exchange != getters.CurrentExchange || action == "init") {
-                axios.post(url, postData).then(function (res) {
-                    if (res.status == 200) {
-                        commit(SETEXCHANGEDETAIL, res.data);
-                    }
-                });
-                if (portfolio.exchange) {
-                    commit(SETCURRENTEXCHANGE, portfolio.exchange);
-                }
+            if (exchange) {
+                commit(SETCURRENTEXCHANGE, exchange);
             }
+            const request = axios.post(url, postData).then(function (res) {
+                if (res.status == 200 && pendingLoad === request) {
+                    commit(SETEXCHANGEDETAIL, res.data);
+                    commit(SETLOADEDEXCHANGE, exchange);
+                }
+            }).catch(function () {
+                if (pendingLoad === request) {
+                    commit(SETLOADEDEXCHANGE, null);
+                }
+            }).finally(function () {
+                if (pendingLoad === request) {
+                    pendingLoad = null;
+                    pendingExchange = "";
+                }
+            });
+            pendingLoad = request;
+            pendingExchange = exchange;
+            return request;
         },
         GetLiveData({ dispatch }, { portfolio, strategy, action }) {
             let postData = {
