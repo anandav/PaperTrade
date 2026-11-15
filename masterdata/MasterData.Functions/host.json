@@ -1,0 +1,11 @@
+{
+  "version": "2.0",
+  "functionTimeout": "00:10:00",
+  "logging": {
+    "logLevel": {
+      "default": "Information",
+      "Microsoft": "Warning",
+      "System.Net.Http.HttpClient": "Warning"
+    }
+  }
+}
