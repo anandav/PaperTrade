@@ -25,7 +25,7 @@
       @dragover.prevent
       @dragenter.prevent
     >
-      <div class="table trade-table w-full shadow border-collapse rounded-lg">
+      <div class="table trade-table w-full border-collapse">
         <div class="table-row-group">
           <div
             class="table-row text-xs text-right text-gray-900 dark:text-white"
@@ -42,19 +42,19 @@
               </label>
             </div>
             <div
-              class="table-cell px-1 py-4"
+              class="table-cell px-1 py-3"
               v-if="PropStrategy.symboltype != 'Equity'"
             >
               Strike Price
             </div>
-            <div class="table-cell px-1 py-4">Trade Type</div>
-            <div class="table-cell px-1 py-4">B/S</div>
-            <div class="table-cell px-1 py-4">Qty</div>
-            <div class="table-cell px-1 py-4">Spot Price</div>
-            <div class="table-cell px-1 py-4" v-if="showLtpColumn">
+            <div class="table-cell px-1 py-3">Trade Type</div>
+            <div class="table-cell px-1 py-3">B/S</div>
+            <div class="table-cell px-1 py-3">Qty</div>
+            <div class="table-cell px-1 py-3">Spot Price</div>
+            <div class="table-cell px-1 py-3" v-if="showLtpColumn">
               LTP
             </div>
-            <div class="table-cell px-1 py-4">Total Price</div>
+            <div class="table-cell px-1 py-3">Total Price</div>
             <div class="table-cell px-1 trade-actions-col">
               <div class="trade-actions trade-actions-header">
                 <button
@@ -145,12 +145,13 @@
             <div class="table-cell px-1 py-2 trade-select-cell">
               <div class="trade-select-row">
                 <button
-                  class="btn-mini dark:text-yellow-500 tooltip view"
+                  class="trade-color-btn tooltip view"
                   type="button"
-                  aria-label="Highlight row color"
+                  aria-label="Change row highlight"
                   @click="onChangeColor(item)"
                 >
-                  <i class="material-icons" aria-hidden="true">category</i>
+                  <i class="material-icons" aria-hidden="true">palette</i>
+                  <tooltip Value="Change row highlight" Location="above start" />
                 </button>
                 <label class="trade-check-label">
                   <input
@@ -231,7 +232,7 @@
               </select>
             </div>
             <div class="table-cell px-1 py-2">
-              <span class="view">
+              <span class="view" :class="sideClass(item.buyorsell)">
                 {{ item.buyorsell }}
               </span>
               <SwitchButton
@@ -281,6 +282,7 @@
                   {{ $filters.decimal2(item.lasttradedprice) }}
                 </span>
               </div>
+              <span v-else class="trade-muted">-</span>
             </div>
             <div class="table-cell px-1 py-2">
               {{
@@ -336,7 +338,7 @@
                   />
                 </button>
                 <button
-                  class="btn tooltip text-red-600 dark:text-red-700"
+                  class="btn tooltip text-red-600 dark:text-red-400"
                   type="button"
                   :aria-label="getLableConst.deleteTrade"
                   @click="onDeleteTrade(PropStrategy._id, item._id)"
@@ -375,8 +377,8 @@
         </div>
       </div>
     </div>
-    <div v-if="this.PropStrategy.isarchive" class="text-xs">
-      Archived strategy. Simulated P&amp;L:
+    <div v-if="this.PropStrategy.isarchive" class="trade-archived">
+      <span class="trade-pnl-label">Archived. Simulated P&amp;L</span>
       <span :class="FgColor">
         {{ $filters.decimal2(TotalAmount) }}
       </span>
@@ -585,6 +587,15 @@ export default {
       trade.color = findNextColor(trade.color);
       this.AddEditTrade(trade);
     },
+    sideClass: function (side) {
+      if (side == "Buy") {
+        return "text-green-700 dark:text-green-400";
+      }
+      if (side == "Sell") {
+        return "text-red-700 dark:text-red-400";
+      }
+      return "";
+    },
     onLTPClick: function (trade) {
       trade.price = trade.lasttradedprice;
       this.AddEditTrade(trade).then(() => {
@@ -729,11 +740,11 @@ export default {
     },
     FgColor: function () {
       if (!this.hasTradeLegs) {
-        return { "text-gray-500": true };
+        return { "text-gray-500": true, "dark:text-gray-400": true };
       }
       return {
-        "text-green-700": this.TotalAmount >= 0,
-        "text-red-700": this.TotalAmount < 0,
+        "text-green-700 dark:text-green-400": this.TotalAmount >= 0,
+        "text-red-700 dark:text-red-400": this.TotalAmount < 0,
       };
     },
   },
@@ -820,6 +831,75 @@ export default {
 
 .trade-table {
   min-width: 720px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-muted {
+  color: #6b7280;
+}
+
+:global(.dark) .trade-muted {
+  color: #9ca3af;
+}
+
+.trade-archived {
+  display: flex;
+  align-items: baseline;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-color-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  width: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.trade-color-btn i {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.trade-color-btn:hover {
+  color: #374151;
+  background-color: rgba(107, 114, 128, 0.12);
+}
+
+:global(.dark) .trade-color-btn {
+  color: #9ca3af;
+}
+
+:global(.dark) .trade-color-btn:hover {
+  color: #e5e7eb;
+  background-color: rgba(156, 163, 175, 0.12);
+}
+
+.trade-color-btn:focus-visible,
+.strike-controls button:focus-visible,
+.ltp-cell button:focus-visible {
+  outline: 2px solid #9ca3af;
+  outline-offset: 1px;
+}
+
+:global(.dark) .trade-table .bg-red-100 {
+  background-color: rgba(248, 113, 113, 0.14);
+}
+
+:global(.dark) .trade-table .bg-green-100 {
+  background-color: rgba(74, 222, 128, 0.12);
+}
+
+:global(.dark) .trade-table .bg-orange-200 {
+  background-color: rgba(251, 146, 60, 0.16);
 }
 
 .trade-actions {

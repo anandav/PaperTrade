@@ -20,7 +20,7 @@
         <div class="strategy-meta">
           <div class="strategy-field">
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-name-' + PropStrategy._id"
             >
               Name
@@ -38,7 +38,7 @@
           </div>
           <div class="strategy-field">
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-type-' + PropStrategy._id"
             >
               Symbol Type
@@ -64,7 +64,7 @@
             </select>
           </div>
           <div class="strategy-field" v-if="PropStrategy.symboltype == 'Equity'">
-            <span class="text-xs block text-gray-500">Stocks</span>
+            <span class="text-xs block text-gray-500 dark:text-gray-400">Stocks</span>
             <span class="view">
               {{ isBasket ? "Multiple stocks" : "Single stock" }}
             </span>
@@ -81,7 +81,7 @@
           </div>
           <div class="strategy-field" v-if="!isBasket">
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-symbol-' + PropStrategy._id"
             >
               Symbol
@@ -106,7 +106,7 @@
             v-if="PropStrategy.symboltype != 'Equity'"
           >
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-lot-' + PropStrategy._id"
             >
               Lot Size
@@ -128,7 +128,7 @@
             v-if="PropStrategy.symboltype != 'Equity'"
           >
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-exp-' + PropStrategy._id"
             >
               Expiry
@@ -151,7 +151,7 @@
             v-if="PropStrategy.symboltype != 'Equity'"
           >
             <label
-              class="text-xs block text-gray-500"
+              class="text-xs block text-gray-500 dark:text-gray-400"
               :for="'st-step-' + PropStrategy._id"
             >
               Strike Price Step
@@ -169,7 +169,7 @@
             />
           </div>
           <div class="strategy-field">
-            <span class="text-xs block text-gray-500"> Created On </span>
+            <span class="text-xs block text-gray-500 dark:text-gray-400"> Created On </span>
             {{ $filters.formatDateTime(PropStrategy.createdon) }}
           </div>
         </div>
@@ -265,7 +265,7 @@
           </dropdown>
 
           <button
-            class="btn text-red-700 dark:text-red-700 tooltip view"
+            class="btn text-red-700 dark:text-red-400 tooltip view"
             type="button"
             aria-label="Remove strategy"
             @click="onDeleteStrategy()"
@@ -662,6 +662,7 @@ export default {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .strategy-field {
@@ -754,6 +755,7 @@ export default {
 
   .strategy-actions {
     flex-shrink: 0;
+    min-width: 11.75rem;
     max-width: 14rem;
     justify-content: flex-end;
   }
