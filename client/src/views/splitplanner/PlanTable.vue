@@ -131,8 +131,8 @@
               />
             </div>
             <div class="table-cell px-1 py-2 grp-now">
-              <div v-if="row.loading" class="ltp-cell">...</div>
-              <div v-else-if="row.lasttradedprice > 0" class="ltp-cell">
+              <div v-if="row.loading" class="ltp-cell view">...</div>
+              <div v-else-if="row.lasttradedprice > 0" class="ltp-cell view">
                 <button
                   class="tooltip"
                   type="button"
@@ -144,6 +144,17 @@
                 </button>
                 <span>{{ $filters.decimal2(row.lasttradedprice) }}</span>
               </div>
+              <span v-else class="view">-</span>
+              <input
+                v-model.number="editLtp"
+                type="number"
+                min="0"
+                step="0.05"
+                :aria-label="'Last traded price for ' + row.symbol"
+                class="trade-edit-input trade-edit-price edit text-right"
+                @keydown.enter="onSaveRow(row.symbol)"
+                @keydown.esc="editSymbol = null"
+              />
             </div>
             <div class="table-cell px-1 py-2 grp-now">
               <span
@@ -297,7 +308,7 @@ const SORT_STORAGE_KEY = "splitPlanSort";
 const COLUMNS = [
   { key: "held", label: "Held Qty", group: "now", groupLabel: "Now", tip: "Shares you already own", value: (r) => r.holdQty || null },
   { key: "avg", label: "Avg Price", group: "now", tip: "Your average buy price so far", value: (r) => r.holdAvg || null },
-  { key: "ltp", label: "LTP", group: "now", tip: "Last traded price on NSE", value: (r) => r.lasttradedprice || null },
+  { key: "ltp", label: "LTP", group: "now", tip: "Last traded price on NSE. Edit the row to set it by hand", value: (r) => r.lasttradedprice || null },
   { key: "pnl", label: "P&L %", group: "now", tip: "Profit or loss on shares held, at Buy Price", value: (r) => (r.holdAvg && r.price > 0 ? r.pnlPercent : null) },
   { key: "qty", label: "Buy Qty", group: "buy", groupLabel: "This buy", tip: "New shares to buy with this plan", value: (r) => (r.counted ? r.qty : null) },
   { key: "price", label: "Buy Price", group: "buy", tip: "Price you plan to buy at. Starts as LTP, edit it for a limit price", value: (r) => r.price || null },
@@ -355,6 +366,7 @@ export default {
       editPrice: 0,
       editHold: null,
       editAvg: null,
+      editLtp: null,
     };
   },
   computed: {
@@ -434,6 +446,7 @@ export default {
       this.editPrice = row.price || null;
       this.editHold = row.holdQty || null;
       this.editAvg = row.holdAvg || null;
+      this.editLtp = row.lasttradedprice || null;
       this.$nextTick(() => {
         const el = this.$refs["sym-" + row.symbol];
         const input = Array.isArray(el) ? el[0] : el;
@@ -459,7 +472,9 @@ export default {
         return;
       }
       const n = Number(this.editPrice);
-      const newPrice = Number.isFinite(n) && n > 0 ? n : 0;
+      const ltp = Number(this.editLtp);
+      const newLtp = Number.isFinite(ltp) && ltp > 0 ? ltp : 0;
+      const newPrice = Number.isFinite(n) && n > 0 ? n : newLtp;
       const hold = Number(this.editHold);
       const avg = Number(this.editAvg);
       if ((Number.isFinite(hold) && hold > 0) !== (Number.isFinite(avg) && avg > 0)) {
@@ -470,10 +485,11 @@ export default {
       item.avgprice = item.holdqty ? avg : 0;
       if (newSymbol !== symbol) {
         item.symbol = newSymbol;
-        item.lasttradedprice = 0;
+        item.lasttradedprice = newLtp !== item.lasttradedprice ? newLtp : 0;
         item.price = newPrice !== item.price ? newPrice : 0;
       } else {
         item.price = newPrice;
+        item.lasttradedprice = newLtp;
       }
       item.error = "";
       this.$emit("message", "");
