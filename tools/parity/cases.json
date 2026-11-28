@@ -1,0 +1,211 @@
+{
+  "cases": [
+    { "name": "root.redirect", "groups": ["static"], "method": "GET", "path": "/", "expectStatus": 302, "compareBody": false },
+    { "name": "apidocs.page", "groups": ["static"], "method": "GET", "path": "/api-docs/", "expectStatus": 200, "compareBody": false },
+    { "name": "notfound.get", "groups": ["static"], "method": "GET", "path": "/does-not-exist", "expectStatus": 404 },
+    { "name": "notfound.post", "groups": ["static"], "method": "POST", "path": "/does-not-exist", "body": {}, "expectStatus": 404 },
+    {
+      "name": "headers.security", "groups": ["static"], "method": "GET", "path": "/does-not-exist", "compareBody": false,
+      "headers": ["content-security-policy", "cross-origin-opener-policy", "cross-origin-resource-policy", "origin-agent-cluster", "referrer-policy", "strict-transport-security", "x-content-type-options", "x-dns-prefetch-control", "x-download-options", "x-frame-options", "x-permitted-cross-domain-policies", "x-xss-protection", "x-powered-by"]
+    },
+    {
+      "name": "cors.preflight.allowed", "groups": ["static"], "method": "OPTIONS", "path": "/portfolio", "compareBody": false,
+      "requestHeaders": { "Origin": "http://localhost:8080", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "authorization,content-type" },
+      "headers": ["access-control-allow-origin", "access-control-allow-credentials", "access-control-allow-methods", "access-control-allow-headers", "vary"]
+    },
+    {
+      "name": "cors.preflight.other", "groups": ["static"], "method": "OPTIONS", "path": "/portfolio", "compareBody": false,
+      "requestHeaders": { "Origin": "http://example.test", "Access-Control-Request-Method": "POST" },
+      "headers": ["access-control-allow-origin", "access-control-allow-credentials", "access-control-allow-methods"]
+    },
+
+    { "name": "auth.none", "groups": ["auth"], "method": "GET", "path": "/portfolio", "expectStatus": 401 },
+    { "name": "auth.invalid", "groups": ["auth"], "method": "GET", "path": "/portfolio", "auth": "invalid", "expectStatus": 401 },
+    { "name": "auth.expired", "groups": ["auth"], "method": "GET", "path": "/portfolio", "auth": "expired", "expectStatus": 401 },
+    { "name": "auth.unknownuser", "groups": ["auth"], "method": "GET", "path": "/portfolio", "auth": "unknownUser", "expectStatus": 401 },
+    { "name": "auth.refreshasbearer", "groups": ["auth"], "method": "GET", "path": "/portfolio", "auth": "refresh", "knownDiff": "D1", "compareBody": false },
+    { "name": "auth.refresh.missing", "groups": ["auth"], "method": "POST", "path": "/auth/b2c/refresh", "body": {}, "expectStatus": 400 },
+    { "name": "auth.refresh.garbage", "groups": ["auth"], "method": "POST", "path": "/auth/b2c/refresh", "body": { "refreshToken": "not-a-token" }, "expectStatus": 401 },
+    { "name": "auth.refresh.accesstoken", "groups": ["auth"], "method": "POST", "path": "/auth/b2c/refresh", "body": { "refreshToken": "{{accessToken}}" }, "requires": ["accessToken"], "expectStatus": 401 },
+    { "name": "auth.refresh.ok", "groups": ["auth"], "method": "POST", "path": "/auth/b2c/refresh", "body": { "refreshToken": "{{refreshToken}}" }, "requires": ["refreshToken"], "expectStatus": 200 },
+    { "name": "auth.login", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/login", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.logout", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/logout", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.resetpassword", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/resetpassword", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.callback.cancel", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/callback?error=access_denied&error_description=AADB2C90091%3A+cancelled", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.callback.forgot", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/callback?error=access_denied&error_description=AADB2C90118%3A+forgot", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.callback.error", "groups": ["auth"], "method": "GET", "path": "/auth/b2c/callback?error=server_error&error_description=Something+failed", "expectStatus": 302, "compareBody": false },
+    { "name": "auth.ciam.callback.error", "groups": ["auth"], "method": "GET", "path": "/auth/ciam/callback?error=access_denied&error_description=Cancelled", "expectStatus": 302, "compareBody": false },
+
+    { "name": "portfolio.list.before", "groups": ["crud"], "method": "GET", "path": "/portfolio", "auth": "access", "expectStatus": 200 },
+    { "name": "portfolio.find.all", "groups": ["crud"], "method": "POST", "path": "/portfolio/find", "auth": "access", "body": {}, "expectStatus": 200 },
+    { "name": "portfolio.save.badjson", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access", "rawBody": "{bad json" },
+    {
+      "name": "portfolio.create", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access",
+      "body": { "name": "{{runTag}}", "exchange": "NSE", "openingbalance": 100000, "description": "parity run" },
+      "capture": { "pid": "body._id" }, "expectStatus": 200
+    },
+    { "name": "portfolio.find.byid", "groups": ["crud"], "method": "POST", "path": "/portfolio/find", "auth": "access", "body": { "fieldName": "_id", "fieldValue": "{{pid}}" }, "requires": ["pid"], "expectStatus": 200 },
+    {
+      "name": "portfolio.update.updateui", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access", "requires": ["pid"],
+      "body": { "_id": "{{pid}}", "name": "{{runTag}}-renamed", "exchange": "NSE", "openingbalance": 250000, "description": "parity run updated", "updateui": true },
+      "expectStatus": 200
+    },
+    {
+      "name": "portfolio.update.partial", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access", "requires": ["pid"],
+      "body": { "_id": "{{pid}}", "name": "{{runTag}}-partial" }, "expectStatus": 200
+    },
+    {
+      "name": "portfolio.update.restore", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access", "requires": ["pid"],
+      "body": { "_id": "{{pid}}", "name": "{{runTag}}", "exchange": "NSE", "openingbalance": 100000, "description": "parity run" }, "expectStatus": 200
+    },
+    { "name": "portfolio.update.notfound", "groups": ["crud"], "method": "POST", "path": "/portfolio/save", "auth": "access", "body": { "_id": "000000000000000000000000", "name": "x" }, "expectStatus": 404 },
+    {
+      "name": "portfolio.saveall", "groups": ["crud"], "method": "POST", "path": "/portfolio/saveall", "auth": "access", "requires": ["pid"],
+      "body": [{ "_id": "{{pid}}", "name": "{{runTag}}", "exchange": "NSE", "openingbalance": 100000, "description": "parity run", "order": 7 }],
+      "expectStatus": 200
+    },
+
+    {
+      "name": "strategy.create", "groups": ["crud"], "method": "POST", "path": "/strategy/save", "auth": "access", "requires": ["pid"],
+      "body": {
+        "portfolio": "{{pid}}", "name": "{{runTag}}-strategy", "description": "", "symbol": "NIFTY", "symboltype": "Indices",
+        "lotsize": 75, "expiry": "", "strikepricestep": 50, "isarchive": false, "hidechart": true, "ismultiplesymbol": false,
+        "trades": [
+          { "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Buy", "tradetype": "Call", "quantity": 1, "selectedstrike": 25000, "price": 120.5, "lasttradedprice": 0, "isexit": false, "order": 1, "color": "#1f77b4" },
+          { "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Sell", "tradetype": "Put", "quantity": 2, "selectedstrike": 24500, "price": 80, "lasttradedprice": 0, "isexit": false, "order": 2 }
+        ]
+      },
+      "capture": { "sid": "body._id", "tid0": "body.trades.0._id" }, "expectStatus": 201
+    },
+    { "name": "strategy.update.partial", "groups": ["crud"], "method": "POST", "path": "/strategy/save", "auth": "access", "requires": ["sid"], "body": { "_id": "{{sid}}", "name": "{{runTag}}-strategy-renamed" }, "expectStatus": 200 },
+    {
+      "name": "strategy.update.trades", "groups": ["crud"], "method": "POST", "path": "/strategy/save", "auth": "access", "requires": ["sid", "pid", "tid0"],
+      "body": {
+        "_id": "{{sid}}", "portfolio": "{{pid}}", "name": "{{runTag}}-strategy", "symbol": "NIFTY", "symboltype": "Indices", "lotsize": 75, "expiry": "", "strikepricestep": 50,
+        "trades": [
+          { "_id": "{{tid0}}", "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Buy", "tradetype": "Call", "quantity": 1, "selectedstrike": 25000, "price": 125, "lasttradedprice": 0, "isexit": false, "order": 1 },
+          { "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Buy", "tradetype": "Future", "quantity": 1, "price": 25100, "isexit": false, "order": 3 }
+        ]
+      },
+      "expectStatus": 200
+    },
+    { "name": "strategy.update.notfound", "groups": ["crud"], "method": "POST", "path": "/strategy/save", "auth": "access", "body": { "_id": "000000000000000000000000", "name": "x" }, "expectStatus": 404 },
+    { "name": "strategy.list.byportfolio", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "requires": ["pid"], "body": { "fieldName": "portfolio", "fieldValue": "{{pid}}" }, "expectStatus": 200 },
+    { "name": "strategy.list.all", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "body": {}, "expectStatus": 200 },
+    { "name": "strategy.list.badid", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "body": { "fieldName": "portfolio", "fieldValue": "not-an-id" } },
+
+    {
+      "name": "trade.add", "groups": ["crud"], "method": "POST", "path": "/trade/save", "auth": "access", "requires": ["sid"],
+      "body": { "sid": "{{sid}}", "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Sell", "tradetype": "Call", "quantity": 1, "selectedstrike": 25500, "price": 40, "lasttradedprice": 0, "isexit": false, "note": "parity", "group": "g1", "order": 4, "color": "#ff7f0e", "strikepricemin": 24000, "strikepricemax": 26000, "strikepricestep": 50 },
+      "capture": { "tid": "body.trades.-1._id" }, "expectStatus": 200
+    },
+    {
+      "name": "trade.update", "groups": ["crud"], "method": "POST", "path": "/trade/save", "auth": "access", "requires": ["tid"],
+      "body": { "_id": "{{tid}}", "symbol": "NIFTY", "lotsize": 75, "buyorsell": "Sell", "tradetype": "Call", "quantity": 3, "selectedstrike": 25500, "price": 42, "lasttradedprice": 41, "isexit": true, "order": 4 },
+      "expectStatus": 200
+    },
+    { "name": "trade.update.notfound", "groups": ["crud"], "method": "POST", "path": "/trade/save", "auth": "access", "body": { "_id": "000000000000000000000000", "quantity": 1 }, "expectStatus": 404 },
+    { "name": "trade.add.strategynotfound", "groups": ["crud"], "method": "POST", "path": "/trade/save", "auth": "access", "body": { "sid": "000000000000000000000000", "quantity": 1 }, "expectStatus": 404 },
+    { "name": "trade.delete", "groups": ["crud"], "method": "POST", "path": "/trade/delete", "auth": "access", "requires": ["tid"], "body": { "tid": "{{tid}}" }, "expectStatus": 200 },
+    { "name": "trade.delete.missing", "groups": ["crud"], "method": "POST", "path": "/trade/delete", "auth": "access", "body": {}, "expectStatus": 400 },
+    { "name": "trade.delete.notfound", "groups": ["crud"], "method": "POST", "path": "/trade/delete", "auth": "access", "body": { "tid": "000000000000000000000000" }, "expectStatus": 404 },
+    { "name": "strategy.list.aftertrades", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "requires": ["pid"], "body": { "fieldName": "portfolio", "fieldValue": "{{pid}}" }, "expectStatus": 200 },
+    { "name": "strategy.delete.missing", "groups": ["crud"], "method": "POST", "path": "/strategy/delete", "auth": "access", "body": {}, "expectStatus": 400 },
+    { "name": "strategy.delete.notfound", "groups": ["crud"], "method": "POST", "path": "/strategy/delete", "auth": "access", "body": { "_id": "000000000000000000000000" }, "expectStatus": 404 },
+    {
+      "name": "strategy.create.second", "groups": ["crud"], "method": "POST", "path": "/strategy/save", "auth": "access", "requires": ["pid"],
+      "body": { "portfolio": "{{pid}}", "name": "{{runTag}}-cascade", "symbol": "INFY", "symboltype": "Equity", "lotsize": 400, "trades": [] },
+      "capture": { "sid2": "body._id" }, "expectStatus": 201
+    },
+    { "name": "strategy.delete", "groups": ["crud"], "method": "POST", "path": "/strategy/delete", "auth": "access", "requires": ["sid"], "body": { "_id": "{{sid}}" }, "expectStatus": 200 },
+
+    { "name": "splitplan.list.before", "groups": ["crud"], "method": "GET", "path": "/splitplan", "auth": "access", "expectStatus": 200 },
+    {
+      "name": "splitplan.create", "groups": ["crud"], "method": "POST", "path": "/splitplan/save", "auth": "access",
+      "body": {
+        "name": "  {{runTag}}-plan  ", "amount": "10000", "useleftover": false, "allocationmode": "profit_desc",
+        "items": [
+          { "symbol": " infy ", "price": 1500, "lasttradedprice": "1510.5", "holdqty": 10.7, "avgprice": 1400 },
+          { "symbol": "INFY", "price": 1 },
+          { "symbol": "bad sym!", "price": 1 },
+          { "symbol": "M&M", "price": -5, "included": false },
+          { "symbol": "TCS" }
+        ]
+      },
+      "capture": { "spid": "body.plan._id" }, "expectStatus": 200
+    },
+    { "name": "splitplan.update.defaults", "groups": ["crud"], "method": "POST", "path": "/splitplan/save", "auth": "access", "requires": ["spid"], "body": { "_id": "{{spid}}", "amount": 0, "allocationmode": "unknown" }, "expectStatus": 200 },
+    { "name": "splitplan.save.badamount", "groups": ["crud"], "method": "POST", "path": "/splitplan/save", "auth": "access", "body": { "name": "x", "amount": -1 }, "expectStatus": 400 },
+    { "name": "splitplan.save.nanamount", "groups": ["crud"], "method": "POST", "path": "/splitplan/save", "auth": "access", "body": { "name": "x", "amount": "abc" }, "expectStatus": 400 },
+    { "name": "splitplan.save.notfound", "groups": ["crud"], "method": "POST", "path": "/splitplan/save", "auth": "access", "body": { "_id": "000000000000000000000000", "amount": 1 }, "expectStatus": 404 },
+    { "name": "splitplan.delete", "groups": ["crud"], "method": "POST", "path": "/splitplan/delete", "auth": "access", "requires": ["spid"], "body": { "_id": "{{spid}}" }, "expectStatus": 200 },
+    { "name": "splitplan.delete.missing", "groups": ["crud"], "method": "POST", "path": "/splitplan/delete", "auth": "access", "body": {}, "expectStatus": 400 },
+    { "name": "splitplan.quotes.empty", "groups": ["crud"], "method": "POST", "path": "/splitplan/quotes", "auth": "access", "body": { "symbols": ["bad sym!"] } },
+
+    { "name": "portfolio.delete.missing", "groups": ["crud"], "method": "POST", "path": "/portfolio/delete", "auth": "access", "body": {}, "expectStatus": 400 },
+    { "name": "portfolio.delete.notfound", "groups": ["crud"], "method": "POST", "path": "/portfolio/delete", "auth": "access", "body": { "_id": "000000000000000000000000" }, "expectStatus": 404 },
+    { "name": "portfolio.delete", "groups": ["crud"], "method": "POST", "path": "/portfolio/delete", "auth": "access", "requires": ["pid"], "body": { "_id": "{{pid}}" }, "expectStatus": 200 },
+    { "name": "strategy.list.aftercascade", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "requires": ["pid"], "body": { "fieldName": "portfolio", "fieldValue": "{{pid}}" }, "expectStatus": 200 },
+    { "name": "portfolio.list.after", "groups": ["crud"], "method": "GET", "path": "/portfolio", "auth": "access", "expectStatus": 200 },
+
+    { "name": "data.init.nse", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" }, "expectStatus": 200 },
+    { "name": "data.init.cboe", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "action": "init" } },
+    { "name": "data.init.noexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
+    { "name": "data.invalidexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "XYZ" }, "strategy": {}, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.cboe.nonInit", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "strategy": {}, "action": "updateltp" } },
+    { "name": "data.nse.nosymbol", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "name": "x", "symboltype": "Indices", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.nse.unsupportedtype", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "GOLD", "symboltype": "Commodity", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.noslash", "groups": ["data"], "method": "POST", "path": "/data", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
+
+    {
+      "name": "live.indices.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry"],
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "buyorsell": "Buy", "quantity": 1, "price": 0, "lasttradedprice": 0, "isexit": false }] } }
+    },
+    {
+      "name": "live.indices.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry", "niftyStrike"],
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateall", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "symbol": "NIFTY", "tradetype": "Call", "buyorsell": "Buy", "quantity": 1, "selectedstrike": "{{num:niftyStrike}}", "price": 0, "lasttradedprice": 0, "isexit": false }, { "symbol": "NIFTY", "tradetype": "Put", "buyorsell": "Sell", "quantity": 1, "selectedstrike": "{{num:niftyStrike}}", "price": 0, "lasttradedprice": 0, "isexit": true }] } }
+    },
+    {
+      "name": "live.indices.expiries", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry", "niftyStrike"],
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "getexpiries", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "tradetype": "Call", "selectedstrike": "{{num:niftyStrike}}", "isexit": false }] } }
+    },
+    {
+      "name": "live.equity.quote", "groups": ["data", "live"], "method": "POST", "path": "/data/",
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateexit", "strategy": { "symbol": "INFY", "symboltype": "Equity", "trades": [{ "symbol": "INFY", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 10, "price": 0, "lasttradedprice": 0, "isexit": true }] } }
+    },
+    {
+      "name": "live.equity.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["equityExpiry", "equityStrike"],
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "INFY", "symboltype": "Equity", "expiry": "{{equityExpiry}}", "trades": [{ "symbol": "INFY", "tradetype": "Call", "buyorsell": "Buy", "quantity": 1, "selectedstrike": "{{num:equityStrike}}", "price": 0, "lasttradedprice": 0, "isexit": false }] } }
+    },
+    {
+      "name": "live.equity.basket", "groups": ["data", "live"], "method": "POST", "path": "/data/",
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symboltype": "Equity", "ismultiplesymbol": true, "trades": [{ "symbol": "INFY", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 5, "price": 1500, "lasttradedprice": 0, "isexit": false }, { "symbol": "TCS", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 2, "price": 3500, "lasttradedprice": 0, "isexit": false }, { "symbol": "NOTAREALSYM", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 1, "price": 1, "lasttradedprice": 0, "isexit": false }] } }
+    },
+    {
+      "name": "live.currency.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["currencyExpiry"],
+      "ignoreKeys": ["price", "lasttradedprice"],
+      "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "USDINR", "symboltype": "Currency", "expiry": "{{currencyExpiry}}", "trades": [{ "symbol": "USDINR", "tradetype": "Future", "buyorsell": "Buy", "quantity": 1, "price": 0, "lasttradedprice": 0, "isexit": false }] } }
+    },
+    { "name": "live.splitplan.quotes", "groups": ["crud", "live"], "method": "POST", "path": "/splitplan/quotes", "auth": "access", "body": { "symbols": ["infy", "TCS", "INFY", "NOTAREALSYM"] }, "ignoreKeys": ["price", "lasttradedprice", "lastPrice", "change", "pChange", "open", "high", "low", "close", "previousClose"] },
+
+    { "name": "import.capabilities", "groups": ["import"], "method": "GET", "path": "/import/capabilities", "auth": "access", "expectStatus": 200 },
+    { "name": "import.capabilities.noauth", "groups": ["import"], "method": "GET", "path": "/import/capabilities", "expectStatus": 401 },
+    { "name": "import.splitplan.nofile", "groups": ["import"], "method": "POST", "path": "/import/splitplan", "auth": "access", "body": {} },
+    { "name": "import.papertrade.nofile", "groups": ["import"], "method": "POST", "path": "/import/papertrade", "auth": "access", "body": {} },
+    { "name": "import.splitplan.notsupported", "groups": ["import"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/unsupported.bin" } },
+    { "name": "import.splitplan.protectedpdf", "groups": ["import"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/protected.pdf" } },
+    { "name": "import.splitplan.toolarge", "groups": ["import"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/toolarge.csv" } },
+    { "name": "import.splitplan.wrongfield", "groups": ["import"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "document", "file": "{{importDir}}/holdings.csv" } },
+    { "name": "ai.splitplan.csv", "groups": ["import", "ai"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/holdings.csv" }, "ignoreKeys": ["notes", "warnings"] },
+    { "name": "ai.splitplan.xlsx", "groups": ["import", "ai"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/holdings.xlsx" }, "ignoreKeys": ["notes", "warnings"] },
+    { "name": "ai.splitplan.pdf", "groups": ["import", "ai"], "method": "POST", "path": "/import/splitplan", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/holdings.pdf" }, "ignoreKeys": ["notes", "warnings"] },
+    { "name": "ai.papertrade.csv", "groups": ["import", "ai"], "method": "POST", "path": "/import/papertrade", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/positions.csv" }, "ignoreKeys": ["notes", "warnings"] },
+    { "name": "ai.papertrade.pdf", "groups": ["import", "ai"], "method": "POST", "path": "/import/papertrade", "auth": "access", "multipart": { "field": "file", "file": "{{importDir}}/positions.pdf" }, "ignoreKeys": ["notes", "warnings"] }
+  ]
+}

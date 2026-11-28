@@ -1,0 +1,95 @@
+using PaperTrade.Api.Common;
+using PaperTrade.Api.Config;
+
+var envFile = DotEnv.Load(Directory.GetCurrentDirectory());
+
+using var bootLoggerFactory = LoggerFactory.Create(logging =>
+{
+    logging.ClearProviders();
+    logging.AddSimpleConsole(o =>
+    {
+        o.SingleLine = true;
+        o.TimestampFormat = "dd-MMM-yyyy HH:mm:ss.fff ";
+    });
+    logging.SetMinimumLevel(LogLevels.ToLogLevel(Environment.GetEnvironmentVariable("LOG_LEVEL")));
+});
+var bootLogger = bootLoggerFactory.CreateLogger("PaperTrade.Api");
+
+AppConfig config;
+try
+{
+    if (envFile is not null)
+    {
+        bootLogger.LogInformation("Loaded environment file {File}", envFile);
+    }
+    config = await new ConfigLoader(bootLogger).InitializeAsync();
+    if (string.IsNullOrEmpty(config.DbConnectionString))
+    {
+        bootLogger.LogError("Empty connection string!");
+        throw new InvalidOperationException("Database connection string not provided");
+    }
+}
+catch (Exception ex)
+{
+    bootLogger.LogError(ex, "Failed to start server");
+    return 1;
+}
+
+var logLevel = LogLevels.Normalize(config.LogLevel);
+bootLogger.LogInformation("port: {Port}", config.Port);
+bootLogger.LogInformation("enable_dataapi: {EnableDataApi}", config.EnableDataApi);
+bootLogger.LogInformation("conn_string: {State}", string.IsNullOrEmpty(config.DbConnectionString) ? "Not Provided" : "Provided");
+bootLogger.LogInformation("jwt_secret: {State}", string.IsNullOrEmpty(config.JwtSecret) ? "Not Provided" : "Provided");
+bootLogger.LogInformation("log_level: {Level}", logLevel);
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Logging.ClearProviders();
+builder.Logging.AddSimpleConsole(o =>
+{
+    o.SingleLine = true;
+    o.TimestampFormat = "dd-MMM-yyyy HH:mm:ss.fff ";
+});
+builder.Logging.SetMinimumLevel(LogLevels.ToLogLevel(logLevel));
+builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+    options.ListenAnyIP(config.Port);
+});
+
+builder.Services.AddSingleton(config);
+builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
+
+var app = builder.Build();
+
+app.UseMiddleware<ErrorHandlingMiddleware>();
+app.UseMiddleware<NodeCorsMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseApiDocs();
+
+app.UseRouting();
+app.Use((context, next) =>
+{
+    if (context.GetEndpoint()?.DisplayName == "405 HTTP Method Not Supported")
+    {
+        context.SetEndpoint(null);
+    }
+    return next(context);
+});
+
+app.MapGet("/", () => Results.Redirect("/api-docs"));
+
+app.UseEndpoints(_ => { });
+
+app.Run(_ => throw new ApiException(StatusCodes.Status404NotFound, "Not Found"));
+
+app.Lifetime.ApplicationStarted.Register(() =>
+{
+    app.Logger.LogInformation("Service Started on port {Port}", config.Port);
+    app.Logger.LogInformation("Environment: {Environment}", config.NodeEnv);
+});
+
+await app.RunAsync();
+return 0;
