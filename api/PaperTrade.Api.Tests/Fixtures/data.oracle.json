@@ -1,0 +1,1998 @@
+{
+  "lotSizeCases": [
+    {
+      "name": "nifty_base",
+      "result": 65
+    },
+    {
+      "name": "infy_trimmed_nov",
+      "result": 400
+    },
+    {
+      "name": "infy_jan_override",
+      "result": 500
+    },
+    {
+      "name": "infy_missing_month",
+      "result": 400
+    },
+    {
+      "name": "infy_month_00",
+      "result": 400
+    },
+    {
+      "name": "infy_month_13",
+      "result": 400
+    },
+    {
+      "name": "infy_bad_expiry",
+      "result": 400
+    },
+    {
+      "name": "infy_empty_expiry",
+      "result": 400
+    },
+    {
+      "name": "infy_null_expiry",
+      "result": 400
+    },
+    {
+      "name": "unknown_symbol",
+      "result": 0
+    },
+    {
+      "name": "null_symbol",
+      "result": 0
+    },
+    {
+      "name": "undefined_symbol",
+      "result": 0
+    },
+    {
+      "name": "numeric_symbol_360",
+      "result": 0
+    }
+  ],
+  "customSeedSymbols": [
+    {
+      "name": "NIFTY",
+      "lotsize": 65,
+      "symboltype": "Indices",
+      "istradeble": true
+    },
+    {
+      "name": "BANKNIFTY",
+      "lotsize": 30,
+      "symboltype": "Indices",
+      "istradeble": true
+    },
+    {
+      "name": "FINNIFTY",
+      "lotsize": 60,
+      "symboltype": "Indices",
+      "istradeble": true
+    },
+    {
+      "name": "CUSTOM",
+      "lotsize": 12.5,
+      "symboltype": "Equity",
+      "istradeble": true
+    },
+    {
+      "name": "UNLISTED",
+      "lotsize": 0,
+      "symboltype": "Equity",
+      "istradeble": true
+    },
+    {
+      "name": 123,
+      "lotsize": 50,
+      "symboltype": "Equity",
+      "istradeble": true
+    },
+    {
+      "name": "USDINR",
+      "lotsize": 1000,
+      "symboltype": "Currency",
+      "istradeble": true
+    },
+    {
+      "lotsize": 1000,
+      "symboltype": "Currency",
+      "istradeble": true
+    },
+    {
+      "name": null,
+      "lotsize": 1000,
+      "symboltype": "Currency",
+      "istradeble": true
+    }
+  ],
+  "tradeTypeCases": [
+    {
+      "name": "missing_isexit",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_null",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_false",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_true",
+      "result": []
+    },
+    {
+      "name": "isexit_zero",
+      "result": []
+    },
+    {
+      "name": "isexit_one",
+      "result": []
+    },
+    {
+      "name": "isexit_neg",
+      "result": []
+    },
+    {
+      "name": "isexit_empty_str",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_str_zero",
+      "result": []
+    },
+    {
+      "name": "isexit_str_false",
+      "result": []
+    },
+    {
+      "name": "isexit_empty_arr",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_nonempty_arr",
+      "result": []
+    },
+    {
+      "name": "isexit_empty_obj",
+      "result": [
+        "Call"
+      ]
+    },
+    {
+      "name": "isexit_nonempty_obj",
+      "result": []
+    },
+    {
+      "name": "mixed_null_and_types",
+      "result": [
+        123,
+        "Put"
+      ]
+    },
+    {
+      "name": "trades_not_array",
+      "result": []
+    }
+  ],
+  "routerCases": [
+    {
+      "name": "init.nse",
+      "error": null,
+      "result": {
+        "ExchangeDetail": {
+          "Action": {
+            "list": 1,
+            "details": 2
+          },
+          "SymbolTypes": [
+            {
+              "name": "Equity",
+              "value": 1024
+            },
+            {
+              "name": "Indices",
+              "value": 2048
+            },
+            {
+              "name": "Currency",
+              "value": 4096
+            },
+            {
+              "name": "Crypto",
+              "value": 8192
+            },
+            {
+              "name": "Commodity",
+              "value": 16384
+            }
+          ],
+          "Symbols": {},
+          "Exchanges": [
+            {
+              "name": "NSE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "National Stock Exchange.",
+              "segmentendpoints": 22569
+            },
+            {
+              "name": "CBOE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "Chicago Board Options Exchange.",
+              "segmentendpoints": 2051
+            },
+            {
+              "name": "BSE",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Bombay Stock Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "MCX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Multi Commodity Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "WAZIRX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Crypto Exchange.",
+              "segmentendpoints": 16387
+            },
+            {
+              "name": "KOTAK",
+              "isactive": true,
+              "type": "broker",
+              "description": "Kotak Securities.",
+              "segmentendpoints": 22569
+            }
+          ]
+        },
+        "Symbols": [
+          {
+            "name": "NIFTY",
+            "lotsize": 65,
+            "symboltype": "Indices",
+            "istradeble": true
+          },
+          {
+            "name": "BANKNIFTY",
+            "lotsize": 30,
+            "symboltype": "Indices",
+            "istradeble": true
+          },
+          {
+            "name": "FINNIFTY",
+            "lotsize": 60,
+            "symboltype": "Indices",
+            "istradeble": true
+          },
+          {
+            "name": "360ONE",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ABB",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ABCAPITAL",
+            "lotsize": 1550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ADANIENSOL",
+            "lotsize": 675,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ADANIENT",
+            "lotsize": 309,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ADANIGREEN",
+            "lotsize": 600,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ADANIPORTS",
+            "lotsize": 475,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ADANIPOWER",
+            "lotsize": 3550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ALKEM",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "AMBER",
+            "lotsize": 100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "AMBUJACEM",
+            "lotsize": 1200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ANANDRATHI",
+            "lotsize": 250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ANGELONE",
+            "lotsize": 2500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "APLAPOLLO",
+            "lotsize": 350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "APOLLOHOSP",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ASHOKLEY",
+            "lotsize": 5000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ASIANPAINT",
+            "lotsize": 250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ASTRAL",
+            "lotsize": 425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ATHERENERG",
+            "lotsize": 375,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "AUBANK",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "AUROPHARMA",
+            "lotsize": 550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "AXISBANK",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BAJAJ-AUTO",
+            "lotsize": 75,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BAJAJFINSV",
+            "lotsize": 300,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BAJFINANCE",
+            "lotsize": 750,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BANDHANBNK",
+            "lotsize": 3600,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BANKBARODA",
+            "lotsize": 2925,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BANKINDIA",
+            "lotsize": 5200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BDL",
+            "lotsize": 425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BEL",
+            "lotsize": 1425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BHARATFORG",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BHARTIARTL",
+            "lotsize": 475,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BHEL",
+            "lotsize": 2625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BIOCON",
+            "lotsize": 2500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BLUESTARCO",
+            "lotsize": 325,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BOSCHLTD",
+            "lotsize": 25,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BPCL",
+            "lotsize": 1975,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BRITANNIA",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "BSE",
+            "lotsize": 200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CAMS",
+            "lotsize": 825,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CANBK",
+            "lotsize": 6750,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CDSL",
+            "lotsize": 475,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CGPOWER",
+            "lotsize": 850,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CHOLAFIN",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CIPLA",
+            "lotsize": 425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "COALINDIA",
+            "lotsize": 1350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "COCHINSHIP",
+            "lotsize": 400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "COFORGE",
+            "lotsize": 475,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "COLPAL",
+            "lotsize": 275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CONCOR",
+            "lotsize": 1250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "COROMANDEL",
+            "lotsize": 300,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CROMPTON",
+            "lotsize": 2150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CUB",
+            "lotsize": 2325,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "CUMMINSIND",
+            "lotsize": 100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DABUR",
+            "lotsize": 1250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DATAPATTNS",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DELHIVERY",
+            "lotsize": 2075,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DIVISLAB",
+            "lotsize": 100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DIXON",
+            "lotsize": 50,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DLF",
+            "lotsize": 950,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DMART",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "DRREDDY",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "EICHERMOT",
+            "lotsize": 100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ENRIN",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ETERNAL",
+            "lotsize": 2425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "FEDERALBNK",
+            "lotsize": 2500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "FORCEMOT",
+            "lotsize": 25,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "FORTIS",
+            "lotsize": 775,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GAIL",
+            "lotsize": 3550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GLENMARK",
+            "lotsize": 375,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GMRAIRPORT",
+            "lotsize": 6975,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GODFRYPHLP",
+            "lotsize": 275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GODREJCP",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GODREJPROP",
+            "lotsize": 325,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GRASIM",
+            "lotsize": 250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "GVT&D",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HAL",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HAVELLS",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HCLTECH",
+            "lotsize": 400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HDFCAMC",
+            "lotsize": 300,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HDFCBANK",
+            "lotsize": 650,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HDFCLIFE",
+            "lotsize": 1100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HEROMOTOCO",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HINDALCO",
+            "lotsize": 700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HINDPETRO",
+            "lotsize": 2025,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HINDUNILVR",
+            "lotsize": 300,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HINDZINC",
+            "lotsize": 1225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "HYUNDAI",
+            "lotsize": 275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ICICIBANK",
+            "lotsize": 700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ICICIGI",
+            "lotsize": 325,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ICICILIFE",
+            "lotsize": 925,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IDEA",
+            "lotsize": 71475,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IDFCFIRSTB",
+            "lotsize": 9275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IEX",
+            "lotsize": 4350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INDHOTEL",
+            "lotsize": 1000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INDIANB",
+            "lotsize": 1000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INDIGO",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INDUSINDBK",
+            "lotsize": 700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INDUSTOWER",
+            "lotsize": 1700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INFY",
+            "lotsize": 400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "INOXWIND",
+            "lotsize": 6400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IOC",
+            "lotsize": 4875,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IREDA",
+            "lotsize": 4525,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "IRFC",
+            "lotsize": 5425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ITC",
+            "lotsize": 1725,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "JINDALSTEL",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "JIOFIN",
+            "lotsize": 2350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "JSWENERGY",
+            "lotsize": 1075,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "JSWSTEEL",
+            "lotsize": 675,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "JUBLFOOD",
+            "lotsize": 1250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KALYANKJIL",
+            "lotsize": 1350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KARURVYSYA",
+            "lotsize": 1550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KAYNES",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KEI",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KFINTECH",
+            "lotsize": 575,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KOTAKBANK",
+            "lotsize": 2000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "KPITTECH",
+            "lotsize": 775,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LAURUSLABS",
+            "lotsize": 425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LICHSGFIN",
+            "lotsize": 1000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LICI",
+            "lotsize": 1400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LODHA",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LT",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LTF",
+            "lotsize": 2250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LTM",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "LUPIN",
+            "lotsize": 425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "M&M",
+            "lotsize": 200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MAHABANK",
+            "lotsize": 6500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MANAPPURAM",
+            "lotsize": 3000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MANKIND",
+            "lotsize": 250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MARICO",
+            "lotsize": 1200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MARUTI",
+            "lotsize": 50,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MAXHEALTH",
+            "lotsize": 525,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MAZDOCK",
+            "lotsize": 225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MCX",
+            "lotsize": 225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MFSL",
+            "lotsize": 400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MOTHERSON",
+            "lotsize": 6150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MOTILALOFS",
+            "lotsize": 775,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MPHASIS",
+            "lotsize": 275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "MUTHOOTFIN",
+            "lotsize": 275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NAM-INDIA",
+            "lotsize": 625,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NATIONALUM",
+            "lotsize": 1875,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NAUKRI",
+            "lotsize": 550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NAVINFLUOR",
+            "lotsize": 75,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NBCC",
+            "lotsize": 6500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NESTLEIND",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NHPC",
+            "lotsize": 6950,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NMDC",
+            "lotsize": 6750,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NTPC",
+            "lotsize": 1500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "NYKAA",
+            "lotsize": 3125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "OBEROIRLTY",
+            "lotsize": 350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "OFSS",
+            "lotsize": 50,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "OIL",
+            "lotsize": 1400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ONGC",
+            "lotsize": 2250,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PAGEIND",
+            "lotsize": 20,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PATANJALI",
+            "lotsize": 1075,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PAYTM",
+            "lotsize": 725,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PERSISTENT",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PETRONET",
+            "lotsize": 1900,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PFC",
+            "lotsize": 1300,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PGEL",
+            "lotsize": 950,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PHOENIXLTD",
+            "lotsize": 350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PIDILITIND",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PIIND",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PNB",
+            "lotsize": 8000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PNBHOUSING",
+            "lotsize": 650,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "POLICYBZR",
+            "lotsize": 350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "POLYCAB",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "POWERGRID",
+            "lotsize": 1900,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "POWERINDIA",
+            "lotsize": 25,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PREMIERENE",
+            "lotsize": 650,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "PRESTIGE",
+            "lotsize": 450,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "RADICO",
+            "lotsize": 150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "RBLBANK",
+            "lotsize": 3175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "RECLTD",
+            "lotsize": 1575,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "RELIANCE",
+            "lotsize": 500,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "RVNL",
+            "lotsize": 1925,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SAGILITY",
+            "lotsize": 12000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SAIL",
+            "lotsize": 4700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SBICARD",
+            "lotsize": 800,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SBILIFE",
+            "lotsize": 375,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SBIN",
+            "lotsize": 750,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SHREECEM",
+            "lotsize": 25,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SHRIRAMFIN",
+            "lotsize": 825,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SIEMENS",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SOLARINDS",
+            "lotsize": 25,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SONACOMS",
+            "lotsize": 1225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SRF",
+            "lotsize": 200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SUNPHARMA",
+            "lotsize": 350,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SUPREMEIND",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SUZLON",
+            "lotsize": 12700,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SWIGGY",
+            "lotsize": 1825,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "SYRMA",
+            "lotsize": 325,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TATACONSUM",
+            "lotsize": 550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TATAELXSI",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TATAPOWER",
+            "lotsize": 1450,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TATASTEEL",
+            "lotsize": 2750,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TCS",
+            "lotsize": 225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TECHM",
+            "lotsize": 600,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TIINDIA",
+            "lotsize": 200,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TITAN",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TMPV",
+            "lotsize": 1600,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TORNTPHARM",
+            "lotsize": 125,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TRENT",
+            "lotsize": 225,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "TVSMOTOR",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "UJJIVANSFB",
+            "lotsize": 8000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ULTRACEMCO",
+            "lotsize": 50,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "UNIONBANK",
+            "lotsize": 4425,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "UNITDSPR",
+            "lotsize": 400,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "UNOMINDA",
+            "lotsize": 550,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "UPL",
+            "lotsize": 1355,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "VBL",
+            "lotsize": 1275,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "VEDL",
+            "lotsize": 1150,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "VMM",
+            "lotsize": 4850,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "VOLTAS",
+            "lotsize": 375,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "WAAREEENER",
+            "lotsize": 175,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "WIPRO",
+            "lotsize": 3000,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "YESBANK",
+            "lotsize": 31100,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "ZYDUSLIFE",
+            "lotsize": 450,
+            "symboltype": "Equity",
+            "istradeble": true
+          },
+          {
+            "name": "USDINR",
+            "lotsize": 1000,
+            "symboltype": "Currency",
+            "istradeble": true
+          },
+          {
+            "name": "YENINR",
+            "lotsize": 1000,
+            "symboltype": "Currency",
+            "istradeble": true
+          },
+          {
+            "name": "GBPINR",
+            "lotsize": 1000,
+            "symboltype": "Currency",
+            "istradeble": true
+          },
+          {
+            "name": "EUROINR",
+            "lotsize": 1000,
+            "symboltype": "Currency",
+            "istradeble": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "init.noexchange",
+      "error": null,
+      "result": {
+        "ExchangeDetail": {
+          "Action": {
+            "list": 1,
+            "details": 2
+          },
+          "SymbolTypes": [
+            {
+              "name": "Equity",
+              "value": 1024
+            },
+            {
+              "name": "Indices",
+              "value": 2048
+            },
+            {
+              "name": "Currency",
+              "value": 4096
+            },
+            {
+              "name": "Crypto",
+              "value": 8192
+            },
+            {
+              "name": "Commodity",
+              "value": 16384
+            }
+          ],
+          "Symbols": {},
+          "Exchanges": [
+            {
+              "name": "NSE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "National Stock Exchange.",
+              "segmentendpoints": 22569
+            },
+            {
+              "name": "CBOE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "Chicago Board Options Exchange.",
+              "segmentendpoints": 2051
+            },
+            {
+              "name": "BSE",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Bombay Stock Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "MCX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Multi Commodity Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "WAZIRX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Crypto Exchange.",
+              "segmentendpoints": 16387
+            },
+            {
+              "name": "KOTAK",
+              "isactive": true,
+              "type": "broker",
+              "description": "Kotak Securities.",
+              "segmentendpoints": 22569
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "init.array_action",
+      "error": null,
+      "result": {
+        "ExchangeDetail": {
+          "Action": {
+            "list": 1,
+            "details": 2
+          },
+          "SymbolTypes": [
+            {
+              "name": "Equity",
+              "value": 1024
+            },
+            {
+              "name": "Indices",
+              "value": 2048
+            },
+            {
+              "name": "Currency",
+              "value": 4096
+            },
+            {
+              "name": "Crypto",
+              "value": 8192
+            },
+            {
+              "name": "Commodity",
+              "value": 16384
+            }
+          ],
+          "Symbols": {},
+          "Exchanges": [
+            {
+              "name": "NSE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "National Stock Exchange.",
+              "segmentendpoints": 22569
+            },
+            {
+              "name": "CBOE",
+              "isactive": true,
+              "type": "exchange",
+              "description": "Chicago Board Options Exchange.",
+              "segmentendpoints": 2051
+            },
+            {
+              "name": "BSE",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Bombay Stock Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "MCX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Multi Commodity Exchange.",
+              "segmentendpoints": 0
+            },
+            {
+              "name": "WAZIRX",
+              "isactive": false,
+              "type": "exchange",
+              "description": "Crypto Exchange.",
+              "segmentendpoints": 16387
+            },
+            {
+              "name": "KOTAK",
+              "isactive": true,
+              "type": "broker",
+              "description": "Kotak Securities.",
+              "segmentendpoints": 22569
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "noninit.invalid_exchange",
+      "error": null,
+      "result": {
+        "error": "Not a valid request."
+      }
+    },
+    {
+      "name": "noninit.numeric_exchange",
+      "error": "portfolio?.exchange?.toLowerCase is not a function",
+      "result": null
+    },
+    {
+      "name": "noninit.cboe",
+      "error": null,
+      "result": {}
+    },
+    {
+      "name": "nse.missing_strategy",
+      "error": "Cannot read properties of undefined (reading 'symboltype')",
+      "result": null
+    },
+    {
+      "name": "nse.null_strategy",
+      "error": "Cannot read properties of null (reading 'symboltype')",
+      "result": null
+    },
+    {
+      "name": "nse.symboltype_null",
+      "error": null,
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": null,
+        "trades": []
+      }
+    },
+    {
+      "name": "nse.symboltype_false",
+      "error": null,
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": false,
+        "trades": []
+      }
+    },
+    {
+      "name": "nse.symboltype_zero",
+      "error": null,
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": 0,
+        "trades": []
+      }
+    },
+    {
+      "name": "nse.symboltype_number",
+      "error": "(startegy.symboltype || \"\").toLowerCase is not a function",
+      "result": null
+    },
+    {
+      "name": "nse.symboltype_true",
+      "error": "(startegy.symboltype || \"\").toLowerCase is not a function",
+      "result": null
+    },
+    {
+      "name": "nse.symboltype_array",
+      "error": "(startegy.symboltype || \"\").toLowerCase is not a function",
+      "result": null
+    },
+    {
+      "name": "nse.symboltype_object",
+      "error": "(startegy.symboltype || \"\").toLowerCase is not a function",
+      "result": null
+    },
+    {
+      "name": "nse.nosymbol",
+      "error": null,
+      "result": {
+        "name": "x",
+        "symboltype": "Indices",
+        "trades": []
+      }
+    },
+    {
+      "name": "nse.unsupported_commodity",
+      "error": null,
+      "result": {
+        "symbol": "GOLD",
+        "symboltype": "Commodity",
+        "trades": []
+      }
+    },
+    {
+      "name": "nse.null_trade_without_symbol",
+      "error": "Cannot read properties of null (reading 'symbol')",
+      "result": null
+    },
+    {
+      "name": "nse.exited_then_null_trade",
+      "error": "Cannot read properties of null (reading 'symbol')",
+      "result": null
+    },
+    {
+      "name": "nse.null_trade_with_direct_symbol",
+      "error": null,
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "trades": [
+          null
+        ]
+      }
+    },
+    {
+      "name": "nse.resolve_from_trade_skip_zero",
+      "error": null,
+      "result": {
+        "symboltype": "Indices",
+        "trades": [
+          {
+            "isexit": false,
+            "symbol": 0
+          },
+          {
+            "isexit": false,
+            "symbol": "TCS"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nse.resolve_numeric_trade_symbol",
+      "error": null,
+      "result": {
+        "symboltype": "Indices",
+        "trades": [
+          {
+            "isexit": false,
+            "symbol": 123
+          }
+        ]
+      }
+    },
+    {
+      "name": "nse.isexit_zero_excluded",
+      "error": null,
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "trades": [
+          {
+            "isexit": 0,
+            "tradetype": "Call"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nse.basket_empty",
+      "error": null,
+      "result": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [],
+        "quoteError": "Add stocks to this basket before refreshing prices."
+      }
+    },
+    {
+      "name": "nse.basket_invalid_only",
+      "error": null,
+      "result": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          {
+            "symbol": "bad sym!"
+          },
+          {
+            "symbol": ""
+          }
+        ],
+        "quoteError": "Add stocks to this basket before refreshing prices."
+      }
+    },
+    {
+      "name": "nse.basket_over_limit",
+      "error": null,
+      "result": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          {
+            "symbol": "infy"
+          },
+          {
+            "symbol": "NSE:INFY-EQ"
+          },
+          {
+            "symbol": "TCS"
+          },
+          {
+            "symbol": "SBIN"
+          },
+          {
+            "symbol": "ITC"
+          }
+        ],
+        "quoteError": "This basket has 4 stocks. Prices refresh for at most 3 at a time."
+      }
+    },
+    {
+      "name": "nse.basket_null_trade",
+      "error": "Cannot read properties of null (reading 'symbol')",
+      "result": null
+    }
+  ]
+}

@@ -149,7 +149,7 @@
     { "name": "portfolio.list.after", "groups": ["crud"], "method": "GET", "path": "/portfolio", "auth": "access", "expectStatus": 200 },
 
     { "name": "data.init.nse", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" }, "expectStatus": 200 },
-    { "name": "data.init.cboe", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "action": "init" } },
+    { "name": "data.init.cboe", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "action": "init" }, "knownDiff": "D15" },
     { "name": "data.init.noexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
     { "name": "data.invalidexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "XYZ" }, "strategy": {}, "action": "updateltp" }, "expectStatus": 200 },
     { "name": "data.cboe.nonInit", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "strategy": {}, "action": "updateltp" } },

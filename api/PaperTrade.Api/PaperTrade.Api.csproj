@@ -8,7 +8,11 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="PaperTrade.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Resources\swagger.json" LogicalName="swagger.json" />
+    <EmbeddedResource Include="Resources\masterdata.seed.json" LogicalName="masterdata.seed.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Identity" Version="1.21.0" />

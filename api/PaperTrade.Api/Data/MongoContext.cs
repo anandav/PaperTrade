@@ -30,25 +30,29 @@ public sealed class MongoContext
 
 public sealed class MasterDataContext
 {
+    private readonly bool isConfigured;
     private readonly Lazy<IMongoCollection<BsonDocument>?> datasets;
 
     public MasterDataContext(AppConfig config)
     {
+        isConfigured = !string.IsNullOrWhiteSpace(config.MasterDataDbConnectionString);
         datasets = new Lazy<IMongoCollection<BsonDocument>?>(() =>
         {
-            if (string.IsNullOrEmpty(config.MasterDataDbConnectionString))
+            if (!isConfigured)
             {
                 return null;
             }
-            var settings = MongoClientSettings.FromConnectionString(config.MasterDataDbConnectionString);
+            var settings = MongoClientSettings.FromConnectionString(config.MasterDataDbConnectionString!.Trim());
             settings.ServerSelectionTimeout = TimeSpan.FromSeconds(10);
             settings.ConnectTimeout = TimeSpan.FromSeconds(10);
-            var name = string.IsNullOrWhiteSpace(config.MasterDataDbName) ? "papertrade_master" : config.MasterDataDbName.Trim();
-            return new MongoClient(settings).GetDatabase(name).GetCollection<BsonDocument>("datasets");
+            return new MongoClient(settings).GetDatabase(ResolveDatabaseName(config)).GetCollection<BsonDocument>("datasets");
         });
     }
 
-    public bool IsConfigured => Datasets is not null;
+    public static string ResolveDatabaseName(AppConfig config) =>
+        (string.IsNullOrEmpty(config.MasterDataDbName) ? "papertrade_master" : config.MasterDataDbName).Trim();
+
+    public bool IsConfigured => isConfigured;
 
     public IMongoCollection<BsonDocument>? Datasets => datasets.Value;
 }

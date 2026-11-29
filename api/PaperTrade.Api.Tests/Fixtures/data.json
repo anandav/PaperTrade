@@ -1,0 +1,148 @@
+{
+  "basketMaxSymbols": 3,
+  "lotSizeCases": [
+    { "name": "nifty_base", "symbol": "NIFTY" },
+    { "name": "infy_trimmed_nov", "symbol": " infy ", "expiry": "2026-11-26" },
+    { "name": "infy_jan_override", "symbol": "INFY", "expiry": "2027-01-28" },
+    { "name": "infy_missing_month", "symbol": "INFY", "expiry": "2028-06-29" },
+    { "name": "infy_month_00", "symbol": "INFY", "expiry": "2026-00-01" },
+    { "name": "infy_month_13", "symbol": "INFY", "expiry": "2026-13-01" },
+    { "name": "infy_bad_expiry", "symbol": "INFY", "expiry": "bad" },
+    { "name": "infy_empty_expiry", "symbol": "INFY", "expiry": "" },
+    { "name": "infy_null_expiry", "symbol": "INFY", "expiry": null },
+    { "name": "unknown_symbol", "symbol": "NOT_A_SYMBOL", "expiry": "2026-11-26" },
+    { "name": "null_symbol", "symbol": null },
+    { "name": "undefined_symbol" },
+    { "name": "numeric_symbol_360", "symbol": 360 }
+  ],
+  "customSeed": {
+    "generatedon": "2026-11-15T11:45:31Z",
+    "datasets": {
+      "indices": [{ "symbol": "NIFTY 50", "name": "NIFTY 50" }],
+      "fo_stocks": ["CUSTOM", "UNLISTED", 123],
+      "currency": [{ "symbol": "USDINR", "unit": "USD" }, {}, { "symbol": null }],
+      "lotsizes": [
+        { "symbol": "CUSTOM", "lotsize": 12.5 },
+        { "symbol": "123", "lotsize": 50 }
+      ],
+      "equities": []
+    }
+  },
+  "tradeTypeCases": [
+    { "name": "missing_isexit", "strategy": { "trades": [{ "tradetype": "Call" }] } },
+    { "name": "isexit_null", "strategy": { "trades": [{ "isexit": null, "tradetype": "Call" }] } },
+    { "name": "isexit_false", "strategy": { "trades": [{ "isexit": false, "tradetype": "Call" }] } },
+    { "name": "isexit_true", "strategy": { "trades": [{ "isexit": true, "tradetype": "Call" }] } },
+    { "name": "isexit_zero", "strategy": { "trades": [{ "isexit": 0, "tradetype": "Call" }] } },
+    { "name": "isexit_one", "strategy": { "trades": [{ "isexit": 1, "tradetype": "Call" }] } },
+    { "name": "isexit_neg", "strategy": { "trades": [{ "isexit": -1, "tradetype": "Call" }] } },
+    { "name": "isexit_empty_str", "strategy": { "trades": [{ "isexit": "", "tradetype": "Call" }] } },
+    { "name": "isexit_str_zero", "strategy": { "trades": [{ "isexit": "0", "tradetype": "Call" }] } },
+    { "name": "isexit_str_false", "strategy": { "trades": [{ "isexit": "false", "tradetype": "Call" }] } },
+    { "name": "isexit_empty_arr", "strategy": { "trades": [{ "isexit": [], "tradetype": "Call" }] } },
+    { "name": "isexit_nonempty_arr", "strategy": { "trades": [{ "isexit": [1], "tradetype": "Call" }] } },
+    { "name": "isexit_empty_obj", "strategy": { "trades": [{ "isexit": {}, "tradetype": "Call" }] } },
+    { "name": "isexit_nonempty_obj", "strategy": { "trades": [{ "isexit": { "a": 1 }, "tradetype": "Call" }] } },
+    {
+      "name": "mixed_null_and_types",
+      "strategy": {
+        "trades": [
+          null,
+          { "isexit": false, "tradetype": 123 },
+          { "isexit": false, "tradetype": null },
+          { "isexit": false },
+          { "isexit": false, "tradetype": "Put" }
+        ]
+      }
+    },
+    { "name": "trades_not_array", "strategy": { "trades": "bad" } }
+  ],
+  "routerCases": [
+    { "name": "init.nse", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" } },
+    { "name": "init.noexchange", "body": { "portfolio": {}, "action": "init" } },
+    { "name": "init.array_action", "body": { "portfolio": {}, "action": ["init"] } },
+    { "name": "noninit.invalid_exchange", "body": { "portfolio": { "exchange": "XYZ" }, "strategy": {}, "action": "updateltp" } },
+    { "name": "noninit.numeric_exchange", "body": { "portfolio": { "exchange": 123 }, "strategy": {}, "action": "updateltp" } },
+    { "name": "noninit.cboe", "body": { "portfolio": { "exchange": "CBOE" }, "strategy": {}, "action": "updateltp" } },
+    { "name": "nse.missing_strategy", "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp" } },
+    { "name": "nse.null_strategy", "body": { "portfolio": { "exchange": "NSE" }, "strategy": null, "action": "updateltp" } },
+    { "name": "nse.symboltype_null", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": null, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_false", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": false, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_zero", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": 0, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_number", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": 123, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_true", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": true, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_array", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": [], "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.symboltype_object", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": {}, "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.nosymbol", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "name": "x", "symboltype": "Indices", "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.unsupported_commodity", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "GOLD", "symboltype": "Commodity", "trades": [] }, "action": "updateltp" } },
+    { "name": "nse.null_trade_without_symbol", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symboltype": "Indices", "trades": [null] }, "action": "updateltp" } },
+    { "name": "nse.exited_then_null_trade", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symboltype": "Indices", "trades": [{ "isexit": true }, null] }, "action": "updateltp" } },
+    { "name": "nse.null_trade_with_direct_symbol", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "trades": [null] }, "action": "updateltp" } },
+    {
+      "name": "nse.resolve_from_trade_skip_zero",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symboltype": "Indices", "trades": [{ "isexit": false, "symbol": 0 }, { "isexit": false, "symbol": "TCS" }] },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.resolve_numeric_trade_symbol",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symboltype": "Indices", "trades": [{ "isexit": false, "symbol": 123 }] },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.isexit_zero_excluded",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "trades": [{ "isexit": 0, "tradetype": "Call" }] },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.basket_empty",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symboltype": "Equity", "ismultiplesymbol": true, "trades": [] },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.basket_invalid_only",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symboltype": "Equity", "ismultiplesymbol": true, "trades": [{ "symbol": "bad sym!" }, { "symbol": "" }] },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.basket_over_limit",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": {
+          "symboltype": "Equity",
+          "ismultiplesymbol": true,
+          "trades": [
+            { "symbol": "infy" },
+            { "symbol": "NSE:INFY-EQ" },
+            { "symbol": "TCS" },
+            { "symbol": "SBIN" },
+            { "symbol": "ITC" }
+          ]
+        },
+        "action": "updateltp"
+      }
+    },
+    {
+      "name": "nse.basket_null_trade",
+      "body": {
+        "portfolio": { "exchange": "NSE" },
+        "strategy": { "symboltype": "Equity", "ismultiplesymbol": true, "trades": [null] },
+        "action": "updateltp"
+      }
+    }
+  ]
+}

@@ -128,4 +128,11 @@ public static partial class Js
     }
 
     public static BsonValue Number(double value) => JsNumber.ToBson(value);
+
+    public static bool LooseEqualsString(BsonValue? value, string target) => value switch
+    {
+        { IsString: true } s => s.AsString == target,
+        BsonArray => ToString(value) == target,
+        _ => false,
+    };
 }

@@ -14,8 +14,8 @@ const EXTRA_MODELS = {
 };
 
 function usage() {
-  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir>");
-  console.error("Reads <collection>.ejson.json (stored documents) and writes.json (write inputs), writes *.oracle.json with Node output.");
+  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data]");
+  console.error("Reads <collection>.ejson.json (stored documents) and *.json inputs, writes *.oracle.json with Node output.");
   process.exit(2);
 }
 
@@ -164,18 +164,93 @@ function jwtOracle(inDir, outDir) {
   console.log(`jwt: ${output.length} cases -> ${target}`);
 }
 
+async function dataOracle(inDir, outDir) {
+  const source = path.join(inDir, "data.json");
+  if (!fs.existsSync(source)) {
+    return;
+  }
+  requireFromServer("express-async-errors");
+  const spec = JSON.parse(fs.readFileSync(source, "utf8"));
+  const prevConfig = global.appConfig;
+  global.appConfig = { basketMaxSymbols: spec.basketMaxSymbols };
+  const seed = require(path.join(SERVER_DIR, "src", "data", "masterdata.seed.json"));
+  const masterData = require(path.join(SERVER_DIR, "src", "common", "masterData.js"));
+  const nse = require(path.join(SERVER_DIR, "src", "dataprovidercontroller", "nse.js"));
+  const router = require(path.join(SERVER_DIR, "src", "dataprovidercontroller", "index.js"));
+
+  function invokeRouter(body) {
+    const cloned = JSON.parse(JSON.stringify(body));
+    return new Promise((resolve) => {
+      router(
+        { method: "POST", url: "/", body: cloned },
+        {
+          json(val) {
+            resolve({ error: null, result: JSON.parse(JSON.stringify(val)) });
+          },
+        },
+        (err) => {
+          resolve({ error: err ? err.message : "unhandled", result: null });
+        }
+      );
+    });
+  }
+
+  try {
+    const lotSizeCases = spec.lotSizeCases.map((c) => ({
+      name: c.name,
+      result: masterData.getLotSize("symbol" in c ? c.symbol : undefined, "expiry" in c ? c.expiry : undefined),
+    }));
+
+    const tradeTypeCases = spec.tradeTypeCases.map((c) => ({
+      name: c.name,
+      result: JSON.parse(JSON.stringify(nse.getTradeTypes(c.strategy))),
+    }));
+
+    const routerCases = [];
+    for (const c of spec.routerCases) {
+      const res = await invokeRouter(c.body);
+      routerCases.push({ name: c.name, ...res });
+    }
+
+    let customSeedSymbols;
+    const origDatasets = seed.datasets;
+    try {
+      seed.datasets = spec.customSeed.datasets;
+      customSeedSymbols = JSON.parse(JSON.stringify(nse.buildSymbols()));
+    } finally {
+      seed.datasets = origDatasets;
+    }
+
+    const output = { lotSizeCases, customSeedSymbols, tradeTypeCases, routerCases };
+    const target = path.join(outDir, "data.oracle.json");
+    fs.writeFileSync(target, JSON.stringify(output, null, 2) + "\n");
+    console.log(`data: ${routerCases.length} router + ${lotSizeCases.length} lotsize + ${tradeTypeCases.length} tradetype cases -> ${target}`);
+  } finally {
+    global.appConfig = prevConfig;
+  }
+}
+
 async function main() {
-  const [inDir, outDir] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const [inDir, outDir] = args;
   if (!inDir || !outDir) {
     usage();
   }
+  let only = null;
+  for (let i = 2; i < args.length; i++) {
+    if (args[i] === "--only" && args[i + 1]) {
+      only = new Set(args[++i].split(",").map((s) => s.trim()).filter(Boolean));
+    }
+  }
+  const run = (name) => !only || only.has(name);
   const { EJSON } = requireFromServer("bson");
   fs.mkdirSync(outDir, { recursive: true });
-  readOracle(EJSON, inDir, outDir);
-  writeOracle(EJSON, inDir, outDir);
-  await saveOracle(EJSON, inDir, outDir);
-  jsValueOracle(inDir, outDir);
-  jwtOracle(inDir, outDir);
+  if (run("read")) readOracle(EJSON, inDir, outDir);
+  if (run("writes")) writeOracle(EJSON, inDir, outDir);
+  if (run("saves")) await saveOracle(EJSON, inDir, outDir);
+  if (run("jsvalues")) jsValueOracle(inDir, outDir);
+  if (run("jwt")) jwtOracle(inDir, outDir);
+  if (run("data")) await dataOracle(inDir, outDir);
   process.exit(0);
 }
 

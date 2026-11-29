@@ -1,7 +1,9 @@
+using System.Net;
 using PaperTrade.Api.Auth;
 using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
 using PaperTrade.Api.Data;
+using PaperTrade.Api.DataProviders;
 using PaperTrade.Api.Endpoints;
 
 var envFile = DotEnv.Load(Directory.GetCurrentDirectory());
@@ -69,6 +71,12 @@ builder.WebHost.ConfigureKestrel(options =>
 builder.Services.AddSingleton(config);
 builder.Services.AddSingleton(mongo);
 builder.Services.AddSingleton<MasterDataContext>();
+builder.Services.AddSingleton<MasterDataService>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<MasterDataService>());
+builder.Services.AddSingleton<NseProvider>();
+builder.Services.AddHttpClient("cboe", client => client.Timeout = TimeSpan.FromSeconds(15))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
+builder.Services.AddSingleton<CboeProvider>();
 builder.Services.AddSingleton<CommonRepository>();
 builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
 builder.Services.AddNodeJwt(config);
@@ -80,6 +88,7 @@ app.UseMiddleware<NodeCorsMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseApiDocs();
 app.UseMiddleware<AuthGateMiddleware>();
+app.UseDataDisabledGate(config);
 
 app.UseRouting();
 app.Use((context, next) =>
@@ -96,6 +105,10 @@ app.MapStrategyEndpoints();
 app.MapPortfolioEndpoints();
 app.MapTradeEndpoints();
 app.MapSplitPlanEndpoints();
+if (config.EnableDataApi)
+{
+    app.MapDataEndpoints();
+}
 
 app.UseEndpoints(_ => { });
 
