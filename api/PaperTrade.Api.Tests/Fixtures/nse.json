@@ -1,0 +1,447 @@
+{
+  "config": {
+    "nseEquitiesApi": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=PARAMETER",
+    "nseEquitiesFuturesApi": "https://www.nseindia.com/api/quote-derivative?symbol=PARAMETER",
+    "nseEquitiesOptionsApi": "https://www.nseindia.com/api/option-chain-equities?symbol=PARAMETER",
+    "nseIndicesOptionsApi": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=PARAMETER&expiry=DATE",
+    "nseCurrencyFuturesListApi2": "https://www.nseindia.com/api/currencyDerivatives-futures",
+    "nseCurrencyOptionsApi": "https://www.nseindia.com/api/option-chain-currency?symbol=PARAMETER",
+    "basketMaxSymbols": 4
+  },
+  "cookieCases": [
+    { "name": "empty", "existing": "", "setCookie": [] },
+    { "name": "nulls", "existing": null, "setCookie": null },
+    { "name": "fresh_cookies", "existing": "", "setCookie": ["nsit=abc123; Path=/; HttpOnly", "nseappid=xyz789; Secure; SameSite=None"] },
+    { "name": "overwrite_and_preserve_order", "existing": "a=1; b=2; c=3", "setCookie": ["b=22; Path=/", "d=4=5; Secure", "invalid", "=nokey"] }
+  ],
+  "formatDateCases": [
+    "2026-11-26",
+    "2026-11-05",
+    "2026-99-01",
+    "bad"
+  ],
+  "encodeUriCases": [
+    "INFY",
+    "M&M",
+    "GVT&D",
+    "BAJAJ-AUTO",
+    "NIFTY 50",
+    "A!*'()~._-B"
+  ],
+  "normalizeEquityCases": [
+    { "name": "null_payload", "symbol": "INFY", "raw": null },
+    {
+      "name": "legacy_shape",
+      "symbol": "INFY",
+      "raw": { "priceInfo": { "lastPrice": 1520.5, "open": 1500 }, "info": { "companyName": "Infosys Limited" } }
+    },
+    {
+      "name": "nextapi_orderbook",
+      "symbol": "INFY",
+      "raw": {
+        "equityResponse": [
+          {
+            "orderBook": { "lastPrice": "1535.75" },
+            "metaData": { "companyName": "Infosys Limited", "open": 1510, "previousClose": 1505, "closePrice": 0, "dayHigh": 1540, "dayLow": 1508 }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nextapi_tradeinfo_fallback_and_spread",
+      "symbol": "TCS",
+      "raw": {
+        "extraTop": 1,
+        "equityResponse": [
+          {
+            "orderBook": { "lastPrice": null },
+            "tradeInfo": { "lastPrice": 3820 },
+            "priceInfo": { "vwap": 3810, "open": 999 },
+            "metaData": { "previousClose": 3800 }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nextapi_closeprice_zero_not_skipped",
+      "symbol": "SBIN",
+      "raw": { "equityResponse": [{ "metaData": { "closePrice": 0, "previousClose": 810 } }] }
+    },
+    {
+      "name": "nextapi_missing_metadata",
+      "symbol": "ITC",
+      "raw": { "equityResponse": [{ "priceInfo": { "lastPrice": 475.25 } }] }
+    },
+    {
+      "name": "nextapi_nan_lastprice",
+      "symbol": "WIPRO",
+      "raw": { "equityResponse": [{ "orderBook": { "lastPrice": "N/A" }, "metaData": { "companyName": "Wipro" } }] }
+    },
+    { "name": "unexpected_shape", "symbol": "LT", "raw": { "unexpected": true } }
+  ],
+  "equityQuoteMock": {
+    "INFY": {
+      "equityResponse": [{ "orderBook": { "lastPrice": 1540.25 }, "metaData": { "companyName": "Infosys Limited" } }]
+    },
+    "TCS": {
+      "priceInfo": { "lastPrice": 3850 }
+    },
+    "ZERO": {
+      "priceInfo": { "lastPrice": 0 }
+    },
+    "MISSING": null,
+    "THROWS": "__THROW__"
+  },
+  "equityQuoteSymbols": ["INFY", "TCS", "ZERO", "MISSING", "THROWS"],
+  "payloads": {
+    "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY": {
+      "equityResponse": [{ "orderBook": { "lastPrice": 1540.25 }, "metaData": { "companyName": "Infosys Limited", "open": 1520, "previousClose": 1515, "closePrice": 0, "dayHigh": 1550, "dayLow": 1518 } }]
+    },
+    "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=M%26M": {
+      "priceInfo": { "lastPrice": 2980.5 },
+      "info": { "companyName": "Mahindra & Mahindra Limited" }
+    },
+    "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=TCS": {
+      "priceInfo": { "lastPrice": 3850 },
+      "info": { "companyName": "Tata Consultancy Services Limited" }
+    },
+    "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=ZERO": {
+      "priceInfo": { "lastPrice": 0 }
+    },
+    "https://www.nseindia.com/api/quote-derivative?symbol=INFY": {
+      "stocks": []
+    },
+    "https://www.nseindia.com/api/option-chain-equities?symbol=INFY": {
+      "records": {
+        "expiryDates": ["26-Nov-2026"],
+        "data": [
+          { "expiryDate": "26-Nov-2026", "strikePrice": 1550, "CE": { "lastPrice": 28.4 }, "PE": { "lastPrice": 19.1 } }
+        ]
+      }
+    },
+    "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY": {
+      "data": [
+        { "instrumentType": "OPTIDX", "underlying": "NIFTY", "expiryDate": "26-Nov-2026", "lastPrice": 999 },
+        { "instrumentType": "FUTIDX", "underlying": "NIFTY", "expiryDate": "26-Nov-2026", "lastPrice": "25145.6" },
+        { "instrumentType": "FUTIDX", "underlying": "NIFTY", "expiryDate": "24-Dec-2026", "lastPrice": 0 }
+      ]
+    },
+    "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026": {
+      "records": {
+        "expiryDates": ["26-Nov-2026", null, "03-Dec-2026"],
+        "data": [
+          { "expiryDate": "26-Nov-2026", "strikePrice": 25000, "CE": { "lastPrice": 122.35 }, "PE": { "lastPrice": 0 } },
+          { "expiryDates": "26-Nov-2026", "strikePrice": 25100, "PE": { "lastPrice": 84.5 } },
+          { "expiryDate": "26-Nov-2026", "strikePrice": 25200, "PE": { "lastPrice": 140 } },
+          { "expiryDate": "26-Nov-2026", "strikePrice": 25200, "CE": { "lastPrice": 55.5 } },
+          { "expiryDate": "26-Nov-2026", "strikePrice": "abc ", "CE": { "lastPrice": 17.5 } }
+        ]
+      }
+    },
+    "https://www.nseindia.com/api/currencyDerivatives-futures": {
+      "data": [
+        { "unit": "usd", "rate": "84.5125" },
+        { "unit": "EUR", "rate": "N/A" },
+        { "unit": 123, "rate": "99.5" }
+      ]
+    },
+    "https://www.nseindia.com/api/option-chain-currency?symbol=USDINR": {
+      "records": {
+        "expiryDates": ["26-Nov-2026"],
+        "data": [
+          { "expiryDate": "26-Nov-2026", "strikePrice": 84.5, "CE": { "lastPrice": 0.215 } }
+        ]
+      }
+    }
+  },
+  "getCases": [
+    {
+      "name": "equity.updateall",
+      "action": "updateall",
+      "strategy": {
+        "symbol": "infy",
+        "symboltype": "Equity",
+        "trades": [{ "symbol": "INFY", "tradetype": "Equity", "isexit": false, "price": 1400, "lasttradedprice": 1400 }]
+      }
+    },
+    {
+      "name": "equity.updateexit_ampersand_symbol",
+      "action": "updateexit",
+      "strategy": {
+        "symbol": "M&M",
+        "symboltype": "Equity",
+        "trades": [
+          { "symbol": "M&M", "tradetype": "Equity", "isexit": false, "price": 2800, "lasttradedprice": 2800 },
+          { "symbol": "M&M", "tradetype": "Stock", "isexit": true, "price": 2850, "lasttradedprice": 2850 }
+        ]
+      }
+    },
+    {
+      "name": "equity.updateltp_null_payload",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "UNLISTED",
+        "symboltype": "Equity",
+        "trades": [{ "symbol": "UNLISTED", "tradetype": "Equity", "isexit": false, "price": 100, "lasttradedprice": 105 }]
+      }
+    },
+    {
+      "name": "equity.combined_legs",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "INFY",
+        "symboltype": "Equity",
+        "expiry": "2026-11-26",
+        "trades": [
+          { "symbol": "INFY", "tradetype": "Equity", "isexit": false, "price": 1400, "lasttradedprice": 0 },
+          { "symbol": "INFY", "tradetype": "Future", "isexit": false, "price": 1410, "lasttradedprice": 1410 },
+          { "symbol": "INFY", "tradetype": "Call", "selectedstrike": 1550, "isexit": false, "price": 20, "lasttradedprice": 0 }
+        ]
+      }
+    },
+    {
+      "name": "basket.all_found_and_deduped",
+      "action": "updateltp",
+      "strategy": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          { "symbol": " infy ", "tradetype": "Equity", "isexit": false, "price": 1400, "lasttradedprice": 0 },
+          { "symbol": "NSE:INFY-EQ", "tradetype": "Equity", "isexit": true, "price": 1450, "lasttradedprice": 0 },
+          { "symbol": "TCS.NS", "tradetype": "Equity", "isexit": false, "price": 3700, "lasttradedprice": 0 }
+        ]
+      }
+    },
+    {
+      "name": "basket.partial_missing_and_invalid",
+      "action": "updateexit",
+      "strategy": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          { "symbol": "INFY", "tradetype": "Equity", "isexit": true, "price": 1400, "lasttradedprice": 0 },
+          { "symbol": "BAD SYM!", "tradetype": "Equity", "isexit": false, "price": 50, "lasttradedprice": 55 },
+          { "symbol": "NOTAREALSYM", "tradetype": "Equity", "isexit": false, "price": 10, "lasttradedprice": 12 },
+          { "symbol": "ZERO", "tradetype": "Equity", "isexit": false, "price": 20, "lasttradedprice": 22 }
+        ]
+      }
+    },
+    {
+      "name": "indices.futures.updateltp",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          { "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 0 },
+          { "symbol": "NIFTY", "tradetype": "Equity", "isexit": false, "price": 100, "lasttradedprice": 100 }
+        ]
+      }
+    },
+    {
+      "name": "indices.futures.updateexit",
+      "action": "updateexit",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          { "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 0 },
+          { "symbol": "NIFTY", "tradetype": "Future", "isexit": true, "price": 25010, "lasttradedprice": 0 }
+        ]
+      }
+    },
+    {
+      "name": "indices.futures.missing_expiry",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "",
+        "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 25050 }]
+      }
+    },
+    {
+      "name": "indices.futures.unmatched_expiry",
+      "action": "updateall",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-31",
+        "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 25050 }]
+      }
+    },
+    {
+      "name": "indices.futures.zero_price_ignored",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-24",
+        "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 25050 }]
+      }
+    },
+    {
+      "name": "indices.futures.getexpiries_no_quoteerror",
+      "action": "getexpiries",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-31",
+        "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 25050 }]
+      }
+    },
+    {
+      "name": "indices.options.updateall",
+      "action": "updateall",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          { "tradetype": "Call", "selectedstrike": 25000, "isexit": false, "price": 10, "lasttradedprice": 10 },
+          { "tradetype": "Put", "selectedstrike": "25000", "isexit": false, "price": 20, "lasttradedprice": 20 },
+          { "tradetype": "Put", "selectedstrike": 25100, "isexit": false, "price": 30, "lasttradedprice": 30 },
+          { "tradetype": "Call", "selectedstrike": 25200, "isexit": false, "price": 40, "lasttradedprice": 40 }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.getexpiries",
+      "action": "getexpiries",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [{ "tradetype": "Call", "selectedstrike": 25000, "isexit": false, "price": 10, "lasttradedprice": 10 }]
+      }
+    },
+    {
+      "name": "indices.options.getexpiries_null_payload",
+      "action": "getexpiries",
+      "strategy": {
+        "symbol": "BANKNIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [{ "tradetype": "Call", "selectedstrike": 52000, "isexit": false, "price": 10, "lasttradedprice": 10 }]
+      }
+    },
+    {
+      "name": "currency.futures.updateexit",
+      "action": "updateexit",
+      "strategy": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [
+          { "symbol": "USDINR", "tradetype": "Future", "isexit": false, "price": 84.1, "lasttradedprice": 0 },
+          { "symbol": "USDINR", "tradetype": "Future", "isexit": true, "price": 84.2, "lasttradedprice": 0 }
+        ]
+      }
+    },
+    {
+      "name": "currency.futures.nan_rate",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "EURINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [{ "symbol": "EURINR", "tradetype": "Future", "isexit": false, "price": 90, "lasttradedprice": 90.5 }]
+      }
+    },
+    {
+      "name": "currency.options.updateltp",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [{ "symbol": "USDINR", "tradetype": "Call", "selectedstrike": 84.5, "isexit": false, "price": 0.15, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "equity.non_object_trades",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "INFY",
+        "symboltype": "Equity",
+        "trades": [5, "x", [1], true, { "symbol": "INFY", "tradetype": "Equity", "isexit": false, "price": 1400, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "equity.null_trade_throws",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "INFY",
+        "symboltype": "Equity",
+        "trades": [null, { "symbol": "INFY", "tradetype": "Equity", "isexit": false, "price": 1400, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "indices.futures.non_object_trades",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [5, { "symbol": "NIFTY", "tradetype": "Future", "isexit": false, "price": 25000, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "indices.options.non_object_and_trailing_space_strike",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          5,
+          "x",
+          { "tradetype": "Call", "selectedstrike": " abc ", "isexit": false, "price": 1, "lasttradedprice": 0 },
+          { "tradetype": "Call", "selectedstrike": "25000 ", "isexit": false, "price": 1, "lasttradedprice": 0 }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.quote_in_strike_throws",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [{ "tradetype": "Call", "selectedstrike": "a\"b", "isexit": false, "price": 1, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "indices.options.backtick_in_strike_throws",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [{ "tradetype": "Call", "selectedstrike": "a`b", "isexit": false, "price": 1, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "currency.futures.non_object_trades",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [5, { "symbol": "USDINR", "tradetype": "Future", "isexit": false, "price": 84, "lasttradedprice": 0 }]
+      }
+    },
+    {
+      "name": "currency.futures.numeric_unit_throws",
+      "action": "updateltp",
+      "strategy": {
+        "symbol": "GBPINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [{ "symbol": "GBPINR", "tradetype": "Future", "isexit": false, "price": 105, "lasttradedprice": 0 }]
+      }
+    }
+  ]
+}

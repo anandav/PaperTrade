@@ -103,13 +103,21 @@ public class MasterDataTests
             $"{name}: expected {expectedJson}, got {BsonJson.Serialize(actual)}");
     }
 
+    private static NseProvider CreateNseProvider(MasterDataService master, AppConfig config)
+    {
+        var cache = new TtlCache(config);
+        var client = new NseClient(cache, (_, _, _) => Task.FromResult<BsonValue?>(null), NullLogger<NseClient>.Instance);
+        var quotes = new EquityQuotes(client, config, NullLogger<EquityQuotes>.Instance);
+        return new NseProvider(master, client, quotes, config, NullLogger<NseProvider>.Instance);
+    }
+
     [Fact]
     public async Task Custom_seed_build_symbols_matches_node_oracle()
     {
         var customSeed = ParseBson(DataInput["customSeed"]).AsBsonDocument;
         var master = new MasterDataService(false, null, customSeed, NullLogger<MasterDataService>.Instance, TimeProvider.System);
         await master.StartAsync(CancellationToken.None);
-        var nse = new NseProvider(master, new AppConfig(), NullLogger<NseProvider>.Instance);
+        var nse = CreateNseProvider(master, new AppConfig());
 
         var actual = nse.BuildSymbols();
         Assert.Equal(OracleJson.Canonical(DataOracle["customSeedSymbols"]), SerializeCanonical(actual));
@@ -133,7 +141,7 @@ public class MasterDataTests
         var config = new AppConfig { BasketMaxSymbols = DataInput["basketMaxSymbols"]!.GetValue<int>() };
         var master = new MasterDataService(new MasterDataContext(config), NullLogger<MasterDataService>.Instance);
         await master.StartAsync(CancellationToken.None);
-        var nse = new NseProvider(master, config, NullLogger<NseProvider>.Instance);
+        var nse = CreateNseProvider(master, config);
         var cboe = new CboeProvider((_, _) => Task.FromResult<string?>(null), config, NullLogger<CboeProvider>.Instance, TimeProvider.System);
 
         var body = ParseBson(JsonNode.Parse(bodyJson));
@@ -346,50 +354,18 @@ public class MasterDataTests
         Assert.True((await badJsonCboe.GetInitAsync(CancellationToken.None)).IsBsonNull);
     }
 
-    [Fact]
-    public async Task Live_quote_branches_return_501_until_phase_5()
-    {
-        var config = new AppConfig { BasketMaxSymbols = 3 };
-        var master = new MasterDataService(new MasterDataContext(config), NullLogger<MasterDataService>.Instance);
-        await master.StartAsync(CancellationToken.None);
-        var nse = new NseProvider(master, config, NullLogger<NseProvider>.Instance);
-        var cboe = new CboeProvider((_, _) => Task.FromResult<string?>(null), config, NullLogger<CboeProvider>.Instance, TimeProvider.System);
-
-        var activeOption = new BsonDocument
-        {
-            ["symboltype"] = "Indices",
-            ["trades"] = new BsonArray { new BsonDocument { ["symbol"] = "NIFTY", ["tradetype"] = "Call", ["isexit"] = false } },
-        };
-        var ex1 = await Assert.ThrowsAsync<ApiException>(() => DataEndpoints.HandleBodyAsync(
-            new BsonDocument { ["portfolio"] = new BsonDocument("exchange", "NSE"), ["strategy"] = activeOption, ["action"] = "updateltp" },
-            nse,
-            cboe,
-            CancellationToken.None));
-        Assert.Equal(StatusCodes.Status501NotImplemented, ex1.StatusCode);
-
-        var validBasket = new BsonDocument
-        {
-            ["symboltype"] = "Equity",
-            ["ismultiplesymbol"] = true,
-            ["trades"] = new BsonArray { new BsonDocument { ["symbol"] = "INFY" } },
-        };
-        var ex2 = await Assert.ThrowsAsync<ApiException>(() => DataEndpoints.HandleBodyAsync(
-            new BsonDocument { ["portfolio"] = new BsonDocument("exchange", "NSE"), ["strategy"] = validBasket, ["action"] = "updateltp" },
-            nse,
-            cboe,
-            CancellationToken.None));
-        Assert.Equal(StatusCodes.Status501NotImplemented, ex2.StatusCode);
-    }
-
     private static (RequestDelegate Pipeline, IServiceProvider Services) BuildDataPipeline(AppConfig config)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.Logging.ClearProviders();
         builder.Services.AddSingleton(config);
         builder.Services.AddSingleton<MasterDataContext>();
-        builder.Services.AddSingleton(sp => new MasterDataService(false, null, MinimalSeed(), NullLogger<MasterDataService>.Instance, TimeProvider.System));
+        builder.Services.AddSingleton(_ => new MasterDataService(false, null, MinimalSeed(), NullLogger<MasterDataService>.Instance, TimeProvider.System));
+        builder.Services.AddSingleton<TtlCache>();
+        builder.Services.AddSingleton(sp => new NseClient(sp.GetRequiredService<TtlCache>(), (_, _, _) => Task.FromResult<BsonValue?>(null), NullLogger<NseClient>.Instance));
+        builder.Services.AddSingleton<EquityQuotes>();
         builder.Services.AddSingleton<NseProvider>();
-        builder.Services.AddSingleton(sp => new CboeProvider((_, _) => Task.FromResult<string?>(null), config, NullLogger<CboeProvider>.Instance, TimeProvider.System));
+        builder.Services.AddSingleton(_ => new CboeProvider((_, _) => Task.FromResult<string?>(null), config, NullLogger<CboeProvider>.Instance, TimeProvider.System));
         builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
 
         var app = builder.Build();

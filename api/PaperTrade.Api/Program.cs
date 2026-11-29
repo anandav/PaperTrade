@@ -73,6 +73,9 @@ builder.Services.AddSingleton(mongo);
 builder.Services.AddSingleton<MasterDataContext>();
 builder.Services.AddSingleton<MasterDataService>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<MasterDataService>());
+builder.Services.AddSingleton<TtlCache>();
+builder.Services.AddSingleton<NseClient>();
+builder.Services.AddSingleton<EquityQuotes>();
 builder.Services.AddSingleton<NseProvider>();
 builder.Services.AddHttpClient("cboe", client => client.Timeout = TimeSpan.FromSeconds(15))
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });

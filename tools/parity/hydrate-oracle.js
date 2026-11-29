@@ -14,7 +14,7 @@ const EXTRA_MODELS = {
 };
 
 function usage() {
-  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data]");
+  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data,nse]");
   console.error("Reads <collection>.ejson.json (stored documents) and *.json inputs, writes *.oracle.json with Node output.");
   process.exit(2);
 }
@@ -230,6 +230,140 @@ async function dataOracle(inDir, outDir) {
   }
 }
 
+async function nseOracle(inDir, outDir) {
+  const source = path.join(inDir, "nse.json");
+  if (!fs.existsSync(source)) {
+    return;
+  }
+  const spec = JSON.parse(fs.readFileSync(source, "utf8"));
+  const prevConfig = global.appConfig;
+  global.appConfig = { ...spec.config };
+
+  const nse = require(path.join(SERVER_DIR, "src", "dataprovidercontroller", "nse.js"));
+  const { getEquityQuotes } = require(path.join(SERVER_DIR, "src", "common", "equityQuotes.js"));
+  const origGetData = nse.getData;
+
+  try {
+    const cookieCases = spec.cookieCases.map((c) => ({
+      name: c.name,
+      parsed: nse.parseSetCookieHeader(c.setCookie),
+      merged: nse.mergeCookies(c.existing, c.setCookie),
+    }));
+
+    const formatDateCases = spec.formatDateCases.map((input) => ({
+      input,
+      result: nse.formatDate(input),
+    }));
+
+    const encodeUriCases = spec.encodeUriCases.map((input) => ({
+      input,
+      result: encodeURIComponent(input),
+    }));
+
+    const normalizeEquityCases = spec.normalizeEquityCases.map((c) => ({
+      name: c.name,
+      result: JSON.parse(JSON.stringify(nse.normalizeEquityQuote(c.raw ? JSON.parse(JSON.stringify(c.raw)) : c.raw, c.symbol))),
+    }));
+
+    nse.getData = async function (url) {
+      const m = /[?&]symbol=([^&]+)/.exec(url || "");
+      const sym = m ? decodeURIComponent(m[1]) : "";
+      const mock = spec.equityQuoteMock[sym];
+      if (mock === "__THROW__") {
+        throw new Error("simulated network failure");
+      }
+      return mock ? JSON.parse(JSON.stringify(mock)) : null;
+    };
+    const equityQuotesResult = JSON.parse(JSON.stringify(await getEquityQuotes(spec.equityQuoteSymbols, { concurrency: 2 })));
+
+    const getCases = [];
+    for (const c of spec.getCases) {
+      const calls = [];
+      nse.getData = async function (url, options) {
+        calls.push({ url, options: options || null });
+        const payload = Object.prototype.hasOwnProperty.call(spec.payloads, url) ? spec.payloads[url] : null;
+        return payload ? JSON.parse(JSON.stringify(payload)) : null;
+      };
+      try {
+        const result = await nse.Get({ exchange: "NSE" }, JSON.parse(JSON.stringify(c.strategy)), c.action);
+        getCases.push({ name: c.name, error: null, calls, result: JSON.parse(JSON.stringify(result)) });
+      } catch (err) {
+        getCases.push({ name: c.name, error: err.message, calls, result: null });
+      }
+    }
+
+    nse.getData = origGetData;
+    const axios = requireFromServer("axios").default;
+    const origAxiosGet = axios.get;
+    const origSetTimeout = global.setTimeout;
+    const httpRequests = [];
+    let apiAttempt = 0;
+    let reqCounter = 0;
+    global.setTimeout = (fn) => {
+      fn();
+      return 0;
+    };
+    axios.get = async function (url, cfg) {
+      reqCounter++;
+      httpRequests.push({
+        url,
+        headers: Object.entries(cfg.headers || {}),
+      });
+      if (url === "https://www.nseindia.com/") {
+        return {
+          status: 200,
+          headers: { "set-cookie": [`nsit=home${reqCounter}; Path=/; HttpOnly`, "ak=1; Secure"] },
+          data: "<html></html>",
+        };
+      }
+      if (url.includes("/get-quotes/equity")) {
+        return {
+          status: 200,
+          headers: { "set-cookie": ["ak=2; Path=/", "warm=ok; Path=/"] },
+          data: "<html></html>",
+        };
+      }
+      apiAttempt++;
+      if (apiAttempt === 1) {
+        return { status: 403, headers: {}, data: "Forbidden" };
+      }
+      if (apiAttempt === 2) {
+        return { status: 503, headers: {}, data: "Unavailable" };
+      }
+      return {
+        status: 200,
+        headers: { "set-cookie": ["api=done; Path=/"] },
+        data: { priceInfo: { lastPrice: 1500 } },
+      };
+    };
+
+    let httpFlow;
+    try {
+      const r1 = await nse.getData("https://www.nseindia.com/api/quote?symbol=INFY", {
+        referer: "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+        warmPath: "/get-quotes/equity?symbol=INFY",
+      });
+      const r2 = await nse.getData("https://www.nseindia.com/api/quote?symbol=INFY", {
+        referer: "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+        warmPath: "/get-quotes/equity?symbol=INFY",
+      });
+      const r3 = await nse.getData("https://www.nseindia.com/api/quote?symbol=TCS");
+      httpFlow = { requests: httpRequests, first: r1, cachedHit: r2, secondSymbol: r3 };
+    } finally {
+      axios.get = origAxiosGet;
+      global.setTimeout = origSetTimeout;
+    }
+
+    const output = { cookieCases, formatDateCases, encodeUriCases, normalizeEquityCases, equityQuotesResult, getCases, httpFlow };
+    const target = path.join(outDir, "nse.oracle.json");
+    fs.writeFileSync(target, JSON.stringify(output, null, 2) + "\n");
+    console.log(`nse: ${getCases.length} get + ${normalizeEquityCases.length} normalize + ${cookieCases.length} cookie cases -> ${target}`);
+  } finally {
+    nse.getData = origGetData;
+    global.appConfig = prevConfig;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const [inDir, outDir] = args;
@@ -251,6 +385,7 @@ async function main() {
   if (run("jsvalues")) jsValueOracle(inDir, outDir);
   if (run("jwt")) jwtOracle(inDir, outDir);
   if (run("data")) await dataOracle(inDir, outDir);
+  if (run("nse")) await nseOracle(inDir, outDir);
   process.exit(0);
 }
 

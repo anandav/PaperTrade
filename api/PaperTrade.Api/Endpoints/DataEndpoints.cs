@@ -99,7 +99,7 @@ public static class DataEndpoints
 
         if (exchange == "nse")
         {
-            return nse.GetNonInit(strategy, action);
+            return await nse.GetNonInitAsync(strategy, action, cancellationToken);
         }
         if (exchange == "cboe")
         {

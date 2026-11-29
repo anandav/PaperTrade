@@ -5,6 +5,7 @@ using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
 using PaperTrade.Api.Data;
 using PaperTrade.Api.Data.Schema;
+using PaperTrade.Api.DataProviders;
 using static PaperTrade.Api.Endpoints.EndpointHelpers;
 
 namespace PaperTrade.Api.Endpoints;
@@ -12,6 +13,7 @@ namespace PaperTrade.Api.Endpoints;
 public static class SplitPlanEndpoints
 {
     public const int MaxQuotes = 50;
+    public const int QuoteBatch = 4;
 
     private static readonly string[] AllocationModes = ["equal", "profit_desc", "profit_asc"];
 
@@ -155,7 +157,7 @@ public static class SplitPlanEndpoints
         return Json(new BsonDocument("plans", ToArray(await ListPlansAsync(db, userId, ct))));
     }
 
-    private static async Task<IResult> Quotes(HttpContext context, AppConfig config)
+    private static async Task<IResult> Quotes(HttpContext context, AppConfig config, EquityQuotes equityQuotes)
     {
         if (!config.EnableDataApi)
         {
@@ -172,6 +174,11 @@ public static class SplitPlanEndpoints
         {
             throw new ApiException(StatusCodes.Status400BadRequest, $"Ask for at most {MaxQuotes} symbols at a time.");
         }
-        throw new ApiException(StatusCodes.Status501NotImplemented, "Live quotes are not available yet.");
+        var quotes = await equityQuotes.GetEquityQuotesAsync(symbols, QuoteBatch, context.RequestAborted);
+        return Json(new BsonDocument
+        {
+            ["quotes"] = quotes,
+            ["fetchedon"] = new BsonDateTime(Now()),
+        });
     }
 }

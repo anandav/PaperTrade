@@ -1,0 +1,1551 @@
+{
+  "cookieCases": [
+    {
+      "name": "empty",
+      "parsed": "",
+      "merged": ""
+    },
+    {
+      "name": "nulls",
+      "parsed": "",
+      "merged": ""
+    },
+    {
+      "name": "fresh_cookies",
+      "parsed": "nsit=abc123; nseappid=xyz789",
+      "merged": "nsit=abc123; nseappid=xyz789"
+    },
+    {
+      "name": "overwrite_and_preserve_order",
+      "parsed": "b=22; d=4=5; invalid; =nokey",
+      "merged": "a=1; b=22; c=3; d=4=5"
+    }
+  ],
+  "formatDateCases": [
+    {
+      "input": "2026-11-26",
+      "result": "26-Nov-2026"
+    },
+    {
+      "input": "2026-11-05",
+      "result": "05-Nov-2026"
+    },
+    {
+      "input": "2026-99-01",
+      "result": "01-undefined-2026"
+    },
+    {
+      "input": "bad",
+      "result": "undefined-undefined-bad"
+    }
+  ],
+  "encodeUriCases": [
+    {
+      "input": "INFY",
+      "result": "INFY"
+    },
+    {
+      "input": "M&M",
+      "result": "M%26M"
+    },
+    {
+      "input": "GVT&D",
+      "result": "GVT%26D"
+    },
+    {
+      "input": "BAJAJ-AUTO",
+      "result": "BAJAJ-AUTO"
+    },
+    {
+      "input": "NIFTY 50",
+      "result": "NIFTY%2050"
+    },
+    {
+      "input": "A!*'()~._-B",
+      "result": "A!*'()~._-B"
+    }
+  ],
+  "normalizeEquityCases": [
+    {
+      "name": "null_payload",
+      "result": null
+    },
+    {
+      "name": "legacy_shape",
+      "result": {
+        "priceInfo": {
+          "lastPrice": 1520.5,
+          "open": 1500
+        },
+        "info": {
+          "companyName": "Infosys Limited"
+        }
+      }
+    },
+    {
+      "name": "nextapi_orderbook",
+      "result": {
+        "equityResponse": [
+          {
+            "orderBook": {
+              "lastPrice": "1535.75"
+            },
+            "metaData": {
+              "companyName": "Infosys Limited",
+              "open": 1510,
+              "previousClose": 1505,
+              "closePrice": 0,
+              "dayHigh": 1540,
+              "dayLow": 1508
+            }
+          }
+        ],
+        "priceInfo": {
+          "lastPrice": 1535.75,
+          "open": 1510,
+          "previousClose": 1505,
+          "close": 0,
+          "dayHigh": 1540,
+          "dayLow": 1508
+        },
+        "info": {
+          "companyName": "Infosys Limited",
+          "open": 1510,
+          "previousClose": 1505,
+          "closePrice": 0,
+          "dayHigh": 1540,
+          "dayLow": 1508
+        }
+      }
+    },
+    {
+      "name": "nextapi_tradeinfo_fallback_and_spread",
+      "result": {
+        "extraTop": 1,
+        "equityResponse": [
+          {
+            "orderBook": {
+              "lastPrice": null
+            },
+            "tradeInfo": {
+              "lastPrice": 3820
+            },
+            "priceInfo": {
+              "vwap": 3810,
+              "open": 999
+            },
+            "metaData": {
+              "previousClose": 3800
+            }
+          }
+        ],
+        "priceInfo": {
+          "vwap": 3810,
+          "lastPrice": 3820,
+          "previousClose": 3800
+        },
+        "info": {
+          "previousClose": 3800
+        }
+      }
+    },
+    {
+      "name": "nextapi_closeprice_zero_not_skipped",
+      "result": {
+        "equityResponse": [
+          {
+            "metaData": {
+              "closePrice": 0,
+              "previousClose": 810
+            }
+          }
+        ],
+        "priceInfo": {
+          "lastPrice": 0,
+          "previousClose": 810,
+          "close": 0
+        },
+        "info": {
+          "closePrice": 0,
+          "previousClose": 810
+        }
+      }
+    },
+    {
+      "name": "nextapi_missing_metadata",
+      "result": {
+        "equityResponse": [
+          {
+            "priceInfo": {
+              "lastPrice": 475.25
+            }
+          }
+        ],
+        "priceInfo": {
+          "lastPrice": 475.25
+        },
+        "info": {
+          "symbol": "ITC"
+        }
+      }
+    },
+    {
+      "name": "nextapi_nan_lastprice",
+      "result": {
+        "equityResponse": [
+          {
+            "orderBook": {
+              "lastPrice": "N/A"
+            },
+            "metaData": {
+              "companyName": "Wipro"
+            }
+          }
+        ],
+        "priceInfo": {
+          "lastPrice": null
+        },
+        "info": {
+          "companyName": "Wipro"
+        }
+      }
+    },
+    {
+      "name": "unexpected_shape",
+      "result": {
+        "unexpected": true
+      }
+    }
+  ],
+  "equityQuotesResult": [
+    {
+      "symbol": "INFY",
+      "lastPrice": 1540.25,
+      "companyName": "Infosys Limited"
+    },
+    {
+      "symbol": "TCS",
+      "lastPrice": 3850,
+      "companyName": ""
+    },
+    {
+      "symbol": "ZERO",
+      "lastPrice": null,
+      "error": "No NSE price found for this symbol."
+    },
+    {
+      "symbol": "MISSING",
+      "lastPrice": null,
+      "error": "No NSE price found for this symbol."
+    },
+    {
+      "symbol": "THROWS",
+      "lastPrice": null,
+      "error": "Could not reach NSE for this symbol."
+    }
+  ],
+  "getCases": [
+    {
+      "name": "equity.updateall",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "infy",
+        "symboltype": "Equity",
+        "trades": [
+          {
+            "symbol": "INFY",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 1540.25,
+            "lasttradedprice": 1540.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "equity.updateexit_ampersand_symbol",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=M%26M",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=M%26M",
+            "warmPath": "/get-quotes/equity?symbol=M%26M"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "M&M",
+        "symboltype": "Equity",
+        "trades": [
+          {
+            "symbol": "M&M",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 2800,
+            "lasttradedprice": 2980.5
+          },
+          {
+            "symbol": "M&M",
+            "tradetype": "Stock",
+            "isexit": true,
+            "price": 2980.5,
+            "lasttradedprice": 2980.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "equity.updateltp_null_payload",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=UNLISTED",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=UNLISTED",
+            "warmPath": "/get-quotes/equity?symbol=UNLISTED"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "UNLISTED",
+        "symboltype": "Equity",
+        "trades": [
+          {
+            "symbol": "UNLISTED",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 100,
+            "lasttradedprice": 105
+          }
+        ]
+      }
+    },
+    {
+      "name": "equity.combined_legs",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        },
+        {
+          "url": "https://www.nseindia.com/api/quote-derivative?symbol=INFY",
+          "options": null
+        },
+        {
+          "url": "https://www.nseindia.com/api/option-chain-equities?symbol=INFY",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "INFY",
+        "symboltype": "Equity",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "INFY",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 1400,
+            "lasttradedprice": 1540.25
+          },
+          {
+            "symbol": "INFY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 1410,
+            "lasttradedprice": 1540.25
+          },
+          {
+            "symbol": "INFY",
+            "tradetype": "Call",
+            "selectedstrike": 1550,
+            "isexit": false,
+            "price": 20,
+            "lasttradedprice": 28.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "basket.all_found_and_deduped",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        },
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=TCS",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=TCS",
+            "warmPath": "/get-quotes/equity?symbol=TCS"
+          }
+        }
+      ],
+      "result": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          {
+            "symbol": " infy ",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 1400,
+            "lasttradedprice": 1540.25
+          },
+          {
+            "symbol": "NSE:INFY-EQ",
+            "tradetype": "Equity",
+            "isexit": true,
+            "price": 1450,
+            "lasttradedprice": 1540.25
+          },
+          {
+            "symbol": "TCS.NS",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 3700,
+            "lasttradedprice": 3850
+          }
+        ]
+      }
+    },
+    {
+      "name": "basket.partial_missing_and_invalid",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        },
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=NOTAREALSYM",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=NOTAREALSYM",
+            "warmPath": "/get-quotes/equity?symbol=NOTAREALSYM"
+          }
+        },
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=ZERO",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=ZERO",
+            "warmPath": "/get-quotes/equity?symbol=ZERO"
+          }
+        }
+      ],
+      "result": {
+        "symboltype": "Equity",
+        "ismultiplesymbol": true,
+        "trades": [
+          {
+            "symbol": "INFY",
+            "tradetype": "Equity",
+            "isexit": true,
+            "price": 1540.25,
+            "lasttradedprice": 1540.25
+          },
+          {
+            "symbol": "BAD SYM!",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 50,
+            "lasttradedprice": 55
+          },
+          {
+            "symbol": "NOTAREALSYM",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 10,
+            "lasttradedprice": 12
+          },
+          {
+            "symbol": "ZERO",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 20,
+            "lasttradedprice": 22
+          }
+        ],
+        "quoteError": "No NSE price for 3 of 4 stocks: BAD SYM!, NOTAREALSYM, ZERO. Their existing prices were kept."
+      }
+    },
+    {
+      "name": "indices.futures.updateltp",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25145.6
+          },
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 100,
+            "lasttradedprice": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.futures.updateexit",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25145.6
+          },
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": true,
+            "price": 25145.6,
+            "lasttradedprice": 25145.6
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.futures.missing_expiry",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25050
+          }
+        ],
+        "quoteError": "Could not refresh NIFTY futures for expiry not set. Existing prices were kept."
+      }
+    },
+    {
+      "name": "indices.futures.unmatched_expiry",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-31",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25050
+          }
+        ],
+        "quoteError": "Could not refresh NIFTY futures for expiry 2026-12-31. Existing prices were kept."
+      }
+    },
+    {
+      "name": "indices.futures.zero_price_ignored",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-24",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25050
+          }
+        ],
+        "quoteError": "Could not refresh NIFTY futures for expiry 2026-12-24. Existing prices were kept."
+      }
+    },
+    {
+      "name": "indices.futures.getexpiries_no_quoteerror",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-12-31",
+        "trades": [
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25050
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.updateall",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "tradetype": "Call",
+            "selectedstrike": 25000,
+            "isexit": false,
+            "price": 122.35,
+            "lasttradedprice": 122.35
+          },
+          {
+            "tradetype": "Put",
+            "selectedstrike": "25000",
+            "isexit": false,
+            "price": 20,
+            "lasttradedprice": 20
+          },
+          {
+            "tradetype": "Put",
+            "selectedstrike": 25100,
+            "isexit": false,
+            "price": 84.5,
+            "lasttradedprice": 84.5
+          },
+          {
+            "tradetype": "Call",
+            "selectedstrike": 25200,
+            "isexit": false,
+            "price": 55.5,
+            "lasttradedprice": 55.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.getexpiries",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "tradetype": "Call",
+            "selectedstrike": 25000,
+            "isexit": false,
+            "price": 10,
+            "lasttradedprice": 10
+          }
+        ],
+        "expiries": [
+          {
+            "name": "26-Nov-2026"
+          },
+          {
+            "name": "03-Dec-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.getexpiries_null_payload",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=BANKNIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "BANKNIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "tradetype": "Call",
+            "selectedstrike": 52000,
+            "isexit": false,
+            "price": 10,
+            "lasttradedprice": 10
+          }
+        ],
+        "expiries": null
+      }
+    },
+    {
+      "name": "currency.futures.updateexit",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/currencyDerivatives-futures",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "USDINR",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 84.1,
+            "lasttradedprice": 84.5125
+          },
+          {
+            "symbol": "USDINR",
+            "tradetype": "Future",
+            "isexit": true,
+            "price": 84.5125,
+            "lasttradedprice": 84.5125
+          }
+        ]
+      }
+    },
+    {
+      "name": "currency.futures.nan_rate",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/currencyDerivatives-futures",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "EURINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "EURINR",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 90,
+            "lasttradedprice": 90.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "currency.options.updateltp",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-currency?symbol=USDINR",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [
+          {
+            "symbol": "USDINR",
+            "tradetype": "Call",
+            "selectedstrike": 84.5,
+            "isexit": false,
+            "price": 0.15,
+            "lasttradedprice": 0.215
+          }
+        ]
+      }
+    },
+    {
+      "name": "equity.non_object_trades",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "INFY",
+        "symboltype": "Equity",
+        "trades": [
+          5,
+          "x",
+          [
+            1
+          ],
+          true,
+          {
+            "symbol": "INFY",
+            "tradetype": "Equity",
+            "isexit": false,
+            "price": 1400,
+            "lasttradedprice": 1540.25
+          }
+        ]
+      }
+    },
+    {
+      "name": "equity.null_trade_throws",
+      "error": "Cannot set properties of null (setting 'lasttradedprice')",
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=INFY",
+          "options": {
+            "referer": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+            "warmPath": "/get-quotes/equity?symbol=INFY"
+          }
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "indices.futures.non_object_trades",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolDerivativesData&symbol=NIFTY",
+          "options": {
+            "warmPath": "/get-quotes/derivatives?symbol=NIFTY"
+          }
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          5,
+          {
+            "symbol": "NIFTY",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 25000,
+            "lasttradedprice": 25145.6
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.non_object_and_trailing_space_strike",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "NIFTY",
+        "symboltype": "Indices",
+        "expiry": "2026-11-26",
+        "trades": [
+          5,
+          "x",
+          {
+            "tradetype": "Call",
+            "selectedstrike": " abc ",
+            "isexit": false,
+            "price": 1,
+            "lasttradedprice": 17.5
+          },
+          {
+            "tradetype": "Call",
+            "selectedstrike": "25000 ",
+            "isexit": false,
+            "price": 1,
+            "lasttradedprice": 122.35
+          }
+        ]
+      }
+    },
+    {
+      "name": "indices.options.quote_in_strike_throws",
+      "error": "Unexpected non-whitespace character after JSON at position 3 (line 1 column 4)",
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "indices.options.backtick_in_strike_throws",
+      "error": "Expected Rbracket, got: UnquotedIdentifier",
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/option-chain-v3?type=Indices&symbol=NIFTY&expiry=26-Nov-2026",
+          "options": null
+        }
+      ],
+      "result": null
+    },
+    {
+      "name": "currency.futures.non_object_trades",
+      "error": null,
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/currencyDerivatives-futures",
+          "options": null
+        }
+      ],
+      "result": {
+        "symbol": "USDINR",
+        "symboltype": "Currency",
+        "expiry": "2026-11-26",
+        "trades": [
+          5,
+          {
+            "symbol": "USDINR",
+            "tradetype": "Future",
+            "isexit": false,
+            "price": 84,
+            "lasttradedprice": 84.5125
+          }
+        ]
+      }
+    },
+    {
+      "name": "currency.futures.numeric_unit_throws",
+      "error": "(item.unit || \"\").toUpperCase is not a function",
+      "calls": [
+        {
+          "url": "https://www.nseindia.com/api/currencyDerivatives-futures",
+          "options": null
+        }
+      ],
+      "result": null
+    }
+  ],
+  "httpFlow": {
+    "requests": [
+      {
+        "url": "https://www.nseindia.com/",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "document"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "navigate"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "none"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "document"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "navigate"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/"
+          ],
+          [
+            "Cookie",
+            "nsit=home1; ak=1"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/api/quote?symbol=INFY",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "empty"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "cors"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "application/json, text/plain, */*"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/get-quotes/equity?symbol=INFY"
+          ],
+          [
+            "X-Requested-With",
+            "XMLHttpRequest"
+          ],
+          [
+            "Cookie",
+            "nsit=home1; ak=2; warm=ok"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "document"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "navigate"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "none"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/get-quotes/equity?symbol=INFY",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "document"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "navigate"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/"
+          ],
+          [
+            "Cookie",
+            "nsit=home4; ak=1"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/api/quote?symbol=INFY",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "empty"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "cors"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "application/json, text/plain, */*"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/get-quotes/equity?symbol=INFY"
+          ],
+          [
+            "X-Requested-With",
+            "XMLHttpRequest"
+          ],
+          [
+            "Cookie",
+            "nsit=home4; ak=2; warm=ok"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/api/quote?symbol=INFY",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "empty"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "cors"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "application/json, text/plain, */*"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/get-quotes/equity?symbol=INFY"
+          ],
+          [
+            "X-Requested-With",
+            "XMLHttpRequest"
+          ],
+          [
+            "Cookie",
+            "nsit=home4; ak=2; warm=ok"
+          ]
+        ]
+      },
+      {
+        "url": "https://www.nseindia.com/api/quote?symbol=TCS",
+        "headers": [
+          [
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          ],
+          [
+            "Accept-Language",
+            "en-US,en;q=0.9"
+          ],
+          [
+            "Accept-Encoding",
+            "gzip, deflate, br"
+          ],
+          [
+            "Connection",
+            "keep-alive"
+          ],
+          [
+            "Upgrade-Insecure-Requests",
+            "1"
+          ],
+          [
+            "Sec-Fetch-Dest",
+            "empty"
+          ],
+          [
+            "Sec-Fetch-Mode",
+            "cors"
+          ],
+          [
+            "Sec-Fetch-Site",
+            "same-origin"
+          ],
+          [
+            "Sec-Fetch-User",
+            "?1"
+          ],
+          [
+            "sec-ch-ua",
+            "\"Chromium\";v=\"122\", \"Not(A:Brand\";v=\"24\", \"Google Chrome\";v=\"122\""
+          ],
+          [
+            "sec-ch-ua-mobile",
+            "?0"
+          ],
+          [
+            "sec-ch-ua-platform",
+            "\"Windows\""
+          ],
+          [
+            "Accept",
+            "application/json, text/plain, */*"
+          ],
+          [
+            "Referer",
+            "https://www.nseindia.com/"
+          ],
+          [
+            "X-Requested-With",
+            "XMLHttpRequest"
+          ],
+          [
+            "Cookie",
+            "nsit=home4; ak=2; warm=ok; api=done"
+          ]
+        ]
+      }
+    ],
+    "first": {
+      "priceInfo": {
+        "lastPrice": 1500
+      }
+    },
+    "cachedHit": {
+      "priceInfo": {
+        "lastPrice": 1500
+      }
+    },
+    "secondSymbol": {
+      "priceInfo": {
+        "lastPrice": 1500
+      }
+    }
+  }
+}
