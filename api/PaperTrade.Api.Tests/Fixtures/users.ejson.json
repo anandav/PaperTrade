@@ -1,0 +1,5 @@
+[
+  {"_id":{"$oid":"64b000000000000000000001"},"email":"user1@example.test","username":"user1","ssoId":"sso-abc","firstName":"First","lastName":"Last","status":"active","__v":{"$numberInt":"0"}},
+  {"_id":{"$oid":"64b000000000000000000002"},"email":"user2@example.test","username":"user2","password":"<redacted>"},
+  {"_id":{"$oid":"64b000000000000000000003"},"email":"user3@example.test","username":"user3","ssoId":"sso-def","status":"inactive","firstName":""}
+]

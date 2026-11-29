@@ -1,0 +1,235 @@
+[
+  {
+    "name": "portfolio.insert",
+    "error": null,
+    "result": {
+      "name": "P",
+      "exchange": "NSE",
+      "openingbalance": 100000,
+      "description": "d",
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.000Z",
+      "modifiedon": "2026-11-28T18:49:15.884Z",
+      "_id": "6b0b222b9d3b24701eb43e80"
+    }
+  },
+  {
+    "name": "portfolio.insert.double",
+    "error": null,
+    "result": {
+      "name": "P",
+      "openingbalance": 2500.75,
+      "order": 1,
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-11-28T18:49:15.884Z",
+      "modifiedon": "2026-11-28T18:49:15.884Z",
+      "_id": "6b0b222b9d3b24701eb43e81"
+    }
+  },
+  {
+    "name": "portfolio.insert.badnumber",
+    "error": "Portfolio validation failed: openingbalance: Cast to Number failed for value \"abc\" (type string) at path \"openingbalance\"",
+    "result": null
+  },
+  {
+    "name": "portfolio.insert.nouser",
+    "error": "Portfolio validation failed: userId: Path `userId` is required.",
+    "result": null
+  },
+  {
+    "name": "portfolio.set",
+    "error": null,
+    "result": {
+      "name": "12",
+      "exchange": null,
+      "openingbalance": 250000,
+      "order": 7,
+      "modifiedon": "2026-02-01T00:00:00.000Z",
+      "isactive": false
+    }
+  },
+  {
+    "name": "strategy.insert",
+    "error": null,
+    "result": {
+      "name": "12",
+      "description": null,
+      "symbol": "NIFTY",
+      "symboltype": "Indices",
+      "lotsize": 75,
+      "expiry": "2026-12-29",
+      "strikepricestep": 50,
+      "ismultiplesymbol": false,
+      "hidechart": false,
+      "isarchive": false,
+      "isactive": true,
+      "createdon": "2026-11-28T18:49:15.890Z",
+      "modifiedon": "2026-11-28T18:49:15.890Z",
+      "userId": "64b000000000000000000001",
+      "trades": [
+        {
+          "symbol": "NIFTY",
+          "buyorsell": "Buy",
+          "tradetype": "Call",
+          "quantity": 3,
+          "selectedstrike": 25000,
+          "price": null,
+          "isexit": false,
+          "partnerid": null,
+          "note": "5",
+          "createdon": "2026-01-01T00:00:00.000Z",
+          "modifiedon": "2026-01-01T00:00:00.000Z",
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000001"
+        },
+        {
+          "buyorsell": 0,
+          "tradetype": {
+            "x": 1
+          },
+          "isexit": false,
+          "createdon": "2026-01-01T00:00:00.000Z",
+          "modifiedon": "2026-01-01T00:00:00.000Z",
+          "strikepricemin": 100,
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000002"
+        }
+      ],
+      "portfolio": "65a000000000000000000001",
+      "_id": "6b0b222b9d3b24701eb43e84"
+    }
+  },
+  {
+    "name": "strategy.set",
+    "error": null,
+    "result": {
+      "name": "5",
+      "lotsize": 9,
+      "portfolio": "65a000000000000000000001",
+      "ismultiplesymbol": true,
+      "trades": [
+        {
+          "quantity": 1,
+          "isexit": false,
+          "createdon": "2026-01-01T00:00:00.000Z",
+          "modifiedon": "2026-01-01T00:00:00.000Z",
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000001"
+        }
+      ]
+    }
+  },
+  {
+    "name": "strategy.set.positional",
+    "error": null,
+    "result": {
+      "trades.$": {
+        "quantity": 4,
+        "isexit": true,
+        "createdon": "2026-01-01T00:00:00.000Z",
+        "modifiedon": "2026-01-01T00:00:00.000Z",
+        "strikepricemin": 0,
+        "strikepricemax": 0,
+        "strikepricestep": 0,
+        "_id": "67a000000000000000000003"
+      }
+    }
+  },
+  {
+    "name": "strategy.set.badnumber",
+    "error": "Cast to Number failed for value \"abc\" (type string) at path \"lotsize\"",
+    "result": null
+  },
+  {
+    "name": "strategy.set.badbool",
+    "error": "Cast to Boolean failed for value \"maybe\" (type string) at path \"hidechart\" because of \"CastError\"",
+    "result": null
+  },
+  {
+    "name": "strategy.set.badoid",
+    "error": "Cast to ObjectId failed for value \"nope\" (type string) at path \"portfolio\" because of \"BSONError\"",
+    "result": null
+  },
+  {
+    "name": "strategy.set.deactivate",
+    "error": null,
+    "result": {
+      "isactive": false,
+      "modifiedon": "2026-02-01T00:00:00.000Z"
+    }
+  },
+  {
+    "name": "splitplan.insert",
+    "error": null,
+    "result": {
+      "name": "Plan",
+      "amount": 10000,
+      "useleftover": false,
+      "allocationmode": "profit_asc",
+      "items": [
+        {
+          "symbol": "INFY",
+          "price": 1500.5,
+          "lasttradedprice": 0,
+          "holdqty": 10,
+          "avgprice": 0,
+          "included": false,
+          "_id": "69a000000000000000000001"
+        }
+      ],
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.000Z",
+      "modifiedon": "2026-01-01T00:00:00.000Z",
+      "_id": "6b0b222b9d3b24701eb43e89"
+    }
+  },
+  {
+    "name": "splitplan.insert.badenum",
+    "error": "SplitPlan validation failed: allocationmode: `random` is not a valid enum value for path `allocationmode`.",
+    "result": null
+  },
+  {
+    "name": "splitplan.insert.nosymbol",
+    "error": "SplitPlan validation failed: items.0.symbol: Path `symbol` is required.",
+    "result": null
+  },
+  {
+    "name": "user.insert.sso",
+    "error": null,
+    "result": {
+      "email": "A@Example.test",
+      "username": "u1",
+      "ssoId": "sso-1",
+      "firstName": "F",
+      "lastName": "L",
+      "status": "active",
+      "_id": "6b0b222b9d3b24701eb43e8e"
+    }
+  },
+  {
+    "name": "user.insert.nopassword",
+    "error": "User validation failed: password: Path `password` is required.",
+    "result": null
+  },
+  {
+    "name": "user.insert.badstatus",
+    "error": "User validation failed: status: `gone` is not a valid enum value for path `status`.",
+    "result": null
+  },
+  {
+    "name": "user.set",
+    "error": null,
+    "result": {
+      "firstName": "New",
+      "email": "e@x.test"
+    }
+  }
+]

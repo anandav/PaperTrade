@@ -1,5 +1,6 @@
 using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
+using PaperTrade.Api.Data;
 
 var envFile = DotEnv.Load(Directory.GetCurrentDirectory());
 
@@ -16,6 +17,7 @@ using var bootLoggerFactory = LoggerFactory.Create(logging =>
 var bootLogger = bootLoggerFactory.CreateLogger("PaperTrade.Api");
 
 AppConfig config;
+MongoContext mongo;
 try
 {
     if (envFile is not null)
@@ -28,6 +30,9 @@ try
         bootLogger.LogError("Empty connection string!");
         throw new InvalidOperationException("Database connection string not provided");
     }
+    mongo = new MongoContext(config);
+    await mongo.PingAsync();
+    bootLogger.LogInformation("MongoDB connected");
 }
 catch (Exception ex)
 {
@@ -60,6 +65,9 @@ builder.WebHost.ConfigureKestrel(options =>
 });
 
 builder.Services.AddSingleton(config);
+builder.Services.AddSingleton(mongo);
+builder.Services.AddSingleton<MasterDataContext>();
+builder.Services.AddSingleton<CommonRepository>();
 builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
 
 var app = builder.Build();

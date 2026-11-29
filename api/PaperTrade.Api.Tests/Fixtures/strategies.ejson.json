@@ -1,0 +1,291 @@
+[
+ {
+  "_id": {
+   "$oid": "66a000000000000000000001"
+  },
+  "name": "Iron fly",
+  "description": "",
+  "symbol": "NIFTY",
+  "symboltype": "Indices",
+  "lotsize": {
+   "$numberInt": "75"
+  },
+  "expiry": "2026-12-29",
+  "strikepricestep": {
+   "$numberInt": "50"
+  },
+  "ismultiplesymbol": false,
+  "hidechart": true,
+  "isarchive": false,
+  "isactive": true,
+  "createdon": {
+   "$date": {
+    "$numberLong": "1767225600123"
+   }
+  },
+  "modifiedon": {
+   "$date": {
+    "$numberLong": "1767312000000"
+   }
+  },
+  "userId": {
+   "$oid": "64b000000000000000000001"
+  },
+  "portfolio": {
+   "$oid": "65a000000000000000000001"
+  },
+  "trades": [
+   {
+    "_id": {
+     "$oid": "67a000000000000000000001"
+    },
+    "symbol": "NIFTY",
+    "lotsize": {
+     "$numberInt": "75"
+    },
+    "buyorsell": "Buy",
+    "tradetype": "Call",
+    "quantity": {
+     "$numberInt": "1"
+    },
+    "selectedstrike": {
+     "$numberInt": "25000"
+    },
+    "price": {
+     "$numberDouble": "120.5"
+    },
+    "lasttradedprice": {
+     "$numberDouble": "131.25"
+    },
+    "isexit": false,
+    "partnerid": {
+     "$oid": "67a000000000000000000002"
+    },
+    "note": "hedge",
+    "group": "g1",
+    "order": {
+     "$numberInt": "1"
+    },
+    "color": "#1f77b4",
+    "createdon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "modifiedon": {
+     "$date": {
+      "$numberLong": "1767312000000"
+     }
+    },
+    "strikepricemin": {
+     "$numberInt": "24000"
+    },
+    "strikepricemax": {
+     "$numberInt": "26000"
+    },
+    "strikepricestep": {
+     "$numberInt": "50"
+    }
+   },
+   {
+    "_id": {
+     "$oid": "67a000000000000000000002"
+    },
+    "symbol": "NIFTY",
+    "buyorsell": "Sell",
+    "tradetype": "Put",
+    "quantity": {
+     "$numberInt": "-2"
+    },
+    "selectedstrike": {
+     "$numberInt": "24500"
+    },
+    "price": {
+     "$numberInt": "80"
+    },
+    "isexit": true,
+    "createdon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "modifiedon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "strikepricemin": {
+     "$numberInt": "0"
+    },
+    "strikepricemax": {
+     "$numberInt": "0"
+    },
+    "strikepricestep": {
+     "$numberInt": "0"
+    }
+   }
+  ],
+  "__v": {
+   "$numberInt": "4"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "66a000000000000000000002"
+  },
+  "name": "Bare",
+  "symbol": "INFY",
+  "symboltype": "Equity",
+  "userId": {
+   "$oid": "64b000000000000000000001"
+  },
+  "portfolio": {
+   "$oid": "65a000000000000000000001"
+  }
+ },
+ {
+  "_id": {
+   "$oid": "66a000000000000000000003"
+  },
+  "name": "Mixed",
+  "symbol": "BANKNIFTY",
+  "symboltype": "Indices",
+  "lotsize": "30",
+  "expiry": "",
+  "strikepricestep": {
+   "$numberDouble": "100.0"
+  },
+  "ismultiplesymbol": "false",
+  "hidechart": {
+   "$numberInt": "0"
+  },
+  "isactive": false,
+  "userId": {
+   "$oid": "64b000000000000000000001"
+  },
+  "portfolio": {
+   "$oid": "65a000000000000000000002"
+  },
+  "legacy": {
+   "source": "v1",
+   "count": {
+    "$numberInt": "2"
+   }
+  },
+  "createdon": {
+   "$date": {
+    "$numberLong": "1767225600123"
+   }
+  },
+  "modifiedon": {
+   "$date": {
+    "$numberLong": "1767225600123"
+   }
+  },
+  "trades": [
+   {
+    "_id": {
+     "$oid": "67a000000000000000000003"
+    },
+    "buyorsell": {
+     "$numberInt": "0"
+    },
+    "tradetype": {
+     "$numberInt": "1"
+    },
+    "quantity": "3",
+    "price": {
+     "$numberDouble": "10.0"
+    },
+    "isexit": "true",
+    "partnerid": null,
+    "note": null,
+    "createdon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "modifiedon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    }
+   },
+   {
+    "_id": {
+     "$oid": "67a000000000000000000004"
+    },
+    "buyorsell": {
+     "side": "B"
+    },
+    "tradetype": [
+     "Call"
+    ],
+    "selectedstrike": {
+     "$numberLong": "52000"
+    },
+    "extraleg": true,
+    "createdon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "modifiedon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "_id": {
+   "$oid": "66a000000000000000000004"
+  },
+  "name": {
+   "$numberInt": "5"
+  },
+  "lotsize": "abc",
+  "isarchive": "maybe",
+  "ismultiplesymbol": "yes",
+  "hidechart": {
+   "$numberInt": "0"
+  },
+  "portfolio": "bad",
+  "userId": "64b000000000000000000001",
+  "description": null,
+  "createdon": "2026-01-03T10:00:00Z",
+  "modifiedon": {
+   "$date": {
+    "$numberLong": "1767225600123"
+   }
+  },
+  "trades": [
+   {
+    "_id": {
+     "$oid": "67a000000000000000000005"
+    },
+    "quantity": "x",
+    "isexit": {
+     "$numberInt": "2"
+    },
+    "price": null,
+    "note": {
+     "$numberInt": "12"
+    },
+    "selectedstrike": "",
+    "strikepricemin": true,
+    "createdon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    },
+    "modifiedon": {
+     "$date": {
+      "$numberLong": "1767225600123"
+     }
+    }
+   }
+  ]
+ }
+]

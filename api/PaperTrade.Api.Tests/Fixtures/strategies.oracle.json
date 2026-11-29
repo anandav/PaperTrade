@@ -1,0 +1,305 @@
+[
+  {
+    "_id": "66a000000000000000000001",
+    "raw": {
+      "_id": "66a000000000000000000001",
+      "name": "Iron fly",
+      "description": "",
+      "symbol": "NIFTY",
+      "symboltype": "Indices",
+      "lotsize": 75,
+      "expiry": "2026-12-29",
+      "strikepricestep": 50,
+      "ismultiplesymbol": false,
+      "hidechart": true,
+      "isarchive": false,
+      "isactive": true,
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000001",
+      "trades": [
+        {
+          "_id": "67a000000000000000000001",
+          "symbol": "NIFTY",
+          "lotsize": 75,
+          "buyorsell": "Buy",
+          "tradetype": "Call",
+          "quantity": 1,
+          "selectedstrike": 25000,
+          "price": 120.5,
+          "lasttradedprice": 131.25,
+          "isexit": false,
+          "partnerid": "67a000000000000000000002",
+          "note": "hedge",
+          "group": "g1",
+          "order": 1,
+          "color": "#1f77b4",
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-02T00:00:00.000Z",
+          "strikepricemin": 24000,
+          "strikepricemax": 26000,
+          "strikepricestep": 50
+        },
+        {
+          "_id": "67a000000000000000000002",
+          "symbol": "NIFTY",
+          "buyorsell": "Sell",
+          "tradetype": "Put",
+          "quantity": -2,
+          "selectedstrike": 24500,
+          "price": 80,
+          "isexit": true,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z",
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0
+        }
+      ],
+      "__v": 4
+    },
+    "hydrated": {
+      "_id": "66a000000000000000000001",
+      "name": "Iron fly",
+      "description": "",
+      "symbol": "NIFTY",
+      "symboltype": "Indices",
+      "lotsize": 75,
+      "expiry": "2026-12-29",
+      "strikepricestep": 50,
+      "ismultiplesymbol": false,
+      "hidechart": true,
+      "isarchive": false,
+      "isactive": true,
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000001",
+      "trades": [
+        {
+          "_id": "67a000000000000000000001",
+          "symbol": "NIFTY",
+          "lotsize": 75,
+          "buyorsell": "Buy",
+          "tradetype": "Call",
+          "quantity": 1,
+          "selectedstrike": 25000,
+          "price": 120.5,
+          "lasttradedprice": 131.25,
+          "isexit": false,
+          "partnerid": "67a000000000000000000002",
+          "note": "hedge",
+          "group": "g1",
+          "order": 1,
+          "color": "#1f77b4",
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-02T00:00:00.000Z",
+          "strikepricemin": 24000,
+          "strikepricemax": 26000,
+          "strikepricestep": 50
+        },
+        {
+          "_id": "67a000000000000000000002",
+          "symbol": "NIFTY",
+          "buyorsell": "Sell",
+          "tradetype": "Put",
+          "quantity": -2,
+          "selectedstrike": 24500,
+          "price": 80,
+          "isexit": true,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z",
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0
+        }
+      ],
+      "__v": 4
+    }
+  },
+  {
+    "_id": "66a000000000000000000002",
+    "raw": {
+      "_id": "66a000000000000000000002",
+      "name": "Bare",
+      "symbol": "INFY",
+      "symboltype": "Equity",
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000001"
+    },
+    "hydrated": {
+      "ismultiplesymbol": false,
+      "hidechart": true,
+      "isarchive": false,
+      "isactive": true,
+      "createdon": "2026-11-28T18:49:15.890Z",
+      "modifiedon": "2026-11-28T18:49:15.890Z",
+      "_id": "66a000000000000000000002",
+      "name": "Bare",
+      "symbol": "INFY",
+      "symboltype": "Equity",
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000001",
+      "trades": []
+    }
+  },
+  {
+    "_id": "66a000000000000000000003",
+    "raw": {
+      "_id": "66a000000000000000000003",
+      "name": "Mixed",
+      "symbol": "BANKNIFTY",
+      "symboltype": "Indices",
+      "lotsize": "30",
+      "expiry": "",
+      "strikepricestep": 100,
+      "ismultiplesymbol": "false",
+      "hidechart": 0,
+      "isactive": false,
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000002",
+      "legacy": {
+        "source": "v1",
+        "count": 2
+      },
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "trades": [
+        {
+          "_id": "67a000000000000000000003",
+          "buyorsell": 0,
+          "tradetype": 1,
+          "quantity": "3",
+          "price": 10,
+          "isexit": "true",
+          "partnerid": null,
+          "note": null,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        },
+        {
+          "_id": "67a000000000000000000004",
+          "buyorsell": {
+            "side": "B"
+          },
+          "tradetype": [
+            "Call"
+          ],
+          "selectedstrike": 52000,
+          "extraleg": true,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        }
+      ]
+    },
+    "hydrated": {
+      "isarchive": false,
+      "_id": "66a000000000000000000003",
+      "name": "Mixed",
+      "symbol": "BANKNIFTY",
+      "symboltype": "Indices",
+      "lotsize": 30,
+      "expiry": "",
+      "strikepricestep": 100,
+      "ismultiplesymbol": false,
+      "hidechart": false,
+      "isactive": false,
+      "userId": "64b000000000000000000001",
+      "portfolio": "65a000000000000000000002",
+      "legacy": {
+        "source": "v1",
+        "count": 2
+      },
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "trades": [
+        {
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000003",
+          "buyorsell": 0,
+          "tradetype": 1,
+          "quantity": 3,
+          "price": 10,
+          "isexit": true,
+          "partnerid": null,
+          "note": null,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        },
+        {
+          "isexit": false,
+          "strikepricemin": 0,
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000004",
+          "buyorsell": {
+            "side": "B"
+          },
+          "tradetype": [
+            "Call"
+          ],
+          "selectedstrike": 52000,
+          "extraleg": true,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        }
+      ]
+    }
+  },
+  {
+    "_id": "66a000000000000000000004",
+    "raw": {
+      "_id": "66a000000000000000000004",
+      "name": 5,
+      "lotsize": "abc",
+      "isarchive": "maybe",
+      "ismultiplesymbol": "yes",
+      "hidechart": 0,
+      "portfolio": "bad",
+      "userId": "64b000000000000000000001",
+      "description": null,
+      "createdon": "2026-01-03T10:00:00Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "trades": [
+        {
+          "_id": "67a000000000000000000005",
+          "quantity": "x",
+          "isexit": 2,
+          "price": null,
+          "note": 12,
+          "selectedstrike": "",
+          "strikepricemin": true,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        }
+      ]
+    },
+    "hydrated": {
+      "isactive": true,
+      "_id": "66a000000000000000000004",
+      "name": "5",
+      "ismultiplesymbol": true,
+      "hidechart": false,
+      "userId": "64b000000000000000000001",
+      "description": null,
+      "createdon": "2026-01-03T10:00:00.000Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "trades": [
+        {
+          "strikepricemax": 0,
+          "strikepricestep": 0,
+          "_id": "67a000000000000000000005",
+          "price": null,
+          "note": "12",
+          "selectedstrike": null,
+          "strikepricemin": 1,
+          "createdon": "2026-01-01T00:00:00.123Z",
+          "modifiedon": "2026-01-01T00:00:00.123Z"
+        }
+      ]
+    }
+  }
+]

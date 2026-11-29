@@ -1,0 +1,86 @@
+[
+  {
+    "_id": "65a000000000000000000001",
+    "raw": {
+      "_id": "65a000000000000000000001",
+      "name": "Main",
+      "exchange": "NSE",
+      "openingbalance": 100000,
+      "description": "main book",
+      "order": 2,
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "__v": 0
+    },
+    "hydrated": {
+      "_id": "65a000000000000000000001",
+      "name": "Main",
+      "exchange": "NSE",
+      "openingbalance": 100000,
+      "description": "main book",
+      "order": 2,
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "__v": 0
+    }
+  },
+  {
+    "_id": "65a000000000000000000002",
+    "raw": {
+      "_id": "65a000000000000000000002",
+      "name": "Sparse",
+      "userId": "64b000000000000000000001",
+      "openingbalance": 2500.75
+    },
+    "hydrated": {
+      "isactive": true,
+      "createdon": "2026-11-28T18:49:15.884Z",
+      "modifiedon": "2026-11-28T18:49:15.884Z",
+      "_id": "65a000000000000000000002",
+      "name": "Sparse",
+      "userId": "64b000000000000000000001",
+      "openingbalance": 2500.75
+    }
+  },
+  {
+    "_id": "65a000000000000000000003",
+    "raw": {
+      "_id": "65a000000000000000000003",
+      "name": "Legacy",
+      "exchange": "CBOE",
+      "openingbalance": "5000",
+      "isactive": false,
+      "order": 1,
+      "currency": "USD",
+      "tags": [
+        "a",
+        "b"
+      ],
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "__v": 3
+    },
+    "hydrated": {
+      "_id": "65a000000000000000000003",
+      "name": "Legacy",
+      "exchange": "CBOE",
+      "openingbalance": 5000,
+      "isactive": false,
+      "order": 1,
+      "currency": "USD",
+      "tags": [
+        "a",
+        "b"
+      ],
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z",
+      "__v": 3
+    }
+  }
+]

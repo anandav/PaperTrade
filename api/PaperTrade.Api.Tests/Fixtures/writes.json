@@ -1,0 +1,266 @@
+[
+ {
+  "name": "portfolio.insert",
+  "collection": "portfolios",
+  "mode": "insert",
+  "input": {
+   "name": "P",
+   "exchange": "NSE",
+   "openingbalance": "100000",
+   "description": "d",
+   "userId": "64b000000000000000000001",
+   "isactive": true,
+   "createdon": "2026-01-01T00:00:00.000Z",
+   "junk": 1
+  }
+ },
+ {
+  "name": "portfolio.insert.double",
+  "collection": "portfolios",
+  "mode": "insert",
+  "input": {
+   "name": "P",
+   "openingbalance": 2500.75,
+   "order": true,
+   "userId": "64b000000000000000000001"
+  }
+ },
+ {
+  "name": "portfolio.insert.badnumber",
+  "collection": "portfolios",
+  "mode": "insert",
+  "input": {
+   "name": "P",
+   "openingbalance": "abc",
+   "userId": "64b000000000000000000001"
+  }
+ },
+ {
+  "name": "portfolio.insert.nouser",
+  "collection": "portfolios",
+  "mode": "insert",
+  "input": {
+   "name": "P"
+  }
+ },
+ {
+  "name": "portfolio.set",
+  "collection": "portfolios",
+  "mode": "set",
+  "input": {
+   "name": 12,
+   "exchange": null,
+   "openingbalance": "250000",
+   "order": "7",
+   "modifiedon": "2026-02-01T00:00:00Z",
+   "isactive": "false",
+   "junk": 2
+  }
+ },
+ {
+  "name": "strategy.insert",
+  "collection": "strategies",
+  "mode": "insert",
+  "input": {
+   "name": 12,
+   "description": null,
+   "symbol": "NIFTY",
+   "symboltype": "Indices",
+   "lotsize": "75",
+   "expiry": "2026-12-29",
+   "strikepricestep": 50,
+   "hidechart": "false",
+   "isarchive": 0,
+   "userId": "64b000000000000000000001",
+   "portfolio": "65a000000000000000000001",
+   "junk": 1,
+   "trades": [
+    {
+     "_id": "67a000000000000000000001",
+     "symbol": "NIFTY",
+     "buyorsell": "Buy",
+     "tradetype": "Call",
+     "quantity": "3",
+     "price": "",
+     "selectedstrike": 25000,
+     "isexit": "no",
+     "partnerid": null,
+     "note": 5,
+     "unknown": 1,
+     "createdon": "2026-01-01T00:00:00.000Z",
+     "modifiedon": "2026-01-01T00:00:00.000Z"
+    },
+    {
+     "_id": "67a000000000000000000002",
+     "buyorsell": 0,
+     "tradetype": {
+      "x": 1
+     },
+     "strikepricemin": "100",
+     "createdon": "2026-01-01T00:00:00.000Z",
+     "modifiedon": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  }
+ },
+ {
+  "name": "strategy.set",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "name": 5,
+   "lotsize": "9",
+   "junk": 1,
+   "portfolio": "65a000000000000000000001",
+   "ismultiplesymbol": "yes",
+   "trades": [
+    {
+     "_id": "67a000000000000000000001",
+     "quantity": "1",
+     "x": 2,
+     "createdon": "2026-01-01T00:00:00.000Z",
+     "modifiedon": "2026-01-01T00:00:00.000Z"
+    }
+   ]
+  }
+ },
+ {
+  "name": "strategy.set.positional",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "trades.$": {
+    "_id": "67a000000000000000000003",
+    "quantity": "4",
+    "y": 1,
+    "isexit": true,
+    "createdon": "2026-01-01T00:00:00.000Z",
+    "modifiedon": "2026-01-01T00:00:00.000Z"
+   }
+  }
+ },
+ {
+  "name": "strategy.set.badnumber",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "lotsize": "abc"
+  }
+ },
+ {
+  "name": "strategy.set.badbool",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "hidechart": "maybe"
+  }
+ },
+ {
+  "name": "strategy.set.badoid",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "portfolio": "nope"
+  }
+ },
+ {
+  "name": "strategy.set.deactivate",
+  "collection": "strategies",
+  "mode": "set",
+  "input": {
+   "isactive": false,
+   "modifiedon": "2026-02-01T00:00:00.000Z"
+  }
+ },
+ {
+  "name": "splitplan.insert",
+  "collection": "splitplans",
+  "mode": "insert",
+  "input": {
+   "name": "Plan",
+   "amount": "10000",
+   "useleftover": false,
+   "allocationmode": "profit_asc",
+   "userId": "64b000000000000000000001",
+   "isactive": true,
+   "createdon": "2026-01-01T00:00:00.000Z",
+   "modifiedon": "2026-01-01T00:00:00.000Z",
+   "items": [
+    {
+     "_id": "69a000000000000000000001",
+     "symbol": "INFY",
+     "price": 1500.5,
+     "holdqty": "10",
+     "included": false,
+     "z": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "splitplan.insert.badenum",
+  "collection": "splitplans",
+  "mode": "insert",
+  "input": {
+   "name": "Plan",
+   "allocationmode": "random",
+   "userId": "64b000000000000000000001"
+  }
+ },
+ {
+  "name": "splitplan.insert.nosymbol",
+  "collection": "splitplans",
+  "mode": "insert",
+  "input": {
+   "name": "Plan",
+   "userId": "64b000000000000000000001",
+   "items": [
+    {
+     "_id": "69a000000000000000000002",
+     "price": 1
+    }
+   ]
+  }
+ },
+ {
+  "name": "user.insert.sso",
+  "collection": "users",
+  "mode": "insert",
+  "input": {
+   "email": "  A@Example.test ",
+   "username": " u1 ",
+   "ssoId": "sso-1",
+   "firstName": " F ",
+   "lastName": "L "
+  }
+ },
+ {
+  "name": "user.insert.nopassword",
+  "collection": "users",
+  "mode": "insert",
+  "input": {
+   "email": "a@b.test",
+   "username": "u2"
+  }
+ },
+ {
+  "name": "user.insert.badstatus",
+  "collection": "users",
+  "mode": "insert",
+  "input": {
+   "email": "a@b.test",
+   "username": "u3",
+   "ssoId": "x",
+   "status": "gone"
+  }
+ },
+ {
+  "name": "user.set",
+  "collection": "users",
+  "mode": "set",
+  "input": {
+   "firstName": " New ",
+   "email": " e@x.test "
+  }
+ }
+]

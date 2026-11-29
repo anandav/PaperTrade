@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="PaperTrade.Api.Tests/PaperTrade.Api.Tests.csproj" />
   <Project Path="PaperTrade.Api/PaperTrade.Api.csproj" />
 </Solution>

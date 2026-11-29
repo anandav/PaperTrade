@@ -1,5 +1,6 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using PaperTrade.Api.Data.Json;
 
 namespace PaperTrade.Api.Common;
 
@@ -14,6 +15,10 @@ public static class JsonDefaults
         options.PropertyNameCaseInsensitive = false;
         options.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
         options.WriteIndented = false;
+        if (!options.Converters.Any(c => c is BsonValueJsonConverter))
+        {
+            options.Converters.Add(new BsonValueJsonConverter());
+        }
         return options;
     }
 }

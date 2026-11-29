@@ -1,0 +1,5 @@
+[
+  {"_id":{"$oid":"65a000000000000000000001"},"name":"Main","exchange":"NSE","openingbalance":{"$numberInt":"100000"},"description":"main book","order":{"$numberInt":"2"},"isactive":true,"userId":{"$oid":"64b000000000000000000001"},"createdon":{"$date":{"$numberLong":"1767225600123"}},"modifiedon":{"$date":{"$numberLong":"1767312000000"}},"__v":{"$numberInt":"0"}},
+  {"_id":{"$oid":"65a000000000000000000002"},"name":"Sparse","userId":{"$oid":"64b000000000000000000001"},"openingbalance":{"$numberDouble":"2500.75"}},
+  {"_id":{"$oid":"65a000000000000000000003"},"name":"Legacy","exchange":"CBOE","openingbalance":"5000","isactive":false,"order":{"$numberDouble":"1.0"},"currency":"USD","tags":["a","b"],"userId":{"$oid":"64b000000000000000000001"},"createdon":{"$date":{"$numberLong":"1767225600123"}},"modifiedon":{"$date":{"$numberLong":"1767225600123"}},"__v":{"$numberInt":"3"}}
+]

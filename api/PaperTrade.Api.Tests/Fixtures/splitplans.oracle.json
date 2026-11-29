@@ -1,0 +1,107 @@
+[
+  {
+    "_id": "68a000000000000000000001",
+    "raw": {
+      "_id": "68a000000000000000000001",
+      "name": "Monthly",
+      "amount": 10000,
+      "useleftover": false,
+      "allocationmode": "profit_desc",
+      "items": [
+        {
+          "_id": "69a000000000000000000001",
+          "symbol": "INFY",
+          "price": 1500.5,
+          "lasttradedprice": 1510,
+          "holdqty": 10,
+          "avgprice": 1400,
+          "included": true
+        },
+        {
+          "_id": "69a000000000000000000002",
+          "symbol": "M&M",
+          "price": 0,
+          "lasttradedprice": 0,
+          "holdqty": 0,
+          "avgprice": 0,
+          "included": false
+        }
+      ],
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "__v": 0
+    },
+    "hydrated": {
+      "_id": "68a000000000000000000001",
+      "name": "Monthly",
+      "amount": 10000,
+      "useleftover": false,
+      "allocationmode": "profit_desc",
+      "items": [
+        {
+          "_id": "69a000000000000000000001",
+          "symbol": "INFY",
+          "price": 1500.5,
+          "lasttradedprice": 1510,
+          "holdqty": 10,
+          "avgprice": 1400,
+          "included": true
+        },
+        {
+          "_id": "69a000000000000000000002",
+          "symbol": "M&M",
+          "price": 0,
+          "lasttradedprice": 0,
+          "holdqty": 0,
+          "avgprice": 0,
+          "included": false
+        }
+      ],
+      "isactive": true,
+      "userId": "64b000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-02T00:00:00.000Z",
+      "__v": 0
+    }
+  },
+  {
+    "_id": "68a000000000000000000002",
+    "raw": {
+      "_id": "68a000000000000000000002",
+      "name": "Sparse",
+      "userId": "64b000000000000000000001",
+      "items": [
+        {
+          "_id": "69a000000000000000000003",
+          "symbol": "TCS"
+        }
+      ],
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z"
+    },
+    "hydrated": {
+      "amount": 0,
+      "useleftover": true,
+      "allocationmode": "equal",
+      "isactive": true,
+      "_id": "68a000000000000000000002",
+      "name": "Sparse",
+      "userId": "64b000000000000000000001",
+      "items": [
+        {
+          "price": 0,
+          "lasttradedprice": 0,
+          "holdqty": 0,
+          "avgprice": 0,
+          "included": true,
+          "_id": "69a000000000000000000003",
+          "symbol": "TCS"
+        }
+      ],
+      "createdon": "2026-01-01T00:00:00.123Z",
+      "modifiedon": "2026-01-01T00:00:00.123Z"
+    }
+  }
+]

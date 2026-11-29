@@ -71,6 +71,14 @@ node tools/parity/capture-nse.js
 
 Runs the Node NSE provider in-process for sample strategies (equity, basket, and indices, equity options and currency when the `PARITY_VAR_*` values are set). Writes raw NSE payloads to `out/nse/raw/` and input, output and payload mapping to `out/nse/cases/`. Phase 5 tests replay these without network.
 
+## Mongoose oracle
+
+```bash
+TZ=UTC node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir>
+```
+
+Loads the real Mongoose models from `server/src/models` without a database. For each `<collection>.ejson.json` it writes `<collection>.oracle.json` with the raw JSON (aggregate routes) and the hydrated JSON (`find` and `save` routes). For `writes.json` it records `new Model(input)` or `$set` cast results and validation errors. The .NET tests in `api/PaperTrade.Api.Tests` compare against these files; set `PARITY_FIXTURES_DIR` to include exported real fixtures.
+
 ## Import samples
 
 ```bash
