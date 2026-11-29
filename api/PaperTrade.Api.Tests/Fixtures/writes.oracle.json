@@ -10,8 +10,8 @@
       "isactive": true,
       "userId": "64b000000000000000000001",
       "createdon": "2026-01-01T00:00:00.000Z",
-      "modifiedon": "2026-11-28T18:49:15.884Z",
-      "_id": "6b0b222b9d3b24701eb43e80"
+      "modifiedon": "2026-11-29T11:20:44.651Z",
+      "_id": "6b0c0a8cecd0127b117f8e85"
     }
   },
   {
@@ -23,9 +23,9 @@
       "order": 1,
       "isactive": true,
       "userId": "64b000000000000000000001",
-      "createdon": "2026-11-28T18:49:15.884Z",
-      "modifiedon": "2026-11-28T18:49:15.884Z",
-      "_id": "6b0b222b9d3b24701eb43e81"
+      "createdon": "2026-11-29T11:20:44.651Z",
+      "modifiedon": "2026-11-29T11:20:44.651Z",
+      "_id": "6b0c0a8cecd0127b117f8e86"
     }
   },
   {
@@ -65,8 +65,8 @@
       "hidechart": false,
       "isarchive": false,
       "isactive": true,
-      "createdon": "2026-11-28T18:49:15.890Z",
-      "modifiedon": "2026-11-28T18:49:15.890Z",
+      "createdon": "2026-11-29T11:20:44.659Z",
+      "modifiedon": "2026-11-29T11:20:44.659Z",
       "userId": "64b000000000000000000001",
       "trades": [
         {
@@ -101,7 +101,7 @@
         }
       ],
       "portfolio": "65a000000000000000000001",
-      "_id": "6b0b222b9d3b24701eb43e84"
+      "_id": "6b0c0a8cecd0127b117f8e89"
     }
   },
   {
@@ -188,7 +188,7 @@
       "userId": "64b000000000000000000001",
       "createdon": "2026-01-01T00:00:00.000Z",
       "modifiedon": "2026-01-01T00:00:00.000Z",
-      "_id": "6b0b222b9d3b24701eb43e89"
+      "_id": "6b0c0a8cecd0127b117f8e8e"
     }
   },
   {
@@ -211,7 +211,7 @@
       "firstName": "F",
       "lastName": "L",
       "status": "active",
-      "_id": "6b0b222b9d3b24701eb43e8e"
+      "_id": "6b0c0a8cecd0127b117f8e93"
     }
   },
   {
@@ -230,6 +230,46 @@
     "result": {
       "firstName": "New",
       "email": "e@x.test"
+    }
+  },
+  {
+    "name": "trade.lenient.casts",
+    "error": null,
+    "result": {
+      "symbol": "12",
+      "lotsize": 75,
+      "buyorsell": "Buy",
+      "tradetype": {
+        "x": 1
+      },
+      "selectedstrike": 25000,
+      "price": 100,
+      "isexit": false,
+      "note": null,
+      "group": "",
+      "order": null,
+      "color": "#fff",
+      "createdon": "2026-01-01T00:00:00.000Z",
+      "modifiedon": "2026-11-29T11:20:44.658Z",
+      "strikepricemin": 5,
+      "strikepricemax": 0,
+      "strikepricestep": 0,
+      "_id": "6b0c0a8cecd0127b117f8e96"
+    }
+  },
+  {
+    "name": "trade.lenient.objects",
+    "error": null,
+    "result": {
+      "price": 1,
+      "isexit": false,
+      "partnerid": "65c000000000000000000001",
+      "createdon": "2026-01-01T00:00:00.000Z",
+      "modifiedon": "2026-01-01T00:00:00.000Z",
+      "strikepricemin": 0,
+      "strikepricemax": 0,
+      "strikepricestep": 0,
+      "_id": "6b0c0a8cecd0127b117f8e97"
     }
   }
 ]

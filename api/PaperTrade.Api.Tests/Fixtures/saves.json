@@ -1,0 +1,606 @@
+[
+ {
+  "name": "portfolio.update.partial",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000002"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": 100,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "b"
+   },
+   {
+    "unset": "exchange"
+   },
+   {
+    "unset": "openingbalance"
+   },
+   {
+    "set": "description",
+    "value": null
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "portfolio.update.same",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000001"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": 100,
+   "description": "x",
+   "order": 2,
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "a"
+   },
+   {
+    "set": "exchange",
+    "value": "NSE"
+   },
+   {
+    "set": "openingbalance",
+    "value": "100"
+   },
+   {
+    "set": "description",
+    "value": "x"
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "portfolio.update.double",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000003"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": {
+    "$numberDouble": "100.0"
+   },
+   "description": "x",
+   "order": 2,
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": 5
+   },
+   {
+    "set": "openingbalance",
+    "value": 100
+   },
+   {
+    "set": "description",
+    "value": ""
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "portfolio.update.badnumber",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000001"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": 100,
+   "description": "x",
+   "order": 2,
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "openingbalance",
+    "value": "x"
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "portfolio.delete",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000004"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": 100,
+   "description": "x",
+   "order": 2,
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "isactive",
+    "value": false
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "portfolio.saveall.order",
+  "collection": "portfolios",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000005"
+   },
+   "name": "a",
+   "exchange": "NSE",
+   "openingbalance": 100,
+   "description": "x",
+   "order": 2,
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "a"
+   },
+   {
+    "set": "exchange",
+    "value": "NSE"
+   },
+   {
+    "set": "openingbalance",
+    "value": 250000
+   },
+   {
+    "set": "description",
+    "value": "x"
+   },
+   {
+    "set": "order",
+    "value": "7"
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "strategy.push",
+  "collection": "strategies",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000006"
+   },
+   "name": "s",
+   "symbol": "NIFTY",
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "isactive": true,
+   "ismultiplesymbol": false,
+   "hidechart": true,
+   "isarchive": false,
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "trades": [
+    {
+     "_id": {
+      "$oid": "65c000000000000000000007"
+     },
+     "symbol": "NIFTY",
+     "quantity": 1,
+     "isexit": false,
+     "strikepricemin": 0,
+     "strikepricemax": 0,
+     "strikepricestep": 0,
+     "createdon": {
+      "$date": "2026-01-01T00:00:00.000Z"
+     },
+     "modifiedon": {
+      "$date": "2026-01-01T00:00:00.000Z"
+     }
+    }
+   ],
+   "__v": 3
+  },
+  "ops": [
+   {
+    "push": "trades",
+    "trade": {
+     "symbol": "NIFTY",
+     "lotsize": "75",
+     "buyorsell": "Sell",
+     "tradetype": "Call",
+     "quantity": "abc",
+     "price": "40.5",
+     "note": null,
+     "partnerid": "bad",
+     "isexit": "yes",
+     "createdon": "2026-03-01T10:20:30.400Z",
+     "modifiedon": "2026-03-01T10:20:30.400Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "strategy.push.legacy",
+  "collection": "strategies",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000008"
+   },
+   "name": "s",
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "trades": [
+    {
+     "symbol": "X",
+     "price": "12"
+    }
+   ]
+  },
+  "ops": [
+   {
+    "push": "trades",
+    "trade": {
+     "symbol": "Y",
+     "quantity": 2,
+     "order": 4,
+     "color": "#fff",
+     "createdon": "2026-03-01T10:20:30.400Z",
+     "modifiedon": "2026-03-01T10:20:30.400Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "strategy.push.notrades",
+  "collection": "strategies",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000009"
+   },
+   "name": "s",
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "__v": 0
+  },
+  "ops": [
+   {
+    "push": "trades",
+    "trade": {
+     "symbol": "Y",
+     "createdon": "2026-03-01T10:20:30.400Z",
+     "modifiedon": "2026-03-01T10:20:30.400Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "splitplan.update",
+  "collection": "splitplans",
+  "stored": {
+   "_id": {
+    "$oid": "65c00000000000000000000a"
+   },
+   "name": "p",
+   "amount": 1000,
+   "useleftover": true,
+   "allocationmode": "equal",
+   "items": [
+    {
+     "_id": {
+      "$oid": "65c00000000000000000000b"
+     },
+     "symbol": "INFY",
+     "price": 1500,
+     "lasttradedprice": 0,
+     "holdqty": 0,
+     "avgprice": 0,
+     "included": true
+    }
+   ],
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 1
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "p"
+   },
+   {
+    "set": "amount",
+    "value": 2000.5
+   },
+   {
+    "set": "useleftover",
+    "value": false
+   },
+   {
+    "set": "allocationmode",
+    "value": "profit_desc"
+   },
+   {
+    "set": "items",
+    "value": [
+     {
+      "symbol": "TCS",
+      "price": 3500,
+      "lasttradedprice": 0,
+      "holdqty": 3,
+      "avgprice": 0,
+      "included": false
+     }
+    ]
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "splitplan.update.noversion",
+  "collection": "splitplans",
+  "stored": {
+   "_id": {
+    "$oid": "65c00000000000000000000c"
+   },
+   "name": "p",
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "items": [
+    {
+     "_id": {
+      "$oid": "65c00000000000000000000d"
+     },
+     "symbol": "A"
+    }
+   ]
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "q"
+   },
+   {
+    "set": "amount",
+    "value": 0
+   },
+   {
+    "set": "useleftover",
+    "value": true
+   },
+   {
+    "set": "allocationmode",
+    "value": "equal"
+   },
+   {
+    "set": "items",
+    "value": [
+     {
+      "symbol": "B",
+      "price": 0,
+      "lasttradedprice": 0,
+      "holdqty": 0,
+      "avgprice": 0,
+      "included": true
+     }
+    ]
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "splitplan.update.emptyitems",
+  "collection": "splitplans",
+  "stored": {
+   "_id": {
+    "$oid": "65c00000000000000000000e"
+   },
+   "name": "p",
+   "amount": 5,
+   "useleftover": true,
+   "allocationmode": "equal",
+   "items": [],
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 2
+  },
+  "ops": [
+   {
+    "set": "name",
+    "value": "p"
+   },
+   {
+    "set": "amount",
+    "value": 5
+   },
+   {
+    "set": "items",
+    "value": []
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "splitplan.delete.defaultitems",
+  "collection": "splitplans",
+  "stored": {
+   "_id": {
+    "$oid": "65c00000000000000000000f"
+   },
+   "name": "p",
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "__v": 2
+  },
+  "ops": [
+   {
+    "set": "isactive",
+    "value": false
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ },
+ {
+  "name": "splitplan.delete",
+  "collection": "splitplans",
+  "stored": {
+   "_id": {
+    "$oid": "65c000000000000000000010"
+   },
+   "name": "p",
+   "amount": 5,
+   "useleftover": true,
+   "allocationmode": "equal",
+   "items": [
+    {
+     "_id": {
+      "$oid": "65c000000000000000000011"
+     },
+     "symbol": "A"
+    }
+   ],
+   "isactive": true,
+   "userId": {
+    "$oid": "64b000000000000000000001"
+   },
+   "createdon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "modifiedon": {
+    "$date": "2026-01-01T00:00:00.000Z"
+   },
+   "__v": 4
+  },
+  "ops": [
+   {
+    "set": "isactive",
+    "value": false
+   },
+   {
+    "set": "modifiedon",
+    "value": "2026-03-01T10:20:30.400Z"
+   }
+  ]
+ }
+]

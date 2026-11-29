@@ -14,6 +14,7 @@ public class SchemaOracleTests
         ["portfolios"] = Schemas.Portfolio,
         ["strategies"] = Schemas.Strategy,
         ["splitplans"] = Schemas.SplitPlan,
+        ["trades"] = Schemas.Trade,
     };
 
     public static IEnumerable<object[]> ReadCases()
@@ -82,7 +83,12 @@ public class SchemaOracleTests
         var mode = testCase["mode"]!.GetValue<string>();
         using var inputDoc = JsonDocument.Parse(testCase["input"]!.ToJsonString());
         var input = BsonJson.FromJsonObject(inputDoc.RootElement);
-        Func<BsonDocument> run = mode == "insert" ? () => WriteCaster.ForInsert(input, schema) : () => WriteCaster.ForSet(input, schema);
+        Func<BsonDocument> run = mode switch
+        {
+            "insert" => () => WriteCaster.ForInsert(input, schema),
+            "lenient" => () => WriteCaster.ForInsertLenient(input, schema, DateTime.UtcNow),
+            _ => () => WriteCaster.ForSet(input, schema),
+        };
 
         if (oracle["error"] is JsonValue)
         {
@@ -92,8 +98,16 @@ public class SchemaOracleTests
 
         var expected = oracle["result"]!.DeepClone();
         var actual = OracleJson.Parse(BsonJson.Serialize(run()));
-        OracleJson.Mask(expected, testCase["input"]);
-        OracleJson.Mask(actual, testCase["input"]);
+        var maskSource = testCase["input"]!.DeepClone().AsObject();
+        foreach (var key in new[] { "createdon", "modifiedon" })
+        {
+            if (maskSource[key] is JsonValue date && (!date.TryGetValue<string>(out var text) || !DateTime.TryParse(text, System.Globalization.CultureInfo.InvariantCulture, out _)))
+            {
+                maskSource.Remove(key);
+            }
+        }
+        OracleJson.Mask(expected, maskSource);
+        OracleJson.Mask(actual, maskSource);
         Assert.True(OracleJson.Canonical(expected) == OracleJson.Canonical(actual), $"{name}\nexpected: {OracleJson.Canonical(expected)}\nactual:   {OracleJson.Canonical(actual)}");
     }
 }

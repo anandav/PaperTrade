@@ -262,5 +262,49 @@
    "firstName": " New ",
    "email": " e@x.test "
   }
+ },
+ {
+  "name": "trade.lenient.casts",
+  "collection": "trades",
+  "mode": "lenient",
+  "input": {
+   "symbol": 12,
+   "lotsize": "75",
+   "buyorsell": "Buy",
+   "tradetype": {
+    "x": 1
+   },
+   "quantity": "abc",
+   "selectedstrike": "25000",
+   "price": "1e2",
+   "isexit": "no",
+   "partnerid": "zzz",
+   "note": null,
+   "group": "",
+   "order": "",
+   "color": "#fff",
+   "strikepricemin": "5",
+   "createdon": "2026-01-01T00:00:00Z",
+   "modifiedon": "garbage"
+  }
+ },
+ {
+  "name": "trade.lenient.objects",
+  "collection": "trades",
+  "mode": "lenient",
+  "input": {
+   "symbol": {
+    "a": 1
+   },
+   "lotsize": [
+    1,
+    2
+   ],
+   "isexit": 2,
+   "partnerid": "65c000000000000000000001",
+   "price": true,
+   "createdon": "2026-01-01T00:00:00Z",
+   "modifiedon": "2026-01-01T00:00:00Z"
+  }
  }
 ]

@@ -1,6 +1,8 @@
+using PaperTrade.Api.Auth;
 using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
 using PaperTrade.Api.Data;
+using PaperTrade.Api.Endpoints;
 
 var envFile = DotEnv.Load(Directory.GetCurrentDirectory());
 
@@ -69,6 +71,7 @@ builder.Services.AddSingleton(mongo);
 builder.Services.AddSingleton<MasterDataContext>();
 builder.Services.AddSingleton<CommonRepository>();
 builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
+builder.Services.AddNodeJwt(config);
 
 var app = builder.Build();
 
@@ -76,6 +79,7 @@ app.UseMiddleware<ErrorHandlingMiddleware>();
 app.UseMiddleware<NodeCorsMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseApiDocs();
+app.UseMiddleware<AuthGateMiddleware>();
 
 app.UseRouting();
 app.Use((context, next) =>
@@ -88,6 +92,10 @@ app.Use((context, next) =>
 });
 
 app.MapGet("/", () => Results.Redirect("/api-docs"));
+app.MapStrategyEndpoints();
+app.MapPortfolioEndpoints();
+app.MapTradeEndpoints();
+app.MapSplitPlanEndpoints();
 
 app.UseEndpoints(_ => { });
 

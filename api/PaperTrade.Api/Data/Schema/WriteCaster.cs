@@ -6,6 +6,12 @@ public static class WriteCaster
 {
     public static BsonDocument ForInsert(BsonDocument input, DocumentSchema schema) => ForInsert(input, schema, DateTime.UtcNow, isSubdocument: false, pathPrefix: "");
 
+    public static BsonDocument ForInsertLenient(BsonDocument input, DocumentSchema schema, DateTime now) =>
+        ForInsert(input, schema, now, isSubdocument: true, pathPrefix: "", lenient: true);
+
+    public static BsonValue CastValue(Field field, BsonValue value, DateTime now, string path) =>
+        CastField(field, value, Schemas.TruncateToMilliseconds(now), path);
+
     public static BsonDocument ForSet(BsonDocument input, DocumentSchema schema) => ForSet(input, schema, DateTime.UtcNow);
 
     public static BsonDocument ForSet(BsonDocument input, DocumentSchema schema, DateTime now)
@@ -39,7 +45,7 @@ public static class WriteCaster
         return result;
     }
 
-    private static BsonDocument ForInsert(BsonDocument input, DocumentSchema schema, DateTime now, bool isSubdocument, string pathPrefix)
+    private static BsonDocument ForInsert(BsonDocument input, DocumentSchema schema, DateTime now, bool isSubdocument, string pathPrefix, bool lenient = false)
     {
         now = Schemas.TruncateToMilliseconds(now);
         var result = new BsonDocument();
@@ -51,6 +57,10 @@ public static class WriteCaster
             }
             if (element.Name == "_id")
             {
+                if (lenient && !element.Value.IsBsonNull && !MongooseCast.TryCast(element.Value, FieldType.ObjectId, out _))
+                {
+                    continue;
+                }
                 result["_id"] = element.Value.IsBsonNull ? element.Value : new BsonObjectId(MongooseCast.CastId(element.Value, pathPrefix + "_id"));
                 continue;
             }
@@ -59,7 +69,13 @@ public static class WriteCaster
             {
                 continue;
             }
-            result[element.Name] = CastField(field, element.Value, now, pathPrefix + element.Name);
+            try
+            {
+                result[element.Name] = CastField(field, element.Value, now, pathPrefix + element.Name);
+            }
+            catch (CastException) when (lenient)
+            {
+            }
         }
         foreach (var field in schema.Fields)
         {

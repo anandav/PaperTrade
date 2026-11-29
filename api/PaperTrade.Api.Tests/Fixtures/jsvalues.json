@@ -1,0 +1,641 @@
+[
+ {
+  "fn": "number"
+ },
+ {
+  "fn": "number",
+  "input": null
+ },
+ {
+  "fn": "number",
+  "input": ""
+ },
+ {
+  "fn": "number",
+  "input": " 12 "
+ },
+ {
+  "fn": "number",
+  "input": "0x1F"
+ },
+ {
+  "fn": "number",
+  "input": "0o17"
+ },
+ {
+  "fn": "number",
+  "input": "0b101"
+ },
+ {
+  "fn": "number",
+  "input": "-0x10"
+ },
+ {
+  "fn": "number",
+  "input": "1e3"
+ },
+ {
+  "fn": "number",
+  "input": "1.5e-7"
+ },
+ {
+  "fn": "number",
+  "input": ".5"
+ },
+ {
+  "fn": "number",
+  "input": "5."
+ },
+ {
+  "fn": "number",
+  "input": "+5"
+ },
+ {
+  "fn": "number",
+  "input": "-0"
+ },
+ {
+  "fn": "number",
+  "input": "abc"
+ },
+ {
+  "fn": "number",
+  "input": "Infinity"
+ },
+ {
+  "fn": "number",
+  "input": "-Infinity"
+ },
+ {
+  "fn": "number",
+  "input": "infinity"
+ },
+ {
+  "fn": "number",
+  "input": "NaN"
+ },
+ {
+  "fn": "number",
+  "input": "1_000"
+ },
+ {
+  "fn": "number",
+  "input": "  ﻿7 "
+ },
+ {
+  "fn": "number",
+  "input": "12px"
+ },
+ {
+  "fn": "number",
+  "input": true
+ },
+ {
+  "fn": "number",
+  "input": false
+ },
+ {
+  "fn": "number",
+  "input": 0
+ },
+ {
+  "fn": "number",
+  "input": -0.0
+ },
+ {
+  "fn": "number",
+  "input": 1.5
+ },
+ {
+  "fn": "number",
+  "input": 1e+21
+ },
+ {
+  "fn": "number",
+  "input": 123456789012
+ },
+ {
+  "fn": "number",
+  "input": []
+ },
+ {
+  "fn": "number",
+  "input": [
+   5
+  ]
+ },
+ {
+  "fn": "number",
+  "input": [
+   1,
+   2
+  ]
+ },
+ {
+  "fn": "number",
+  "input": [
+   null
+  ]
+ },
+ {
+  "fn": "number",
+  "input": [
+   [
+    1,
+    2
+   ],
+   3
+  ]
+ },
+ {
+  "fn": "number",
+  "input": {}
+ },
+ {
+  "fn": "number",
+  "input": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "number",
+  "input": "10000"
+ },
+ {
+  "fn": "number",
+  "input": "1510.5"
+ },
+ {
+  "fn": "number",
+  "input": -5
+ },
+ {
+  "fn": "string"
+ },
+ {
+  "fn": "string",
+  "input": null
+ },
+ {
+  "fn": "string",
+  "input": ""
+ },
+ {
+  "fn": "string",
+  "input": " 12 "
+ },
+ {
+  "fn": "string",
+  "input": "0x1F"
+ },
+ {
+  "fn": "string",
+  "input": "0o17"
+ },
+ {
+  "fn": "string",
+  "input": "0b101"
+ },
+ {
+  "fn": "string",
+  "input": "-0x10"
+ },
+ {
+  "fn": "string",
+  "input": "1e3"
+ },
+ {
+  "fn": "string",
+  "input": "1.5e-7"
+ },
+ {
+  "fn": "string",
+  "input": ".5"
+ },
+ {
+  "fn": "string",
+  "input": "5."
+ },
+ {
+  "fn": "string",
+  "input": "+5"
+ },
+ {
+  "fn": "string",
+  "input": "-0"
+ },
+ {
+  "fn": "string",
+  "input": "abc"
+ },
+ {
+  "fn": "string",
+  "input": "Infinity"
+ },
+ {
+  "fn": "string",
+  "input": "-Infinity"
+ },
+ {
+  "fn": "string",
+  "input": "infinity"
+ },
+ {
+  "fn": "string",
+  "input": "NaN"
+ },
+ {
+  "fn": "string",
+  "input": "1_000"
+ },
+ {
+  "fn": "string",
+  "input": "  ﻿7 "
+ },
+ {
+  "fn": "string",
+  "input": "12px"
+ },
+ {
+  "fn": "string",
+  "input": true
+ },
+ {
+  "fn": "string",
+  "input": false
+ },
+ {
+  "fn": "string",
+  "input": 0
+ },
+ {
+  "fn": "string",
+  "input": -0.0
+ },
+ {
+  "fn": "string",
+  "input": 1.5
+ },
+ {
+  "fn": "string",
+  "input": 1e+21
+ },
+ {
+  "fn": "string",
+  "input": 123456789012
+ },
+ {
+  "fn": "string",
+  "input": []
+ },
+ {
+  "fn": "string",
+  "input": [
+   5
+  ]
+ },
+ {
+  "fn": "string",
+  "input": [
+   1,
+   2
+  ]
+ },
+ {
+  "fn": "string",
+  "input": [
+   null
+  ]
+ },
+ {
+  "fn": "string",
+  "input": [
+   [
+    1,
+    2
+   ],
+   3
+  ]
+ },
+ {
+  "fn": "string",
+  "input": {}
+ },
+ {
+  "fn": "string",
+  "input": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "string",
+  "input": "10000"
+ },
+ {
+  "fn": "string",
+  "input": "1510.5"
+ },
+ {
+  "fn": "string",
+  "input": -5
+ },
+ {
+  "fn": "truthy"
+ },
+ {
+  "fn": "truthy",
+  "input": null
+ },
+ {
+  "fn": "truthy",
+  "input": ""
+ },
+ {
+  "fn": "truthy",
+  "input": " 12 "
+ },
+ {
+  "fn": "truthy",
+  "input": "0x1F"
+ },
+ {
+  "fn": "truthy",
+  "input": "0o17"
+ },
+ {
+  "fn": "truthy",
+  "input": "0b101"
+ },
+ {
+  "fn": "truthy",
+  "input": "-0x10"
+ },
+ {
+  "fn": "truthy",
+  "input": "1e3"
+ },
+ {
+  "fn": "truthy",
+  "input": "1.5e-7"
+ },
+ {
+  "fn": "truthy",
+  "input": ".5"
+ },
+ {
+  "fn": "truthy",
+  "input": "5."
+ },
+ {
+  "fn": "truthy",
+  "input": "+5"
+ },
+ {
+  "fn": "truthy",
+  "input": "-0"
+ },
+ {
+  "fn": "truthy",
+  "input": "abc"
+ },
+ {
+  "fn": "truthy",
+  "input": "Infinity"
+ },
+ {
+  "fn": "truthy",
+  "input": "-Infinity"
+ },
+ {
+  "fn": "truthy",
+  "input": "infinity"
+ },
+ {
+  "fn": "truthy",
+  "input": "NaN"
+ },
+ {
+  "fn": "truthy",
+  "input": "1_000"
+ },
+ {
+  "fn": "truthy",
+  "input": "  ﻿7 "
+ },
+ {
+  "fn": "truthy",
+  "input": "12px"
+ },
+ {
+  "fn": "truthy",
+  "input": true
+ },
+ {
+  "fn": "truthy",
+  "input": false
+ },
+ {
+  "fn": "truthy",
+  "input": 0
+ },
+ {
+  "fn": "truthy",
+  "input": -0.0
+ },
+ {
+  "fn": "truthy",
+  "input": 1.5
+ },
+ {
+  "fn": "truthy",
+  "input": 1e+21
+ },
+ {
+  "fn": "truthy",
+  "input": 123456789012
+ },
+ {
+  "fn": "truthy",
+  "input": []
+ },
+ {
+  "fn": "truthy",
+  "input": [
+   5
+  ]
+ },
+ {
+  "fn": "truthy",
+  "input": [
+   1,
+   2
+  ]
+ },
+ {
+  "fn": "truthy",
+  "input": [
+   null
+  ]
+ },
+ {
+  "fn": "truthy",
+  "input": [
+   [
+    1,
+    2
+   ],
+   3
+  ]
+ },
+ {
+  "fn": "truthy",
+  "input": {}
+ },
+ {
+  "fn": "truthy",
+  "input": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "truthy",
+  "input": "10000"
+ },
+ {
+  "fn": "truthy",
+  "input": "1510.5"
+ },
+ {
+  "fn": "truthy",
+  "input": -5
+ },
+ {
+  "fn": "trim",
+  "input": " a b "
+ },
+ {
+  "fn": "trim",
+  "input": "\t\n x 　"
+ },
+ {
+  "fn": "trim",
+  "input": "x"
+ },
+ {
+  "fn": "trim",
+  "input": "​x"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": " infy "
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "nse:tcs"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "BSE:M&M"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "reliance.ns"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "tata.bo"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "sbin-eq"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "ITC-BE-EQ"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "straße"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "ﬁne"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "bad sym!"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": null
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": 5
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": [
+   "infy"
+  ]
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": {
+   "s": 1
+  }
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "NSE:INFY.NS"
+ },
+ {
+  "fn": "normalizeSymbol",
+  "input": "x\n"
+ },
+ {
+  "fn": "normalizeSymbol"
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": null
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": ""
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": "12"
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": -5
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": "1510.5"
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": "abc"
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": true
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": [
+   3
+  ]
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": "Infinity"
+ },
+ {
+  "fn": "positiveOrZero",
+  "input": 0.0001
+ }
+]

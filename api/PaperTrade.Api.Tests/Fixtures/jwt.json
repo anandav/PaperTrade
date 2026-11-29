@@ -1,0 +1,124 @@
+{
+ "secret": "parity-test-secret-that-is-at-least-32-bytes-long",
+ "cases": [
+  {
+   "name": "access",
+   "payload": {
+    "_id": "64b000000000000000000001",
+    "username": "u"
+   },
+   "options": {
+    "expiresIn": "100y"
+   }
+  },
+  {
+   "name": "hs384",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y",
+    "algorithm": "HS384"
+   }
+  },
+  {
+   "name": "hs512",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y",
+    "algorithm": "HS512"
+   }
+  },
+  {
+   "name": "noexp",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {}
+  },
+  {
+   "name": "notimestamp",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "noTimestamp": true
+   }
+  },
+  {
+   "name": "expired",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": -60
+   }
+  },
+  {
+   "name": "notbefore",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y",
+    "notBefore": "10y"
+   }
+  },
+  {
+   "name": "wrongsecret",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y"
+   },
+   "secret": "another-secret-that-is-long-enough-0123456789"
+  },
+  {
+   "name": "refresh",
+   "payload": {
+    "_id": "64b000000000000000000001",
+    "type": "refresh"
+   },
+   "options": {
+    "expiresIn": "100y"
+   }
+  },
+  {
+   "name": "issuer",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y",
+    "issuer": "someone",
+    "audience": "x"
+   }
+  },
+  {
+   "name": "none",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "algorithm": "none"
+   }
+  },
+  {
+   "name": "garbage",
+   "token": "not-a-token"
+  },
+  {
+   "name": "tampered",
+   "payload": {
+    "_id": "64b000000000000000000001"
+   },
+   "options": {
+    "expiresIn": "100y"
+   },
+   "tamper": true
+  }
+ ]
+}
