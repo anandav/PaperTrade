@@ -1,4 +1,6 @@
+const crypto = require("crypto");
 const fs = require("fs");
+const http = require("http");
 const path = require("path");
 const { SERVER_DIR, requireFromServer } = require("./lib/env");
 
@@ -14,7 +16,7 @@ const EXTRA_MODELS = {
 };
 
 function usage() {
-  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data,nse,authroutes]");
+  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data,nse,authroutes,import]");
   console.error("Reads <collection>.ejson.json (stored documents) and *.json inputs, writes *.oracle.json with Node output.");
   process.exit(2);
 }
@@ -636,6 +638,242 @@ async function authRoutesOracle(inDir, outDir) {
   }
 }
 
+async function importOracle(inDir, outDir) {
+  const source = path.join(inDir, "import.json");
+  if (!fs.existsSync(source)) {
+    return;
+  }
+  const spec = JSON.parse(fs.readFileSync(source, "utf8"));
+  requireFromServer("express-async-errors");
+  const express = requireFromServer("express");
+  const errorHandler = require(path.join(SERVER_DIR, "src", "middleware", "errorHandler.js"));
+
+  const docIntelPath = require.resolve(path.join(SERVER_DIR, "src", "common", "docIntel.js"));
+  const aiClientPath = require.resolve(path.join(SERVER_DIR, "src", "common", "aiClient.js"));
+  const docReaderPath = require.resolve(path.join(SERVER_DIR, "src", "common", "docReader.js"));
+  const importControllerPath = require.resolve(path.join(SERVER_DIR, "src", "controller", "importcontroller.js"));
+
+  const prevDocIntelCache = require.cache[docIntelPath];
+  const prevAiClientCache = require.cache[aiClientPath];
+  const prevDocReaderCache = require.cache[docReaderPath];
+  const prevImportControllerCache = require.cache[importControllerPath];
+  const prevConfig = global.appConfig;
+  const prevNodeEnv = process.env.NODE_ENV;
+
+  let currentDocIntelResult = "";
+  let currentAiResult = {};
+  let docIntelCalls = [];
+  let aiCalls = [];
+
+  require.cache[docIntelPath] = {
+    id: docIntelPath,
+    filename: docIntelPath,
+    loaded: true,
+    exports: {
+      async analyzeLayout(buffer) {
+        docIntelCalls.push({
+          length: buffer.length,
+          sha256: crypto.createHash("sha256").update(buffer).digest("hex"),
+        });
+        return currentDocIntelResult;
+      },
+    },
+  };
+
+  require.cache[aiClientPath] = {
+    id: aiClientPath,
+    filename: aiClientPath,
+    loaded: true,
+    exports: {
+      async extract(params) {
+        aiCalls.push(JSON.parse(JSON.stringify(params)));
+        return JSON.parse(JSON.stringify(currentAiResult));
+      },
+    },
+  };
+
+  delete require.cache[docReaderPath];
+  delete require.cache[importControllerPath];
+
+  const { getImportCapabilities } = require(path.join(SERVER_DIR, "src", "common", "importCapabilities.js"));
+  const { readDocument } = require(docReaderPath);
+  const importController = require(importControllerPath);
+
+  const app = express();
+  app.use("/import", importController);
+  app.use((req, res, next) => {
+    const err = new Error("Not Found");
+    err.statusCode = 404;
+    Object.setPrototypeOf(err, require(path.join(SERVER_DIR, "src", "common", "ApiError.js")).prototype);
+    next(err);
+  });
+  app.use(errorHandler);
+
+  function resolveBytes(specObj) {
+    if (specObj.base64 !== undefined) {
+      return Buffer.from(specObj.base64, "base64");
+    }
+    if (specObj.repeatText !== undefined) {
+      return Buffer.from(specObj.repeatText.repeat(specObj.repeatCount || 1), "utf8");
+    }
+    return Buffer.from(specObj.text || "", "utf8");
+  }
+
+  function resolveDocIntelResult(c) {
+    if (c.docIntelRepeat) {
+      return c.docIntelRepeat.text.repeat(c.docIntelRepeat.count);
+    }
+    return c.docIntelResult || "";
+  }
+
+  function buildMultipart(multipart) {
+    const boundary = "----oracleBoundary7";
+    const parts = [];
+    for (const f of multipart.fields || []) {
+      parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${f.name}"\r\n\r\n${f.value}\r\n`, "utf8"));
+    }
+    for (const file of multipart.files || []) {
+      const ct = file.contentType || "application/octet-stream";
+      parts.push(Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="${file.fieldName}"; filename="${file.filename}"\r\nContent-Type: ${ct}\r\n\r\n`, "utf8"));
+      parts.push(resolveBytes(file));
+      parts.push(Buffer.from("\r\n", "utf8"));
+    }
+    parts.push(Buffer.from(`--${boundary}--\r\n`, "utf8"));
+    return { boundary, body: Buffer.concat(parts) };
+  }
+
+  function invokeExpress(method, reqPath, headers, bodyBuffer) {
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const req = new http.IncomingMessage({ readable: true, on() {}, removeListener() {}, destroy() {} });
+      req.method = method;
+      req.url = reqPath;
+      req.headers = headers;
+      req.complete = true;
+      req._readableState.autoDestroy = false;
+      const chunks = [];
+      const res = new http.ServerResponse(req);
+      res.write = (chunk, encoding, cb) => {
+        if (chunk) {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, typeof encoding === "string" ? encoding : "utf8"));
+        }
+        if (typeof encoding === "function") encoding();
+        else if (typeof cb === "function") cb();
+        return true;
+      };
+      res.end = (chunk, encoding, cb) => {
+        if (chunk) {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, typeof encoding === "string" ? encoding : "utf8"));
+        }
+        if (typeof encoding === "function") encoding();
+        else if (typeof cb === "function") cb();
+        if (!settled) {
+          settled = true;
+          const text = Buffer.concat(chunks).toString("utf8");
+          let parsed = null;
+          try {
+            parsed = text ? JSON.parse(text) : null;
+          } catch {
+            parsed = text;
+          }
+          resolve({ status: res.statusCode, body: parsed });
+        }
+      };
+      res.on("error", (err) => {
+        if (!settled) {
+          settled = true;
+          reject(err);
+        }
+      });
+      app(req, res);
+      if (bodyBuffer && bodyBuffer.length > 0) {
+        req.push(bodyBuffer);
+      }
+      req.push(null);
+    });
+  }
+
+  try {
+    process.env.NODE_ENV = "production";
+
+    const capabilitiesCases = spec.capabilitiesCases.map((c) => ({
+      name: c.name,
+      result: getImportCapabilities("config" in c ? c.config : undefined),
+    }));
+
+    const readDocumentCases = [];
+    for (const c of spec.readDocumentCases) {
+      global.appConfig = { ...(c.config || {}) };
+      docIntelCalls = [];
+      currentDocIntelResult = resolveDocIntelResult(c);
+      const fileArg = c.file
+        ? { originalname: c.file.originalname, buffer: resolveBytes(c.file) }
+        : null;
+      try {
+        const result = await readDocument(fileArg);
+        readDocumentCases.push({ name: c.name, status: 200, error: null, result, docIntelCalls });
+      } catch (err) {
+        readDocumentCases.push({ name: c.name, status: err.statusCode || 500, error: err.message, result: null, docIntelCalls });
+      }
+    }
+
+    const routerCases = [];
+    for (const c of spec.routerCases) {
+      global.appConfig = { ...(c.config || {}) };
+      docIntelCalls = [];
+      aiCalls = [];
+      currentDocIntelResult = resolveDocIntelResult(c);
+      currentAiResult = c.aiResult || {};
+
+      let headers = {};
+      let bodyBuffer = null;
+      if (c.multipart) {
+        const mp = buildMultipart(c.multipart);
+        headers = {
+          "content-type": `multipart/form-data; boundary=${mp.boundary}`,
+          "content-length": String(mp.body.length),
+        };
+        bodyBuffer = mp.body;
+      } else if (c.method === "POST") {
+        bodyBuffer = Buffer.from("{}", "utf8");
+        headers = {
+          "content-type": "application/json",
+          "content-length": String(bodyBuffer.length),
+        };
+      }
+
+      const res = await invokeExpress(c.method, c.path, headers, bodyBuffer);
+      routerCases.push({
+        name: c.name,
+        status: res.status,
+        body: res.body,
+        docIntelCalls,
+        aiCalls,
+      });
+    }
+
+    const output = { capabilitiesCases, readDocumentCases, routerCases };
+    const target = path.join(outDir, "import.oracle.json");
+    fs.writeFileSync(target, JSON.stringify(output, null, 2) + "\n");
+    console.log(`import: ${capabilitiesCases.length} capabilities + ${readDocumentCases.length} readDocument + ${routerCases.length} router cases -> ${target}`);
+  } finally {
+    global.appConfig = prevConfig;
+    if (prevNodeEnv === undefined) {
+      delete process.env.NODE_ENV;
+    } else {
+      process.env.NODE_ENV = prevNodeEnv;
+    }
+    if (prevDocIntelCache) require.cache[docIntelPath] = prevDocIntelCache;
+    else delete require.cache[docIntelPath];
+    if (prevAiClientCache) require.cache[aiClientPath] = prevAiClientCache;
+    else delete require.cache[aiClientPath];
+    if (prevDocReaderCache) require.cache[docReaderPath] = prevDocReaderCache;
+    else delete require.cache[docReaderPath];
+    if (prevImportControllerCache) require.cache[importControllerPath] = prevImportControllerCache;
+    else delete require.cache[importControllerPath];
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const [inDir, outDir] = args;
@@ -659,6 +897,7 @@ async function main() {
   if (run("data")) await dataOracle(inDir, outDir);
   if (run("nse")) await nseOracle(inDir, outDir);
   if (run("authroutes")) await authRoutesOracle(inDir, outDir);
+  if (run("import")) await importOracle(inDir, outDir);
   process.exit(0);
 }
 

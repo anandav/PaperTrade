@@ -5,6 +5,7 @@ using PaperTrade.Api.Config;
 using PaperTrade.Api.Data;
 using PaperTrade.Api.DataProviders;
 using PaperTrade.Api.Endpoints;
+using PaperTrade.Api.Import;
 
 var envFile = DotEnv.Load(Directory.GetCurrentDirectory());
 
@@ -81,10 +82,18 @@ builder.Services.AddHttpClient("cboe", client => client.Timeout = TimeSpan.FromS
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
 builder.Services.AddHttpClient("graph", client => client.Timeout = TimeSpan.FromSeconds(15))
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
+builder.Services.AddHttpClient("docintel", client => client.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
+builder.Services.AddHttpClient("openai", client => client.Timeout = TimeSpan.FromSeconds(120))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
 builder.Services.AddSingleton<CboeProvider>();
 builder.Services.AddSingleton<IMsalAuthService, MsalAuthService>();
 builder.Services.AddSingleton<IGraphProfileClient, GraphProfileClient>();
 builder.Services.AddSingleton<IAuthUserStore, MongoAuthUserStore>();
+builder.Services.AddSingleton<ICognitiveTokenProvider, AzureCognitiveTokenProvider>();
+builder.Services.AddSingleton<IDocIntelClient, DocIntelClient>();
+builder.Services.AddSingleton<IDocReader, DocReader>();
+builder.Services.AddSingleton<IAiClient, AiClient>();
 builder.Services.AddSingleton<CommonRepository>();
 builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
 builder.Services.AddNodeJwt(config);
@@ -114,6 +123,7 @@ app.MapStrategyEndpoints();
 app.MapPortfolioEndpoints();
 app.MapTradeEndpoints();
 app.MapSplitPlanEndpoints();
+app.MapImportEndpoints();
 if (config.EnableDataApi)
 {
     app.MapDataEndpoints();

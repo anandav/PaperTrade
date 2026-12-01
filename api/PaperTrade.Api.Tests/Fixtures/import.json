@@ -1,0 +1,3415 @@
+{
+  "capabilitiesCases": [
+    {
+      "name": "defaults_empty",
+      "config": {}
+    },
+    {
+      "name": "docimport_missing_openai",
+      "config": {
+        "enableDocImport": true
+      }
+    },
+    {
+      "name": "docimport_missing_flag",
+      "config": {
+        "enableDocImport": false,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      }
+    },
+    {
+      "name": "docimport_csv_only",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      }
+    },
+    {
+      "name": "demo_overrides_enabled",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDemo": true
+      }
+    },
+    {
+      "name": "docintel_missing_endpoint",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true
+      }
+    },
+    {
+      "name": "docintel_missing_flag",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": false,
+        "azureDocIntelEndpoint": "https://di.test"
+      }
+    },
+    {
+      "name": "docintel_enabled",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      }
+    },
+    {
+      "name": "maxmb_custom",
+      "config": {
+        "docImportMaxMb": 12
+      }
+    },
+    {
+      "name": "maxmb_zero",
+      "config": {
+        "docImportMaxMb": 0
+      }
+    },
+    {
+      "name": "maxmb_negative",
+      "config": {
+        "docImportMaxMb": -3
+      }
+    },
+    {
+      "name": "maxmb_null",
+      "config": {
+        "docImportMaxMb": null
+      }
+    },
+    {
+      "name": "maxmb_float",
+      "config": {
+        "docImportMaxMb": 2.5
+      }
+    },
+    {
+      "name": "maxmb_string",
+      "config": {
+        "docImportMaxMb": "8"
+      }
+    }
+  ],
+  "readDocumentCases": [
+    {
+      "name": "missing.null",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": null
+    },
+    {
+      "name": "missing.empty_buffer",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "empty.csv",
+        "text": ""
+      }
+    },
+    {
+      "name": "csv.utf8_bom",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "Holdings.CSV",
+        "text": "\ufeffSymbol,Qty\nINFY,10\n"
+      }
+    },
+    {
+      "name": "csv.truncate_60k",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "big.csv",
+        "repeatText": "INFY,10\n",
+        "repeatCount": 7501
+      }
+    },
+    {
+      "name": "csv.exact_60k",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "exact.csv",
+        "repeatText": "INFY,10\n",
+        "repeatCount": 7500
+      }
+    },
+    {
+      "name": "csv.nul_byte_magic",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "fake.csv",
+        "base64": "SU5GWSwxMAANCgAA"
+      }
+    },
+    {
+      "name": "wrong_ext.txt",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "notes.txt",
+        "text": "INFY,10\n"
+      }
+    },
+    {
+      "name": "pdf.when_docintel_off",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "doc.pdf",
+        "text": "%PDF-1.4\n1 0 obj\n<<>>\nendobj"
+      }
+    },
+    {
+      "name": "xlsx.when_docintel_off",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "file": {
+        "originalname": "doc.xlsx",
+        "base64": "UEsDBBQAAAA="
+      }
+    },
+    {
+      "name": "pdf.wrong_magic",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "notpdf.pdf",
+        "text": "hello world"
+      }
+    },
+    {
+      "name": "xlsx.wrong_magic",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "notxlsx.xlsx",
+        "text": "hello world"
+      }
+    },
+    {
+      "name": "pdf.encrypted",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "secret.pdf",
+        "text": "%PDF-1.7\n1 0 obj << /Encrypt 2 0 R >> endobj"
+      }
+    },
+    {
+      "name": "pdf.docintel_empty",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "scan.pdf",
+        "text": "%PDF-1.4\n1 0 obj\n<<>>\nendobj"
+      },
+      "docIntelResult": "   \n  "
+    },
+    {
+      "name": "xlsx.docintel_truncate_60k",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "book.xlsx",
+        "base64": "UEsDBBQAAAA="
+      },
+      "docIntelRepeat": {
+        "text": "Row1\n",
+        "count": 12005
+      }
+    },
+    {
+      "name": "pdf.docintel_ok",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "file": {
+        "originalname": "report.pdf",
+        "text": "%PDF-1.4\n1 0 obj\n<<>>\nendobj"
+      },
+      "docIntelResult": "| Symbol | Qty |\n| INFY | 5 |"
+    }
+  ],
+  "routerCases": [
+    {
+      "name": "capabilities.disabled",
+      "method": "GET",
+      "path": "/import/capabilities",
+      "config": {}
+    },
+    {
+      "name": "capabilities.enabled_docintel",
+      "method": "GET",
+      "path": "/import/capabilities",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test",
+        "docImportMaxMb": 10
+      }
+    },
+    {
+      "name": "guard.demo_splitplan",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDemo": true
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "h.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "guard.demo_papertrade",
+      "method": "POST",
+      "path": "/import/papertrade",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDemo": true
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "p.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "guard.disabled_splitplan",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": false,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "h.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "guard.disabled_papertrade",
+      "method": "POST",
+      "path": "/import/papertrade",
+      "config": {
+        "enableDocImport": true
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "p.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "multer.missing_file_non_multipart",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      }
+    },
+    {
+      "name": "multer.missing_file_field_only",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "fields": [
+          {
+            "name": "foo",
+            "value": "bar"
+          }
+        ],
+        "files": []
+      }
+    },
+    {
+      "name": "multer.wrong_field_name",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "document",
+            "filename": "h.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "multer.too_many_files",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "a.csv",
+            "contentType": "text/csv",
+            "text": "INFY,10\n"
+          },
+          {
+            "fieldName": "file",
+            "filename": "b.csv",
+            "contentType": "text/csv",
+            "text": "TCS,5\n"
+          }
+        ]
+      }
+    },
+    {
+      "name": "multer.oversized_file",
+      "method": "POST",
+      "path": "/import/papertrade",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "docImportMaxMb": 1
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "huge.csv",
+            "contentType": "text/csv",
+            "repeatText": "A",
+            "repeatCount": 1048577
+          }
+        ]
+      }
+    },
+    {
+      "name": "multer.exact_max_size_csv_truncated",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "docImportMaxMb": 1
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "exact1mb.csv",
+            "contentType": "text/csv",
+            "repeatText": "A,1\n",
+            "repeatCount": 262144
+          }
+        ]
+      },
+      "aiResult": {
+        "holdings": [
+          {
+            "symbol": "INFY",
+            "quantity": 1,
+            "avgprice": 100,
+            "ltp": 110
+          }
+        ],
+        "notes": []
+      }
+    },
+    {
+      "name": "splitplan.merge_round2_invalid_and_notes",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "holdings.csv",
+            "contentType": "text/csv",
+            "text": "\ufeffInstrument,Qty,Avg\nINFY,2,100\n"
+          }
+        ]
+      },
+      "aiResult": {
+        "holdings": [
+          {
+            "symbol": "NSE:INFY",
+            "quantity": 1,
+            "avgprice": 100.0,
+            "ltp": 1500
+          },
+          {
+            "symbol": "infy.ns",
+            "quantity": 1,
+            "avgprice": 100.01,
+            "ltp": 1520.5
+          },
+          {
+            "symbol": "BSE:TCS.BO",
+            "quantity": 2,
+            "avgprice": 3500.005,
+            "ltp": 3600
+          },
+          {
+            "symbol": "TCS-EQ",
+            "quantity": 1,
+            "avgprice": 3500.005,
+            "ltp": null
+          },
+          {
+            "symbol": "M&M",
+            "quantity": 5.9,
+            "avgprice": 2800,
+            "ltp": -5
+          },
+          {
+            "symbol": "SBIN-BE",
+            "quantity": 0.9,
+            "avgprice": 800,
+            "ltp": 810
+          },
+          {
+            "symbol": "RELIANCE-SM",
+            "quantity": -3,
+            "avgprice": 2500,
+            "ltp": 2550
+          },
+          {
+            "symbol": "BAD SYMBOL",
+            "quantity": 10,
+            "avgprice": 100,
+            "ltp": 110
+          },
+          {
+            "symbol": "THIS_SYMBOL_IS_DEFINITELY_OVER_TWENTY_CHARACTERS_LONG_AND_MORE",
+            "quantity": 10,
+            "avgprice": 100,
+            "ltp": 110
+          },
+          {
+            "symbol": "",
+            "quantity": 10,
+            "avgprice": 100,
+            "ltp": 110
+          }
+        ],
+        "notes": [
+          "   ",
+          "",
+          "Note 1  ",
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "Note 2",
+          "Note 3",
+          "Note 4",
+          "Note 5",
+          "Note 6",
+          "Note 7",
+          "Note 8",
+          "Note 9",
+          "Note 10",
+          "Note 11",
+          "Note 12",
+          "Note 13",
+          "Note 14",
+          "Note 15",
+          "Note 16",
+          "Note 17",
+          "Note 18",
+          "Note 19",
+          "Note 20",
+          "Note 21",
+          "Note 22",
+          "Note 23"
+        ]
+      }
+    },
+    {
+      "name": "splitplan.max_items_limit",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "splitPlanMaxItems": 3
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "h.csv",
+            "contentType": "text/csv",
+            "text": "S1,1\n"
+          }
+        ]
+      },
+      "aiResult": {
+        "holdings": [
+          {
+            "symbol": "INFY",
+            "quantity": 1,
+            "avgprice": 100,
+            "ltp": 110
+          },
+          {
+            "symbol": "TCS",
+            "quantity": 2,
+            "avgprice": 200,
+            "ltp": 210
+          },
+          {
+            "symbol": "WIPRO",
+            "quantity": 3,
+            "avgprice": 300,
+            "ltp": 310
+          },
+          {
+            "symbol": "HCLTECH",
+            "quantity": 4,
+            "avgprice": 400,
+            "ltp": 410
+          },
+          {
+            "symbol": "TECHM",
+            "quantity": 5,
+            "avgprice": 500,
+            "ltp": 510
+          }
+        ],
+        "notes": [
+          "Ok"
+        ]
+      }
+    },
+    {
+      "name": "splitplan.pdf_docintel_happy",
+      "method": "POST",
+      "path": "/import/splitplan",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1",
+        "enableDocIntel": true,
+        "azureDocIntelEndpoint": "https://di.test"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "h.pdf",
+            "contentType": "application/pdf",
+            "text": "%PDF-1.4\n1 0 obj\n<<>>\nendobj"
+          }
+        ]
+      },
+      "docIntelRepeat": {
+        "text": "INFY 10\n",
+        "count": 7505
+      },
+      "aiResult": {
+        "holdings": [
+          {
+            "symbol": "INFY",
+            "quantity": 10,
+            "avgprice": 1450.25,
+            "ltp": 1500.5
+          }
+        ],
+        "notes": [
+          "Skipped mutual funds"
+        ]
+      }
+    },
+    {
+      "name": "papertrade.equity_indices_currency_options",
+      "method": "POST",
+      "path": "/import/papertrade",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "pos.csv",
+            "contentType": "text/csv",
+            "repeatText": "POS,1\n",
+            "repeatCount": 10005
+          }
+        ]
+      },
+      "aiResult": {
+        "positions": [
+          {
+            "underlying": "INFY-EQ",
+            "symboltype": "Indices",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 10,
+            "lotsize": 25,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 1450.5,
+            "ltp": 1510.2
+          },
+          {
+            "underlying": "NSE:NIFTY",
+            "symboltype": "Indices",
+            "instrument": "Call",
+            "side": "Sell",
+            "units": 150,
+            "lotsize": 75,
+            "strike": 25000,
+            "expiry": "2026-12-31",
+            "avgprice": 120.5,
+            "ltp": 135.0
+          },
+          {
+            "underlying": "NIFTY",
+            "symboltype": "Indices",
+            "instrument": "Put",
+            "side": "Buy",
+            "units": 75,
+            "lotsize": 75,
+            "strike": 24500,
+            "expiry": "2026-12-24",
+            "avgprice": 80.0,
+            "ltp": null
+          },
+          {
+            "underlying": "BANKNIFTY",
+            "symboltype": "Indices",
+            "instrument": "Call",
+            "side": "Buy",
+            "units": 100,
+            "lotsize": 50,
+            "strike": 53000,
+            "expiry": "2026-12-31",
+            "avgprice": 200,
+            "ltp": 210
+          },
+          {
+            "underlying": "BANKNIFTY",
+            "symboltype": "Indices",
+            "instrument": "Put",
+            "side": "Sell",
+            "units": 75,
+            "lotsize": 50,
+            "strike": 52000,
+            "expiry": "2026-12-31",
+            "avgprice": 180,
+            "ltp": 170
+          },
+          {
+            "underlying": "BANKNIFTY",
+            "symboltype": "Indices",
+            "instrument": "Future",
+            "side": "Buy",
+            "units": 50,
+            "lotsize": 30,
+            "strike": null,
+            "expiry": "2026-12-31",
+            "avgprice": 52500,
+            "ltp": 52600
+          },
+          {
+            "underlying": "FINNIFTY",
+            "symboltype": "Indices",
+            "instrument": "Future",
+            "side": "Buy",
+            "units": 40,
+            "lotsize": null,
+            "strike": null,
+            "expiry": "2026-DEC",
+            "avgprice": 23000,
+            "ltp": 23100
+          },
+          {
+            "underlying": "NIFTYIT",
+            "symboltype": "Indices",
+            "instrument": "Future",
+            "side": "Sell",
+            "units": 25,
+            "lotsize": 25,
+            "strike": null,
+            "expiry": "2026-12-31",
+            "avgprice": 42000,
+            "ltp": 41900
+          },
+          {
+            "underlying": "USDINR",
+            "symboltype": "Currency",
+            "instrument": "Call",
+            "side": "Buy",
+            "units": 2000,
+            "lotsize": 1000,
+            "strike": 84.5,
+            "expiry": "2026-12-29",
+            "avgprice": 0.45,
+            "ltp": 0.5
+          },
+          {
+            "underlying": "BAD SYMBOL!",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 10,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 100,
+            "ltp": 100
+          },
+          {
+            "underlying": "TCS",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 0,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 3500,
+            "ltp": 3500
+          },
+          {
+            "underlying": "WIPRO",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": -5,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 500,
+            "ltp": 500
+          },
+          {
+            "underlying": "RELIANCE",
+            "symboltype": "Equity",
+            "instrument": "Call",
+            "side": "Buy",
+            "units": 250,
+            "lotsize": 250,
+            "strike": null,
+            "expiry": "2026-12-31",
+            "avgprice": 40,
+            "ltp": 45
+          },
+          {
+            "underlying": "HDFCBANK",
+            "symboltype": "Equity",
+            "instrument": "Put",
+            "side": "Sell",
+            "units": 550,
+            "lotsize": 550,
+            "strike": 0,
+            "expiry": "2026-12-31",
+            "avgprice": 20,
+            "ltp": 18
+          }
+        ],
+        "notes": [
+          "   ",
+          "",
+          "Note 1  ",
+          "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "Note 2",
+          "Note 3",
+          "Note 4",
+          "Note 5",
+          "Note 6",
+          "Note 7",
+          "Note 8",
+          "Note 9",
+          "Note 10",
+          "Note 11",
+          "Note 12",
+          "Note 13",
+          "Note 14",
+          "Note 15",
+          "Note 16",
+          "Note 17",
+          "Note 18",
+          "Note 19",
+          "Note 20",
+          "Note 21",
+          "Note 22",
+          "Note 23"
+        ]
+      }
+    },
+    {
+      "name": "papertrade.max_200_positions",
+      "method": "POST",
+      "path": "/import/papertrade",
+      "config": {
+        "enableDocImport": true,
+        "azureOpenAIEndpoint": "https://oai.test/openai/v1"
+      },
+      "multipart": {
+        "files": [
+          {
+            "fieldName": "file",
+            "filename": "many.csv",
+            "contentType": "text/csv",
+            "text": "SYM,1\n"
+          }
+        ]
+      },
+      "aiResult": {
+        "positions": [
+          {
+            "underlying": "SYM001",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 101,
+            "ltp": 102
+          },
+          {
+            "underlying": "SYM002",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 102,
+            "ltp": 103
+          },
+          {
+            "underlying": "SYM003",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 103,
+            "ltp": 104
+          },
+          {
+            "underlying": "SYM004",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 104,
+            "ltp": 105
+          },
+          {
+            "underlying": "SYM005",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 105,
+            "ltp": 106
+          },
+          {
+            "underlying": "SYM006",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 106,
+            "ltp": 107
+          },
+          {
+            "underlying": "SYM007",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 107,
+            "ltp": 108
+          },
+          {
+            "underlying": "SYM008",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 108,
+            "ltp": 109
+          },
+          {
+            "underlying": "SYM009",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 109,
+            "ltp": 110
+          },
+          {
+            "underlying": "SYM010",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 110,
+            "ltp": 111
+          },
+          {
+            "underlying": "SYM011",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 111,
+            "ltp": 112
+          },
+          {
+            "underlying": "SYM012",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 112,
+            "ltp": 113
+          },
+          {
+            "underlying": "SYM013",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 113,
+            "ltp": 114
+          },
+          {
+            "underlying": "SYM014",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 114,
+            "ltp": 115
+          },
+          {
+            "underlying": "SYM015",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 115,
+            "ltp": 116
+          },
+          {
+            "underlying": "SYM016",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 116,
+            "ltp": 117
+          },
+          {
+            "underlying": "SYM017",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 117,
+            "ltp": 118
+          },
+          {
+            "underlying": "SYM018",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 118,
+            "ltp": 119
+          },
+          {
+            "underlying": "SYM019",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 119,
+            "ltp": 120
+          },
+          {
+            "underlying": "SYM020",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 120,
+            "ltp": 121
+          },
+          {
+            "underlying": "SYM021",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 121,
+            "ltp": 122
+          },
+          {
+            "underlying": "SYM022",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 122,
+            "ltp": 123
+          },
+          {
+            "underlying": "SYM023",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 123,
+            "ltp": 124
+          },
+          {
+            "underlying": "SYM024",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 124,
+            "ltp": 125
+          },
+          {
+            "underlying": "SYM025",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 125,
+            "ltp": 126
+          },
+          {
+            "underlying": "SYM026",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 126,
+            "ltp": 127
+          },
+          {
+            "underlying": "SYM027",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 127,
+            "ltp": 128
+          },
+          {
+            "underlying": "SYM028",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 128,
+            "ltp": 129
+          },
+          {
+            "underlying": "SYM029",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 129,
+            "ltp": 130
+          },
+          {
+            "underlying": "SYM030",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 130,
+            "ltp": 131
+          },
+          {
+            "underlying": "SYM031",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 131,
+            "ltp": 132
+          },
+          {
+            "underlying": "SYM032",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 132,
+            "ltp": 133
+          },
+          {
+            "underlying": "SYM033",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 133,
+            "ltp": 134
+          },
+          {
+            "underlying": "SYM034",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 134,
+            "ltp": 135
+          },
+          {
+            "underlying": "SYM035",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 135,
+            "ltp": 136
+          },
+          {
+            "underlying": "SYM036",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 136,
+            "ltp": 137
+          },
+          {
+            "underlying": "SYM037",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 137,
+            "ltp": 138
+          },
+          {
+            "underlying": "SYM038",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 138,
+            "ltp": 139
+          },
+          {
+            "underlying": "SYM039",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 139,
+            "ltp": 140
+          },
+          {
+            "underlying": "SYM040",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 140,
+            "ltp": 141
+          },
+          {
+            "underlying": "SYM041",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 141,
+            "ltp": 142
+          },
+          {
+            "underlying": "SYM042",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 142,
+            "ltp": 143
+          },
+          {
+            "underlying": "SYM043",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 143,
+            "ltp": 144
+          },
+          {
+            "underlying": "SYM044",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 144,
+            "ltp": 145
+          },
+          {
+            "underlying": "SYM045",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 145,
+            "ltp": 146
+          },
+          {
+            "underlying": "SYM046",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 146,
+            "ltp": 147
+          },
+          {
+            "underlying": "SYM047",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 147,
+            "ltp": 148
+          },
+          {
+            "underlying": "SYM048",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 148,
+            "ltp": 149
+          },
+          {
+            "underlying": "SYM049",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 149,
+            "ltp": 150
+          },
+          {
+            "underlying": "SYM050",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 150,
+            "ltp": 151
+          },
+          {
+            "underlying": "SYM051",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 151,
+            "ltp": 152
+          },
+          {
+            "underlying": "SYM052",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 152,
+            "ltp": 153
+          },
+          {
+            "underlying": "SYM053",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 153,
+            "ltp": 154
+          },
+          {
+            "underlying": "SYM054",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 154,
+            "ltp": 155
+          },
+          {
+            "underlying": "SYM055",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 155,
+            "ltp": 156
+          },
+          {
+            "underlying": "SYM056",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 156,
+            "ltp": 157
+          },
+          {
+            "underlying": "SYM057",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 157,
+            "ltp": 158
+          },
+          {
+            "underlying": "SYM058",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 158,
+            "ltp": 159
+          },
+          {
+            "underlying": "SYM059",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 159,
+            "ltp": 160
+          },
+          {
+            "underlying": "SYM060",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 160,
+            "ltp": 161
+          },
+          {
+            "underlying": "SYM061",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 161,
+            "ltp": 162
+          },
+          {
+            "underlying": "SYM062",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 162,
+            "ltp": 163
+          },
+          {
+            "underlying": "SYM063",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 163,
+            "ltp": 164
+          },
+          {
+            "underlying": "SYM064",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 164,
+            "ltp": 165
+          },
+          {
+            "underlying": "SYM065",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 165,
+            "ltp": 166
+          },
+          {
+            "underlying": "SYM066",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 166,
+            "ltp": 167
+          },
+          {
+            "underlying": "SYM067",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 167,
+            "ltp": 168
+          },
+          {
+            "underlying": "SYM068",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 168,
+            "ltp": 169
+          },
+          {
+            "underlying": "SYM069",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 169,
+            "ltp": 170
+          },
+          {
+            "underlying": "SYM070",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 170,
+            "ltp": 171
+          },
+          {
+            "underlying": "SYM071",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 171,
+            "ltp": 172
+          },
+          {
+            "underlying": "SYM072",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 172,
+            "ltp": 173
+          },
+          {
+            "underlying": "SYM073",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 173,
+            "ltp": 174
+          },
+          {
+            "underlying": "SYM074",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 174,
+            "ltp": 175
+          },
+          {
+            "underlying": "SYM075",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 175,
+            "ltp": 176
+          },
+          {
+            "underlying": "SYM076",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 176,
+            "ltp": 177
+          },
+          {
+            "underlying": "SYM077",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 177,
+            "ltp": 178
+          },
+          {
+            "underlying": "SYM078",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 178,
+            "ltp": 179
+          },
+          {
+            "underlying": "SYM079",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 179,
+            "ltp": 180
+          },
+          {
+            "underlying": "SYM080",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 180,
+            "ltp": 181
+          },
+          {
+            "underlying": "SYM081",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 181,
+            "ltp": 182
+          },
+          {
+            "underlying": "SYM082",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 182,
+            "ltp": 183
+          },
+          {
+            "underlying": "SYM083",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 183,
+            "ltp": 184
+          },
+          {
+            "underlying": "SYM084",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 184,
+            "ltp": 185
+          },
+          {
+            "underlying": "SYM085",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 185,
+            "ltp": 186
+          },
+          {
+            "underlying": "SYM086",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 186,
+            "ltp": 187
+          },
+          {
+            "underlying": "SYM087",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 187,
+            "ltp": 188
+          },
+          {
+            "underlying": "SYM088",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 188,
+            "ltp": 189
+          },
+          {
+            "underlying": "SYM089",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 189,
+            "ltp": 190
+          },
+          {
+            "underlying": "SYM090",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 190,
+            "ltp": 191
+          },
+          {
+            "underlying": "SYM091",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 191,
+            "ltp": 192
+          },
+          {
+            "underlying": "SYM092",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 192,
+            "ltp": 193
+          },
+          {
+            "underlying": "SYM093",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 193,
+            "ltp": 194
+          },
+          {
+            "underlying": "SYM094",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 194,
+            "ltp": 195
+          },
+          {
+            "underlying": "SYM095",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 195,
+            "ltp": 196
+          },
+          {
+            "underlying": "SYM096",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 196,
+            "ltp": 197
+          },
+          {
+            "underlying": "SYM097",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 197,
+            "ltp": 198
+          },
+          {
+            "underlying": "SYM098",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 198,
+            "ltp": 199
+          },
+          {
+            "underlying": "SYM099",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 199,
+            "ltp": 200
+          },
+          {
+            "underlying": "SYM100",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 200,
+            "ltp": 201
+          },
+          {
+            "underlying": "SYM101",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 201,
+            "ltp": 202
+          },
+          {
+            "underlying": "SYM102",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 202,
+            "ltp": 203
+          },
+          {
+            "underlying": "SYM103",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 203,
+            "ltp": 204
+          },
+          {
+            "underlying": "SYM104",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 204,
+            "ltp": 205
+          },
+          {
+            "underlying": "SYM105",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 205,
+            "ltp": 206
+          },
+          {
+            "underlying": "SYM106",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 206,
+            "ltp": 207
+          },
+          {
+            "underlying": "SYM107",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 207,
+            "ltp": 208
+          },
+          {
+            "underlying": "SYM108",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 208,
+            "ltp": 209
+          },
+          {
+            "underlying": "SYM109",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 209,
+            "ltp": 210
+          },
+          {
+            "underlying": "SYM110",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 210,
+            "ltp": 211
+          },
+          {
+            "underlying": "SYM111",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 211,
+            "ltp": 212
+          },
+          {
+            "underlying": "SYM112",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 212,
+            "ltp": 213
+          },
+          {
+            "underlying": "SYM113",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 213,
+            "ltp": 214
+          },
+          {
+            "underlying": "SYM114",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 214,
+            "ltp": 215
+          },
+          {
+            "underlying": "SYM115",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 215,
+            "ltp": 216
+          },
+          {
+            "underlying": "SYM116",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 216,
+            "ltp": 217
+          },
+          {
+            "underlying": "SYM117",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 217,
+            "ltp": 218
+          },
+          {
+            "underlying": "SYM118",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 218,
+            "ltp": 219
+          },
+          {
+            "underlying": "SYM119",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 219,
+            "ltp": 220
+          },
+          {
+            "underlying": "SYM120",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 220,
+            "ltp": 221
+          },
+          {
+            "underlying": "SYM121",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 221,
+            "ltp": 222
+          },
+          {
+            "underlying": "SYM122",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 222,
+            "ltp": 223
+          },
+          {
+            "underlying": "SYM123",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 223,
+            "ltp": 224
+          },
+          {
+            "underlying": "SYM124",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 224,
+            "ltp": 225
+          },
+          {
+            "underlying": "SYM125",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 225,
+            "ltp": 226
+          },
+          {
+            "underlying": "SYM126",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 226,
+            "ltp": 227
+          },
+          {
+            "underlying": "SYM127",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 227,
+            "ltp": 228
+          },
+          {
+            "underlying": "SYM128",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 228,
+            "ltp": 229
+          },
+          {
+            "underlying": "SYM129",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 229,
+            "ltp": 230
+          },
+          {
+            "underlying": "SYM130",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 230,
+            "ltp": 231
+          },
+          {
+            "underlying": "SYM131",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 231,
+            "ltp": 232
+          },
+          {
+            "underlying": "SYM132",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 232,
+            "ltp": 233
+          },
+          {
+            "underlying": "SYM133",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 233,
+            "ltp": 234
+          },
+          {
+            "underlying": "SYM134",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 234,
+            "ltp": 235
+          },
+          {
+            "underlying": "SYM135",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 235,
+            "ltp": 236
+          },
+          {
+            "underlying": "SYM136",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 236,
+            "ltp": 237
+          },
+          {
+            "underlying": "SYM137",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 237,
+            "ltp": 238
+          },
+          {
+            "underlying": "SYM138",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 238,
+            "ltp": 239
+          },
+          {
+            "underlying": "SYM139",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 239,
+            "ltp": 240
+          },
+          {
+            "underlying": "SYM140",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 240,
+            "ltp": 241
+          },
+          {
+            "underlying": "SYM141",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 241,
+            "ltp": 242
+          },
+          {
+            "underlying": "SYM142",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 242,
+            "ltp": 243
+          },
+          {
+            "underlying": "SYM143",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 243,
+            "ltp": 244
+          },
+          {
+            "underlying": "SYM144",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 244,
+            "ltp": 245
+          },
+          {
+            "underlying": "SYM145",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 245,
+            "ltp": 246
+          },
+          {
+            "underlying": "SYM146",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 246,
+            "ltp": 247
+          },
+          {
+            "underlying": "SYM147",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 247,
+            "ltp": 248
+          },
+          {
+            "underlying": "SYM148",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 248,
+            "ltp": 249
+          },
+          {
+            "underlying": "SYM149",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 249,
+            "ltp": 250
+          },
+          {
+            "underlying": "SYM150",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 250,
+            "ltp": 251
+          },
+          {
+            "underlying": "SYM151",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 251,
+            "ltp": 252
+          },
+          {
+            "underlying": "SYM152",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 252,
+            "ltp": 253
+          },
+          {
+            "underlying": "SYM153",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 253,
+            "ltp": 254
+          },
+          {
+            "underlying": "SYM154",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 254,
+            "ltp": 255
+          },
+          {
+            "underlying": "SYM155",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 255,
+            "ltp": 256
+          },
+          {
+            "underlying": "SYM156",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 256,
+            "ltp": 257
+          },
+          {
+            "underlying": "SYM157",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 257,
+            "ltp": 258
+          },
+          {
+            "underlying": "SYM158",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 258,
+            "ltp": 259
+          },
+          {
+            "underlying": "SYM159",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 259,
+            "ltp": 260
+          },
+          {
+            "underlying": "SYM160",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 260,
+            "ltp": 261
+          },
+          {
+            "underlying": "SYM161",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 261,
+            "ltp": 262
+          },
+          {
+            "underlying": "SYM162",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 262,
+            "ltp": 263
+          },
+          {
+            "underlying": "SYM163",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 263,
+            "ltp": 264
+          },
+          {
+            "underlying": "SYM164",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 264,
+            "ltp": 265
+          },
+          {
+            "underlying": "SYM165",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 265,
+            "ltp": 266
+          },
+          {
+            "underlying": "SYM166",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 266,
+            "ltp": 267
+          },
+          {
+            "underlying": "SYM167",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 267,
+            "ltp": 268
+          },
+          {
+            "underlying": "SYM168",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 268,
+            "ltp": 269
+          },
+          {
+            "underlying": "SYM169",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 269,
+            "ltp": 270
+          },
+          {
+            "underlying": "SYM170",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 270,
+            "ltp": 271
+          },
+          {
+            "underlying": "SYM171",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 271,
+            "ltp": 272
+          },
+          {
+            "underlying": "SYM172",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 272,
+            "ltp": 273
+          },
+          {
+            "underlying": "SYM173",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 273,
+            "ltp": 274
+          },
+          {
+            "underlying": "SYM174",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 274,
+            "ltp": 275
+          },
+          {
+            "underlying": "SYM175",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 275,
+            "ltp": 276
+          },
+          {
+            "underlying": "SYM176",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 276,
+            "ltp": 277
+          },
+          {
+            "underlying": "SYM177",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 277,
+            "ltp": 278
+          },
+          {
+            "underlying": "SYM178",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 278,
+            "ltp": 279
+          },
+          {
+            "underlying": "SYM179",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 279,
+            "ltp": 280
+          },
+          {
+            "underlying": "SYM180",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 280,
+            "ltp": 281
+          },
+          {
+            "underlying": "SYM181",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 281,
+            "ltp": 282
+          },
+          {
+            "underlying": "SYM182",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 282,
+            "ltp": 283
+          },
+          {
+            "underlying": "SYM183",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 283,
+            "ltp": 284
+          },
+          {
+            "underlying": "SYM184",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 284,
+            "ltp": 285
+          },
+          {
+            "underlying": "SYM185",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 285,
+            "ltp": 286
+          },
+          {
+            "underlying": "SYM186",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 286,
+            "ltp": 287
+          },
+          {
+            "underlying": "SYM187",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 287,
+            "ltp": 288
+          },
+          {
+            "underlying": "SYM188",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 288,
+            "ltp": 289
+          },
+          {
+            "underlying": "SYM189",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 289,
+            "ltp": 290
+          },
+          {
+            "underlying": "SYM190",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 290,
+            "ltp": 291
+          },
+          {
+            "underlying": "SYM191",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 291,
+            "ltp": 292
+          },
+          {
+            "underlying": "SYM192",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 292,
+            "ltp": 293
+          },
+          {
+            "underlying": "SYM193",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 293,
+            "ltp": 294
+          },
+          {
+            "underlying": "SYM194",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 294,
+            "ltp": 295
+          },
+          {
+            "underlying": "SYM195",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 295,
+            "ltp": 296
+          },
+          {
+            "underlying": "SYM196",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 296,
+            "ltp": 297
+          },
+          {
+            "underlying": "SYM197",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 297,
+            "ltp": 298
+          },
+          {
+            "underlying": "SYM198",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 298,
+            "ltp": 299
+          },
+          {
+            "underlying": "SYM199",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 299,
+            "ltp": 300
+          },
+          {
+            "underlying": "SYM200",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 300,
+            "ltp": 301
+          },
+          {
+            "underlying": "SYM201",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 301,
+            "ltp": 302
+          },
+          {
+            "underlying": "SYM202",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 302,
+            "ltp": 303
+          },
+          {
+            "underlying": "SYM203",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 303,
+            "ltp": 304
+          },
+          {
+            "underlying": "SYM204",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 304,
+            "ltp": 305
+          },
+          {
+            "underlying": "SYM205",
+            "symboltype": "Equity",
+            "instrument": "Equity",
+            "side": "Buy",
+            "units": 1,
+            "lotsize": null,
+            "strike": null,
+            "expiry": null,
+            "avgprice": 305,
+            "ltp": 306
+          }
+        ],
+        "notes": [
+          "205 rows extracted"
+        ]
+      }
+    }
+  ]
+}
