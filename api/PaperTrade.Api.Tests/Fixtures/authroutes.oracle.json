@@ -1,0 +1,1032 @@
+[
+  {
+    "name": "b2c.login.ok",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi/oauth2/v2.0/authorize?client_id=1",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.login.throws",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "B2C Login Error: discovery failed"
+    },
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "ciam.login.ok",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contosociam.ciamlogin.com/tenant/oauth2/v2.0/authorize?client_id=2",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "ciam.login.throws",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "CIAM Login Error: ciam discovery failed"
+    },
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.logout.ok",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi/oauth2/v2.0/logout?post_logout_redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "ciam.logout.ok",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/oauth2/v2.0/logout?post_logout_redirect_uri=http%3A%2F%2Flocalhost%3A8080%2F",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.resetpassword.ok_even_when_ciam",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_reset/oauth2/v2.0/authorize?client_id=1",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_reset"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.resetpassword.fallback_signin_policy",
+    "status": 302,
+    "redirect": {
+      "raw": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi/oauth2/v2.0/authorize?client_id=1",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.resetpassword.throws",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "B2C Reset Password Error: reset error"
+    },
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "getAuthCodeUrl",
+        "params": {
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_reset"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.forgot_password",
+    "status": 302,
+    "redirect": {
+      "raw": "/auth/b2c/resetpassword",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.cancelled",
+    "status": 302,
+    "redirect": {
+      "raw": "http://localhost:8080/",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.generic_error",
+    "status": 302,
+    "redirect": {
+      "raw": "http://localhost:8080/?error_description=Something%20failed",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.empty_description_falls_back_to_error",
+    "status": 302,
+    "redirect": {
+      "raw": "http://localhost:8080/?error_description=access_denied",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.missing_account",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "B2C Callback Error: Invalid B2C response or missing account information."
+    },
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "abc",
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "b2c.callback.new_user_full_claims_and_tfp",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "<new-uid>",
+            "username": "alice_s",
+            "firstName": "Alice",
+            "lastName": "Smith",
+            "email": "alice@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "<new-uid>",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "code1",
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_reset"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": [
+      {
+        "email": "alice@example.com",
+        "username": "alice_s",
+        "ssoId": "uid1.utid1",
+        "firstName": "Alice",
+        "lastName": "Smith",
+        "status": "active",
+        "_id": "<new-uid>",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "b2c.callback.new_user_empty_claims_defaults",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "<new-uid>",
+            "username": "uid2.utid2-user",
+            "firstName": "",
+            "lastName": "",
+            "email": "uid2.utid2@papertrade.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "<new-uid>",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "code2",
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": [
+      {
+        "email": "uid2.utid2@papertrade.com",
+        "username": "uid2.utid2-user",
+        "ssoId": "uid2.utid2",
+        "firstName": "",
+        "lastName": "",
+        "status": "active",
+        "_id": "<new-uid>",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "b2c.callback.existing_user_keeps_username_and_prior_email",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "64b000000000000000000010",
+            "username": "original_user",
+            "firstName": "NewDisplay",
+            "lastName": "UpdatedLast",
+            "email": "prior@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "64b000000000000000000010",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "b2c",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "code3",
+          "scopes": [
+            "openid",
+            "profile",
+            "email"
+          ],
+          "redirectUri": "http://localhost:9090/auth/b2c/callback",
+          "authority": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": [
+      {
+        "_id": "64b000000000000000000010",
+        "ssoId": "uid3.utid3",
+        "email": "prior@example.com",
+        "username": "original_user",
+        "firstName": "NewDisplay",
+        "lastName": "UpdatedLast",
+        "status": "active",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "ciam.callback.error",
+    "status": 302,
+    "redirect": {
+      "raw": "http://localhost:8080/?error_description=Cancelled",
+      "tokens": null
+    },
+    "body": null,
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "ciam.callback.missing_account",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "CIAM Callback Error: Invalid CIAM response or missing account information."
+    },
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c0",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "ciam.callback.new_user_with_graph_patch",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "<new-uid>",
+            "username": "cuid1.cutid1-user",
+            "firstName": "Aditi",
+            "lastName": "R",
+            "email": "aditi@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "<new-uid>",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c1",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [
+      {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "params": {
+          "$select": "givenName,surname,displayName"
+        },
+        "auth": "Bearer graph-token-1"
+      },
+      {
+        "method": "PATCH",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "body": {
+          "displayName": "Aditi R"
+        },
+        "auth": "Bearer graph-token-1"
+      }
+    ],
+    "usersAfter": [
+      {
+        "email": "aditi@example.com",
+        "username": "cuid1.cutid1-user",
+        "ssoId": "cuid1.cutid1",
+        "firstName": "Aditi",
+        "lastName": "R",
+        "status": "active",
+        "_id": "<new-uid>",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "ciam.callback.graph_matching_displayname_no_patch",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "<new-uid>",
+            "username": "cuid2.cutid2-user",
+            "firstName": "Bob",
+            "lastName": "Jones",
+            "email": "bob@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "<new-uid>",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c2",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [
+      {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "params": {
+          "$select": "givenName,surname,displayName"
+        },
+        "auth": "Bearer graph-token-2"
+      }
+    ],
+    "usersAfter": [
+      {
+        "email": "bob@example.com",
+        "username": "cuid2.cutid2-user",
+        "ssoId": "cuid2.cutid2",
+        "firstName": "Bob",
+        "lastName": "Jones",
+        "status": "active",
+        "_id": "<new-uid>",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "ciam.callback.graph_failure_falls_back_to_claims",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "<new-uid>",
+            "username": "cuid3.cutid3-user",
+            "firstName": "ClaimFirst",
+            "lastName": "ClaimLast",
+            "email": "claim@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "<new-uid>",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c3",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [
+      {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "params": {
+          "$select": "givenName,surname,displayName"
+        },
+        "auth": "Bearer graph-token-3"
+      }
+    ],
+    "usersAfter": [
+      {
+        "email": "claim@example.com",
+        "username": "cuid3.cutid3-user",
+        "ssoId": "cuid3.cutid3",
+        "firstName": "ClaimFirst",
+        "lastName": "ClaimLast",
+        "status": "active",
+        "_id": "<new-uid>",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "ciam.callback.relink_existing_b2c_user_by_email",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "64b000000000000000000020",
+            "username": "b2c_handle",
+            "firstName": "After",
+            "lastName": "Link",
+            "email": "shared@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "64b000000000000000000020",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c4",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [
+      {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "params": {
+          "$select": "givenName,surname,displayName"
+        },
+        "auth": "Bearer graph-token-4"
+      }
+    ],
+    "usersAfter": [
+      {
+        "_id": "64b000000000000000000020",
+        "ssoId": "new-ciam-id",
+        "email": "shared@example.com",
+        "username": "b2c_handle",
+        "firstName": "After",
+        "lastName": "Link",
+        "status": "active",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "ciam.callback.duplicate_key_11000_race",
+    "status": 302,
+    "redirect": {
+      "prefix": "http://localhost:8080//",
+      "keys": [
+        "token",
+        "refreshToken"
+      ],
+      "tokens": {
+        "access": {
+          "claims": {
+            "_id": "64b000000000000000000025",
+            "username": "race-id-user",
+            "firstName": "Race",
+            "lastName": "Updated",
+            "email": "race@example.com"
+          },
+          "lifetime": 3600
+        },
+        "refresh": {
+          "claims": {
+            "_id": "64b000000000000000000025",
+            "type": "refresh"
+          },
+          "lifetime": 604800
+        }
+      }
+    },
+    "body": null,
+    "msalCalls": [
+      {
+        "provider": "ciam",
+        "op": "acquireTokenByCode",
+        "params": {
+          "code": "c5",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "https://graph.microsoft.com/User.ReadWrite"
+          ],
+          "redirectUri": "http://localhost:9090/auth/ciam/callback",
+          "authority": "https://contosociam.ciamlogin.com/contosociam.onmicrosoft.com/v2.0"
+        }
+      }
+    ],
+    "graphCalls": [
+      {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/me",
+        "params": {
+          "$select": "givenName,surname,displayName"
+        },
+        "auth": "Bearer graph-token-5"
+      }
+    ],
+    "usersAfter": [
+      {
+        "_id": "64b000000000000000000025",
+        "ssoId": "race-id",
+        "email": "race@example.com",
+        "username": "race-id-user",
+        "firstName": "Race",
+        "lastName": "Updated",
+        "status": "active",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "refresh.missing_token",
+    "status": 400,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 400,
+      "message": "Refresh token is required."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.non_string_token",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "Invalid or expired refresh token."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.garbage_token",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "Invalid or expired refresh token."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.expired_token",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "Invalid or expired refresh token."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.access_token_wrong_type",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "Invalid refresh token."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.missing_id_claim",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "Invalid refresh token."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.invalid_objectid_500",
+    "status": 500,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 500,
+      "message": "Refresh token error: Cast to ObjectId failed for value \"not-an-oid\""
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.unknown_user",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "User not found or inactive."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": []
+  },
+  {
+    "name": "refresh.inactive_user",
+    "status": 401,
+    "redirect": null,
+    "body": {
+      "status": "error",
+      "statusCode": 401,
+      "message": "User not found or inactive."
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": [
+      {
+        "_id": "64b000000000000000000031",
+        "ssoId": "inactive-sso",
+        "email": "inactive@example.com",
+        "username": "inactive_u",
+        "status": "inactive",
+        "__v": 0
+      }
+    ]
+  },
+  {
+    "name": "refresh.ok",
+    "status": 200,
+    "redirect": null,
+    "body": {
+      "token": {
+        "claims": {
+          "_id": "64b000000000000000000030",
+          "username": "active_u",
+          "firstName": "Active",
+          "lastName": "User",
+          "email": "active@example.com"
+        },
+        "lifetime": 3600
+      },
+      "refreshToken": {
+        "claims": {
+          "_id": "64b000000000000000000030",
+          "type": "refresh"
+        },
+        "lifetime": 604800
+      }
+    },
+    "msalCalls": [],
+    "graphCalls": [],
+    "usersAfter": [
+      {
+        "_id": "64b000000000000000000030",
+        "ssoId": "active-sso",
+        "email": "active@example.com",
+        "username": "active_u",
+        "firstName": "Active",
+        "lastName": "User",
+        "status": "active",
+        "__v": 0
+      }
+    ]
+  }
+]

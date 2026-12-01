@@ -14,7 +14,7 @@ const EXTRA_MODELS = {
 };
 
 function usage() {
-  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data,nse]");
+  console.error("Usage: node tools/parity/hydrate-oracle.js <fixtures-dir> <output-dir> [--only read,writes,saves,jsvalues,jwt,data,nse,authroutes]");
   console.error("Reads <collection>.ejson.json (stored documents) and *.json inputs, writes *.oracle.json with Node output.");
   process.exit(2);
 }
@@ -364,6 +364,278 @@ async function nseOracle(inDir, outDir) {
   }
 }
 
+async function authRoutesOracle(inDir, outDir) {
+  const source = path.join(inDir, "authroutes.json");
+  if (!fs.existsSync(source)) {
+    return;
+  }
+  const spec = JSON.parse(fs.readFileSync(source, "utf8"));
+  const jwt = requireFromServer("jsonwebtoken");
+  const axios = requireFromServer("axios");
+  const { ObjectId } = requireFromServer("bson");
+  const User = loadModel("users");
+  const errorHandler = require(path.join(SERVER_DIR, "src", "middleware", "errorHandler.js"));
+
+  const b2cConfigPath = require.resolve(path.join(SERVER_DIR, "src", "authConfig.js"));
+  const ciamConfigPath = require.resolve(path.join(SERVER_DIR, "src", "ciamAuthConfig.js"));
+
+  let currentCase = null;
+  let msalCalls = [];
+  let graphCalls = [];
+
+  const makePca = (provider) => ({
+    async getAuthCodeUrl(params) {
+      msalCalls.push({ provider, op: "getAuthCodeUrl", params: JSON.parse(JSON.stringify(params)) });
+      if (currentCase.msalError) {
+        throw new Error(currentCase.msalError);
+      }
+      return currentCase.msalAuthUrl;
+    },
+    async acquireTokenByCode(params) {
+      msalCalls.push({ provider, op: "acquireTokenByCode", params: JSON.parse(JSON.stringify(params)) });
+      if (currentCase.msalError) {
+        throw new Error(currentCase.msalError);
+      }
+      return currentCase.msalTokenResult ? JSON.parse(JSON.stringify(currentCase.msalTokenResult)) : null;
+    },
+  });
+
+  require.cache[b2cConfigPath] = {
+    id: b2cConfigPath,
+    filename: b2cConfigPath,
+    loaded: true,
+    exports: {
+      get pca() {
+        return makePca("b2c");
+      },
+      getAuthority(policyName) {
+        const cfg = global.appConfig;
+        return `https://${cfg.b2cTenantName}.b2clogin.com/${cfg.b2cTenantName}.onmicrosoft.com/${policyName || cfg.b2cSigninPolicyName}`;
+      },
+    },
+  };
+  require.cache[ciamConfigPath] = {
+    id: ciamConfigPath,
+    filename: ciamConfigPath,
+    loaded: true,
+    exports: {
+      get pca() {
+        return makePca("ciam");
+      },
+      getAuthority() {
+        const cfg = global.appConfig;
+        return `https://${cfg.ciamTenantName}.ciamlogin.com/${cfg.ciamTenantName}.onmicrosoft.com/v2.0`;
+      },
+    },
+  };
+
+  delete require.cache[require.resolve(path.join(SERVER_DIR, "src", "controller", "b2cauthcontroller.js"))];
+  delete require.cache[require.resolve(path.join(SERVER_DIR, "src", "controller", "ciamauthcontroller.js"))];
+  delete require.cache[require.resolve(path.join(SERVER_DIR, "src", "routes", "b2cauth.js"))];
+  delete require.cache[require.resolve(path.join(SERVER_DIR, "src", "routes", "ciamauth.js"))];
+
+  const b2cRoutes = require(path.join(SERVER_DIR, "src", "routes", "b2cauth.js"));
+  const ciamRoutes = require(path.join(SERVER_DIR, "src", "routes", "ciamauth.js"));
+
+  const origAxiosGet = axios.get;
+  const origAxiosPatch = axios.patch;
+  const origFindOne = User.findOne;
+  const origInsertOne = User.collection.insertOne;
+  const origUpdateOne = User.collection.updateOne;
+  const prevConfig = global.appConfig;
+
+  function summarizeJwt(token) {
+    const decoded = jwt.decode(token);
+    const lifetime = decoded.exp - decoded.iat;
+    const claims = { ...decoded };
+    delete claims.iat;
+    delete claims.exp;
+    return { claims, lifetime };
+  }
+
+  function normalizeRedirect(loc, generatedIds) {
+    if (!loc) return null;
+    const idx = loc.indexOf("?token=");
+    if (idx < 0) return { raw: loc, tokens: null };
+    const prefix = loc.slice(0, idx);
+    const sp = new URLSearchParams(loc.slice(idx + 1));
+    const access = summarizeJwt(sp.get("token"));
+    const refresh = summarizeJwt(sp.get("refreshToken"));
+    if (generatedIds.has(access.claims._id)) access.claims._id = "<new-uid>";
+    if (generatedIds.has(refresh.claims._id)) refresh.claims._id = "<new-uid>";
+    return { prefix, keys: [...sp.keys()], tokens: { access, refresh } };
+  }
+
+  const results = [];
+  try {
+    axios.get = async function (url, cfg) {
+      graphCalls.push({ method: "GET", url, params: cfg?.params || null, auth: cfg?.headers?.Authorization || null });
+      if (currentCase.graphError) {
+        throw new Error(currentCase.graphError);
+      }
+      return { data: JSON.parse(JSON.stringify(currentCase.graphMe || {})) };
+    };
+    axios.patch = async function (url, data, cfg) {
+      graphCalls.push({ method: "PATCH", url, body: data, auth: cfg?.headers?.Authorization || null });
+      return { data: {} };
+    };
+
+    for (const c of spec.cases) {
+      currentCase = c;
+      msalCalls = [];
+      graphCalls = [];
+      global.appConfig = {
+        ...spec.baseConfig,
+        jwtSecret: spec.jwtSecret,
+        nodeEnv: "production",
+        ...(c.configOverride || {}),
+      };
+
+      const store = (c.initialUsers || []).map((u) => ({
+        ...JSON.parse(JSON.stringify(u)),
+        _id: new ObjectId(u._id),
+      }));
+      const generatedIds = new Set();
+
+      User.findOne = async function (filter) {
+        if ("_id" in filter) {
+          let target;
+          try {
+            target = new ObjectId(filter._id);
+          } catch {
+            const err = new Error(`Cast to ObjectId failed for value "${filter._id}"`);
+            err.name = "CastError";
+            throw err;
+          }
+          const found = store.find((u) => u._id.equals(target));
+          return found ? User.hydrate(found) : null;
+        }
+        if ("ssoId" in filter) {
+          const found = store.find((u) => u.ssoId === filter.ssoId);
+          return found ? User.hydrate(found) : null;
+        }
+        if ("email" in filter) {
+          const trimmed = String(filter.email || "").trim();
+          const found = store.find((u) => u.email === trimmed);
+          return found ? User.hydrate(found) : null;
+        }
+        return null;
+      };
+
+      User.collection.insertOne = async function (doc) {
+        if (c.simulate11000User) {
+          const sim = c.simulate11000User;
+          if (!store.some((u) => u.ssoId === sim.ssoId)) {
+            store.push({ ...JSON.parse(JSON.stringify(sim)), _id: new ObjectId(sim._id) });
+          }
+          const dup = new Error("E11000 duplicate key error");
+          dup.code = 11000;
+          throw dup;
+        }
+        generatedIds.add(String(doc._id));
+        store.push({ ...JSON.parse(JSON.stringify(doc)), _id: doc._id });
+        return { acknowledged: true, insertedId: doc._id };
+      };
+
+      User.collection.updateOne = async function (where, update) {
+        const target = store.find((u) => u._id.equals(where._id));
+        if (target && update.$set) {
+          Object.assign(target, JSON.parse(JSON.stringify(update.$set)));
+        }
+        return { acknowledged: true, matchedCount: target ? 1 : 0, modifiedCount: target ? 1 : 0 };
+      };
+
+      let reqBody = c.body ? JSON.parse(JSON.stringify(c.body)) : {};
+      if (c.mintToken) {
+        reqBody = { refreshToken: jwt.sign(c.mintToken.payload, spec.jwtSecret, { expiresIn: c.mintToken.expiresIn }) };
+      }
+
+      const parsedUrl = new URL(c.path, "http://localhost");
+      const query = {};
+      for (const key of new Set(parsedUrl.searchParams.keys())) {
+        const all = parsedUrl.searchParams.getAll(key);
+        query[key] = all.length > 1 ? all : all[0];
+      }
+
+      const response = await new Promise((resolve) => {
+        const resObj = {
+          statusCode: 200,
+          location: null,
+          status(code) {
+            this.statusCode = code;
+            return this;
+          },
+          redirect(url) {
+            this.statusCode = 302;
+            this.location = url;
+            resolve({ status: 302, location: url, body: null });
+          },
+          json(val) {
+            resolve({ status: this.statusCode, location: null, body: JSON.parse(JSON.stringify(val)) });
+          },
+        };
+        const reqObj = {
+          method: c.method,
+          url: null,
+          query,
+          body: reqBody,
+        };
+        const nextFn = (err) => {
+          if (err) {
+            errorHandler(err, reqObj, resObj, () => {});
+          } else {
+            resolve({ status: 404, location: null, body: { message: "Not Found" } });
+          }
+        };
+        if (parsedUrl.pathname.startsWith("/auth/b2c")) {
+          reqObj.url = parsedUrl.pathname.slice("/auth/b2c".length) || "/";
+          b2cRoutes(reqObj, resObj, nextFn);
+        } else if (parsedUrl.pathname.startsWith("/auth/ciam")) {
+          reqObj.url = parsedUrl.pathname.slice("/auth/ciam".length) || "/";
+          ciamRoutes(reqObj, resObj, nextFn);
+        } else {
+          nextFn();
+        }
+      });
+
+      let normalizedBody = response.body;
+      if (normalizedBody && normalizedBody.token && normalizedBody.refreshToken) {
+        normalizedBody = {
+          token: summarizeJwt(normalizedBody.token),
+          refreshToken: summarizeJwt(normalizedBody.refreshToken),
+        };
+      }
+
+      const usersAfter = store.map((u) => {
+        const copy = JSON.parse(JSON.stringify(u));
+        copy._id = generatedIds.has(String(u._id)) ? "<new-uid>" : String(u._id);
+        return copy;
+      });
+
+      results.push({
+        name: c.name,
+        status: response.status,
+        redirect: normalizeRedirect(response.location, generatedIds),
+        body: normalizedBody,
+        msalCalls,
+        graphCalls,
+        usersAfter,
+      });
+    }
+
+    const target = path.join(outDir, "authroutes.oracle.json");
+    fs.writeFileSync(target, JSON.stringify(results, null, 2) + "\n");
+    console.log(`authroutes: ${results.length} cases -> ${target}`);
+  } finally {
+    axios.get = origAxiosGet;
+    axios.patch = origAxiosPatch;
+    User.findOne = origFindOne;
+    User.collection.insertOne = origInsertOne;
+    User.collection.updateOne = origUpdateOne;
+    global.appConfig = prevConfig;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const [inDir, outDir] = args;
@@ -386,6 +658,7 @@ async function main() {
   if (run("jwt")) jwtOracle(inDir, outDir);
   if (run("data")) await dataOracle(inDir, outDir);
   if (run("nse")) await nseOracle(inDir, outDir);
+  if (run("authroutes")) await authRoutesOracle(inDir, outDir);
   process.exit(0);
 }
 

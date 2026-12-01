@@ -1,0 +1,330 @@
+{
+  "jwtSecret": "phase6-oracle-secret",
+  "baseConfig": {
+    "authProvider": "b2c",
+    "clientUri": "http://localhost:8080/",
+    "b2cTenantName": "contoso",
+    "b2cClientId": "00000000-0000-0000-0000-000000000001",
+    "b2cClientSecret": "b2c-secret",
+    "b2cSigninPolicyName": "B2C_1_susi",
+    "b2cPasswordResetPolicyName": "B2C_1_reset",
+    "b2cRedirectUri": "http://localhost:9090/auth/b2c/callback",
+    "ciamTenantName": "contosociam",
+    "ciamClientId": "00000000-0000-0000-0000-000000000002",
+    "ciamClientSecret": "ciam-secret",
+    "ciamRedirectUri": "http://localhost:9090/auth/ciam/callback"
+  },
+  "cases": [
+    {
+      "name": "b2c.login.ok",
+      "method": "GET",
+      "path": "/auth/b2c/login",
+      "msalAuthUrl": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi/oauth2/v2.0/authorize?client_id=1"
+    },
+    {
+      "name": "b2c.login.throws",
+      "method": "GET",
+      "path": "/auth/b2c/login",
+      "msalError": "discovery failed"
+    },
+    {
+      "name": "ciam.login.ok",
+      "configOverride": { "authProvider": "ciam" },
+      "method": "GET",
+      "path": "/auth/b2c/login",
+      "msalAuthUrl": "https://contosociam.ciamlogin.com/tenant/oauth2/v2.0/authorize?client_id=2"
+    },
+    {
+      "name": "ciam.login.throws",
+      "configOverride": { "authProvider": "ciam" },
+      "method": "GET",
+      "path": "/auth/b2c/login",
+      "msalError": "ciam discovery failed"
+    },
+    {
+      "name": "b2c.logout.ok",
+      "method": "GET",
+      "path": "/auth/b2c/logout"
+    },
+    {
+      "name": "ciam.logout.ok",
+      "configOverride": { "authProvider": "ciam" },
+      "method": "GET",
+      "path": "/auth/b2c/logout"
+    },
+    {
+      "name": "b2c.resetpassword.ok_even_when_ciam",
+      "configOverride": { "authProvider": "ciam" },
+      "method": "GET",
+      "path": "/auth/b2c/resetpassword",
+      "msalAuthUrl": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_reset/oauth2/v2.0/authorize?client_id=1"
+    },
+    {
+      "name": "b2c.resetpassword.fallback_signin_policy",
+      "configOverride": { "b2cPasswordResetPolicyName": "" },
+      "method": "GET",
+      "path": "/auth/b2c/resetpassword",
+      "msalAuthUrl": "https://contoso.b2clogin.com/contoso.onmicrosoft.com/B2C_1_susi/oauth2/v2.0/authorize?client_id=1"
+    },
+    {
+      "name": "b2c.resetpassword.throws",
+      "method": "GET",
+      "path": "/auth/b2c/resetpassword",
+      "msalError": "reset error"
+    },
+    {
+      "name": "b2c.callback.forgot_password",
+      "method": "GET",
+      "path": "/auth/b2c/callback?error=access_denied&error_description=AADB2C90118%3A+The+user+has+forgotten+their+password"
+    },
+    {
+      "name": "b2c.callback.cancelled",
+      "method": "GET",
+      "path": "/auth/b2c/callback?error=access_denied&error_description=AADB2C90091%3A+The+user+has+cancelled+entering+self-asserted+information"
+    },
+    {
+      "name": "b2c.callback.generic_error",
+      "method": "GET",
+      "path": "/auth/b2c/callback?error=server_error&error_description=Something+failed"
+    },
+    {
+      "name": "b2c.callback.empty_description_falls_back_to_error",
+      "method": "GET",
+      "path": "/auth/b2c/callback?error_description=&error=access_denied"
+    },
+    {
+      "name": "b2c.callback.missing_account",
+      "method": "GET",
+      "path": "/auth/b2c/callback?code=abc",
+      "msalTokenResult": { "account": null }
+    },
+    {
+      "name": "b2c.callback.new_user_full_claims_and_tfp",
+      "method": "GET",
+      "path": "/auth/b2c/callback?code=code1&tfp=B2C_1_reset",
+      "msalTokenResult": {
+        "account": { "homeAccountId": "uid1.utid1" },
+        "accessToken": "at1",
+        "idTokenClaims": {
+          "given_name": " Alice ",
+          "family_name": " Smith ",
+          "name": " alice_s ",
+          "emails": [" alice@example.com "]
+        }
+      }
+    },
+    {
+      "name": "b2c.callback.new_user_empty_claims_defaults",
+      "method": "GET",
+      "path": "/auth/b2c/callback?code=code2",
+      "msalTokenResult": {
+        "account": { "homeAccountId": "uid2.utid2" },
+        "accessToken": "at2",
+        "idTokenClaims": { "emails": [] }
+      }
+    },
+    {
+      "name": "b2c.callback.existing_user_keeps_username_and_prior_email",
+      "method": "GET",
+      "path": "/auth/b2c/callback?code=code3",
+      "initialUsers": [
+        {
+          "_id": "64b000000000000000000010",
+          "ssoId": "uid3.utid3",
+          "email": "prior@example.com",
+          "username": "original_user",
+          "firstName": "Old",
+          "lastName": "Name",
+          "status": "active",
+          "__v": 0
+        }
+      ],
+      "msalTokenResult": {
+        "account": { "homeAccountId": "uid3.utid3" },
+        "accessToken": "at3",
+        "idTokenClaims": {
+          "name": "NewDisplay",
+          "family_name": "UpdatedLast"
+        }
+      }
+    },
+    {
+      "name": "ciam.callback.error",
+      "method": "GET",
+      "path": "/auth/ciam/callback?error=access_denied&error_description=Cancelled"
+    },
+    {
+      "name": "ciam.callback.missing_account",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c0",
+      "msalTokenResult": { "account": null }
+    },
+    {
+      "name": "ciam.callback.new_user_with_graph_patch",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c1",
+      "msalTokenResult": {
+        "account": { "homeAccountId": "cuid1.cutid1" },
+        "accessToken": "graph-token-1",
+        "idTokenClaims": {
+          "given_name": "TokenFirst",
+          "family_name": "TokenLast",
+          "email": "aditi@example.com"
+        }
+      },
+      "graphMe": { "givenName": "Aditi", "surname": "R", "displayName": "unknown" }
+    },
+    {
+      "name": "ciam.callback.graph_matching_displayname_no_patch",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c2",
+      "msalTokenResult": {
+        "account": { "homeAccountId": "cuid2.cutid2" },
+        "accessToken": "graph-token-2",
+        "idTokenClaims": { "email": "bob@example.com" }
+      },
+      "graphMe": { "givenName": "Bob", "surname": "Jones", "displayName": "Bob Jones" }
+    },
+    {
+      "name": "ciam.callback.graph_failure_falls_back_to_claims",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c3",
+      "msalTokenResult": {
+        "account": { "homeAccountId": "cuid3.cutid3" },
+        "accessToken": "graph-token-3",
+        "idTokenClaims": {
+          "given_name": "ClaimFirst",
+          "family_name": "ClaimLast",
+          "emails": ["claim@example.com"]
+        }
+      },
+      "graphError": "Graph 503"
+    },
+    {
+      "name": "ciam.callback.relink_existing_b2c_user_by_email",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c4",
+      "initialUsers": [
+        {
+          "_id": "64b000000000000000000020",
+          "ssoId": "old-b2c-id",
+          "email": "shared@example.com",
+          "username": "b2c_handle",
+          "firstName": "Before",
+          "lastName": "Link",
+          "status": "active",
+          "__v": 0
+        }
+      ],
+      "msalTokenResult": {
+        "account": { "homeAccountId": "new-ciam-id" },
+        "accessToken": "graph-token-4",
+        "idTokenClaims": { "email": "shared@example.com" }
+      },
+      "graphMe": { "givenName": "After", "surname": "Link", "displayName": "After Link" }
+    },
+    {
+      "name": "ciam.callback.duplicate_key_11000_race",
+      "method": "GET",
+      "path": "/auth/ciam/callback?code=c5",
+      "simulate11000User": {
+        "_id": "64b000000000000000000025",
+        "ssoId": "race-id",
+        "email": "race@example.com",
+        "username": "race-id-user",
+        "firstName": "Race",
+        "lastName": "Winner",
+        "status": "active",
+        "__v": 0
+      },
+      "msalTokenResult": {
+        "account": { "homeAccountId": "race-id" },
+        "accessToken": "graph-token-5",
+        "idTokenClaims": { "email": "race@example.com" }
+      },
+      "graphMe": { "givenName": "Race", "surname": "Updated", "displayName": "Race Updated" }
+    },
+    {
+      "name": "refresh.missing_token",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "body": {}
+    },
+    {
+      "name": "refresh.non_string_token",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "body": { "refreshToken": 12345 }
+    },
+    {
+      "name": "refresh.garbage_token",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "body": { "refreshToken": "not-a-jwt" }
+    },
+    {
+      "name": "refresh.expired_token",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "mintToken": { "payload": { "_id": "64b000000000000000000030", "type": "refresh" }, "expiresIn": -10 }
+    },
+    {
+      "name": "refresh.access_token_wrong_type",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "mintToken": { "payload": { "_id": "64b000000000000000000030", "username": "u" }, "expiresIn": 3600 }
+    },
+    {
+      "name": "refresh.missing_id_claim",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "mintToken": { "payload": { "type": "refresh" }, "expiresIn": 3600 }
+    },
+    {
+      "name": "refresh.invalid_objectid_500",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "mintToken": { "payload": { "_id": "not-an-oid", "type": "refresh" }, "expiresIn": 3600 }
+    },
+    {
+      "name": "refresh.unknown_user",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "mintToken": { "payload": { "_id": "64b000000000000000000099", "type": "refresh" }, "expiresIn": 3600 }
+    },
+    {
+      "name": "refresh.inactive_user",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "initialUsers": [
+        {
+          "_id": "64b000000000000000000031",
+          "ssoId": "inactive-sso",
+          "email": "inactive@example.com",
+          "username": "inactive_u",
+          "status": "inactive",
+          "__v": 0
+        }
+      ],
+      "mintToken": { "payload": { "_id": "64b000000000000000000031", "type": "refresh" }, "expiresIn": 3600 }
+    },
+    {
+      "name": "refresh.ok",
+      "method": "POST",
+      "path": "/auth/b2c/refresh",
+      "initialUsers": [
+        {
+          "_id": "64b000000000000000000030",
+          "ssoId": "active-sso",
+          "email": "active@example.com",
+          "username": "active_u",
+          "firstName": "Active",
+          "lastName": "User",
+          "status": "active",
+          "__v": 0
+        }
+      ],
+      "mintToken": { "payload": { "_id": "64b000000000000000000030", "type": "refresh" }, "expiresIn": 3600 }
+    }
+  ]
+}

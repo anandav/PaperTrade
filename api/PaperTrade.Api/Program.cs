@@ -79,7 +79,12 @@ builder.Services.AddSingleton<EquityQuotes>();
 builder.Services.AddSingleton<NseProvider>();
 builder.Services.AddHttpClient("cboe", client => client.Timeout = TimeSpan.FromSeconds(15))
     .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
+builder.Services.AddHttpClient("graph", client => client.Timeout = TimeSpan.FromSeconds(15))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AutomaticDecompression = DecompressionMethods.All });
 builder.Services.AddSingleton<CboeProvider>();
+builder.Services.AddSingleton<IMsalAuthService, MsalAuthService>();
+builder.Services.AddSingleton<IGraphProfileClient, GraphProfileClient>();
+builder.Services.AddSingleton<IAuthUserStore, MongoAuthUserStore>();
 builder.Services.AddSingleton<CommonRepository>();
 builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
 builder.Services.AddNodeJwt(config);
@@ -104,6 +109,7 @@ app.Use((context, next) =>
 });
 
 app.MapGet("/", () => Results.Redirect("/api-docs"));
+app.MapAuthEndpoints();
 app.MapStrategyEndpoints();
 app.MapPortfolioEndpoints();
 app.MapTradeEndpoints();
