@@ -1,0 +1,25 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+
+WORKDIR /src
+
+COPY PaperTrade.Api.csproj ./
+RUN dotnet restore
+
+COPY . .
+RUN dotnet publish PaperTrade.Api.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+
+WORKDIR /app
+
+COPY --from=build --chown=$APP_UID:$APP_UID /app/publish ./
+
+ENV PORT=9090
+ENV NODE_ENV=production
+ENV ASPNETCORE_HTTP_PORTS=9090
+
+EXPOSE 9090
+
+USER $APP_UID
+
+ENTRYPOINT ["dotnet", "PaperTrade.Api.dll"]

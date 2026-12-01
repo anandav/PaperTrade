@@ -1,0 +1,11 @@
+bin/
+obj/
+.env
+.env.*
+*.user
+*.log
+.DS_Store
+.git
+.vs
+.vscode
+.idea

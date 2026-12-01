@@ -16,3 +16,16 @@ services:
       - 9090:9090
     env_file:
       - ./server/.env
+
+  api:
+    build:
+      context: ./api/PaperTrade.Api
+      dockerfile: ./Dockerfile.production
+    image: pt-api
+    ports:
+      - 9091:9090
+    env_file:
+      - ./server/.env
+    environment:
+      - NODE_ENV=development
+      - PORT=9090

@@ -7,7 +7,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "NODE_ENV": "development",
-        "PORT": "9091"
+        "PORT": "9090"
       }
     }
   }
