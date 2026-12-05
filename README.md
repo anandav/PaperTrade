@@ -6,7 +6,15 @@ This is a simple trading simulator that allows you to test your trading strategi
 [![Papertrade](https://github.com/anandav/PaperTrade/actions/workflows/master_nse-papertrade-app.yml/badge.svg)](https://github.com/anandav/PaperTrade/actions/workflows/master_nse-papertrade-app.yml) -->
 
 ## Server
-The server folder contains API code and it's runs on port 9090. To start API use `npm run dev` in the server folder.
+The server folder contains the Node/Express API code and runs on port 9090. To start it use `npm run dev` in the server folder.
+
+## .NET API (`api/PaperTrade.Api`)
+An ASP.NET Core (.NET 10) port of the API runs on port 9090 by default (`launchSettings.json`).
+- Build: `cd api && dotnet build`
+- Test: `cd api && dotnet test`
+- Run: `cd api/PaperTrade.Api && dotnet run` (set `PORT=9091` if running alongside the Node server)
+- Config: Copy `api/PaperTrade.Api/.env.sample` to `api/PaperTrade.Api/.env` (or it falls back to `server/.env` outside production)
+- Docker Compose: `docker compose up` exposes the `api` service on port 9091 (`9091:9090`) alongside `server` (`9090:9090`) and `client` (`8080:8080`)
 
 ## Client 
 The client folder contains SPA code and it's runs on port 8080. To start App use `npm run dev` in the client folder.
