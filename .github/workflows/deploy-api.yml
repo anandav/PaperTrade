@@ -2,7 +2,10 @@ name: Deploy .NET API to Azure Container Apps
 
 on:
   push:
-    branches: [dotnet-migration]
+    branches: [master]
+    paths:
+      - 'api/**'
+      - '.github/workflows/deploy-api.yml'
   pull_request:
     branches: [master]
     paths:
@@ -57,22 +60,8 @@ jobs:
       with:
         creds: ${{ secrets.AZURE_CREDENTIALS_SERVICE }}
 
-    - name: Deploy preview revision to Azure Container Apps (0% traffic)
-      if: github.event_name == 'push'
-      run: |
-        az config set extension.use_dynamic_install=yes_without_prompt
-        SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-        FQDN=$(az containerapp revision copy \
-          --name ${{ env.CONTAINER_APP_NAME }} \
-          --resource-group ${{ env.RESOURCE_GROUP }} \
-          --image ${{ env.IMAGE_NAME }}:dotnet-${{ github.sha }} \
-          --revision-suffix dotnet-${SHORT_SHA} \
-          --query properties.fqdn \
-          --output tsv)
-        echo "Preview revision URL (0% traffic): https://${FQDN}"
-
     - name: Deploy to Azure Container Apps
-      if: github.event_name == 'workflow_dispatch'
+      if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
       uses: azure/container-apps-deploy-action@v1
       with:
         containerAppName: ${{ env.CONTAINER_APP_NAME }}
