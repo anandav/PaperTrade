@@ -90,7 +90,10 @@ public class AuthTests
     [InlineData("/import/capabilities", true)]
     [InlineData("/portfolios", false)]
     [InlineData("/", false)]
-    [InlineData("/data", false)]
+    [InlineData("/data", true)]
+    [InlineData("/data/", true)]
+    [InlineData("/data/unknown", true)]
+    [InlineData("/dataa", false)]
     [InlineData("/auth/b2c/refresh", false)]
     [InlineData("/api-docs", false)]
     public void Protected_paths_match_express_mounts(string path, bool expected) =>

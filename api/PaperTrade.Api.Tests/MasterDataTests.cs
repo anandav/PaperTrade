@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using MongoDB.Bson;
+using PaperTrade.Api.Auth;
 using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
 using PaperTrade.Api.Data;
@@ -454,5 +455,76 @@ public class MasterDataTests
             Assert.Equal(404, status);
             Assert.Equal("""{"error":"Data endpoint is disabled"}""", OracleJson.Canonical(body));
         }
+    }
+
+    [Theory]
+    [InlineData("POST", "/data", true)]
+    [InlineData("POST", "/data/", true)]
+    [InlineData("GET", "/data", true)]
+    [InlineData("POST", "/data/unknown", true)]
+    [InlineData("POST", "/data", false)]
+    public async Task Data_endpoints_require_valid_jwt(string method, string path, bool enableDataApi)
+    {
+        var config = new AppConfig
+        {
+            JwtSecret = "data-auth-secret",
+            DbConnectionString = "mongodb://127.0.0.1:27017/test",
+            EnableDataApi = enableDataApi,
+        };
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.Logging.ClearProviders();
+        builder.Services.AddSingleton(config);
+        builder.Services.AddSingleton(new MongoContext(config));
+        builder.Services.AddSingleton<MasterDataContext>();
+        builder.Services.AddSingleton(_ => new MasterDataService(false, null, MinimalSeed(), NullLogger<MasterDataService>.Instance, TimeProvider.System));
+        builder.Services.AddSingleton<TtlCache>();
+        builder.Services.AddSingleton(sp => new NseClient(sp.GetRequiredService<TtlCache>(), (_, _, _) => Task.FromResult<BsonValue?>(null), NullLogger<NseClient>.Instance));
+        builder.Services.AddSingleton<EquityQuotes>();
+        builder.Services.AddSingleton<NseProvider>();
+        builder.Services.AddSingleton(_ => new CboeProvider((_, _) => Task.FromResult<string?>(null), config, NullLogger<CboeProvider>.Instance, TimeProvider.System));
+        builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
+        builder.Services.AddNodeJwt(config);
+
+        var app = builder.Build();
+        app.UseMiddleware<ErrorHandlingMiddleware>();
+        app.UseMiddleware<AuthGateMiddleware>();
+        app.UseDataDisabledGate(config);
+        app.UseRouting();
+        if (config.EnableDataApi)
+        {
+            app.MapDataEndpoints();
+        }
+        app.UseEndpoints(_ => { });
+        app.Run(_ => throw new ApiException(StatusCodes.Status404NotFound, "Not Found"));
+        var pipeline = ((IApplicationBuilder)app).Build();
+
+        async Task<(int Status, string Body)> SendWithAuthAsync(string? authHeader)
+        {
+            var ctx = new DefaultHttpContext { RequestServices = app.Services };
+            ctx.Request.Method = method;
+            ctx.Request.Path = path;
+            if (authHeader is not null)
+            {
+                ctx.Request.Headers.Authorization = authHeader;
+            }
+            var ms = new MemoryStream();
+            ctx.Response.Body = ms;
+            await pipeline(ctx);
+            ms.Position = 0;
+            return (ctx.Response.StatusCode, Encoding.UTF8.GetString(ms.ToArray()));
+        }
+
+        var missing = await SendWithAuthAsync(null);
+        Assert.Equal(401, missing.Status);
+        Assert.Equal("{\"error\":\"Please authenticate.\"}", missing.Body);
+
+        var invalid = await SendWithAuthAsync("Bearer not-a-valid-jwt");
+        Assert.Equal(401, invalid.Status);
+        Assert.Equal("{\"error\":\"Please authenticate.\"}", invalid.Body);
+
+        var refresh = new TokenService(config).IssueRefreshToken(ObjectId.GenerateNewId());
+        var refreshAttempt = await SendWithAuthAsync($"Bearer {refresh}");
+        Assert.Equal(401, refreshAttempt.Status);
+        Assert.Equal("{\"error\":\"Please authenticate.\"}", refreshAttempt.Body);
     }
 }

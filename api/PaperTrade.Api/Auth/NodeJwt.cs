@@ -16,7 +16,7 @@ public static class NodeJwt
 {
     public const string Scheme = JwtBearerDefaults.AuthenticationScheme;
 
-    private static readonly string[] ProtectedPrefixes = ["/strategy", "/portfolio", "/trade", "/splitplan", "/import"];
+    private static readonly string[] ProtectedPrefixes = ["/strategy", "/portfolio", "/trade", "/splitplan", "/import", "/data"];
 
     public static IServiceCollection AddNodeJwt(this IServiceCollection services, AppConfig config)
     {

@@ -519,7 +519,6 @@
         "summary": "Proxy quote/reference data from the configured exchange (NSE or CBOE)",
         "description": "Disabled and returns 404 unless ENABLE_DATAAPI=true.",
         "tags": ["Data"],
-        "security": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -546,6 +545,9 @@
         "responses": {
           "200": {
             "description": "Exchange metadata (action=init) or the strategy updated with live quote data"
+          },
+          "401": {
+            "description": "Unauthorized"
           }
         }
       }

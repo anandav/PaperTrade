@@ -148,47 +148,48 @@
     { "name": "strategy.list.aftercascade", "groups": ["crud"], "method": "POST", "path": "/strategy/findusingportfolioid", "auth": "access", "requires": ["pid"], "body": { "fieldName": "portfolio", "fieldValue": "{{pid}}" }, "expectStatus": 200 },
     { "name": "portfolio.list.after", "groups": ["crud"], "method": "GET", "path": "/portfolio", "auth": "access", "expectStatus": 200 },
 
-    { "name": "data.init.nse", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" }, "expectStatus": 200 },
-    { "name": "data.init.cboe", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "action": "init" }, "knownDiff": "D15" },
-    { "name": "data.init.noexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
-    { "name": "data.invalidexchange", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "XYZ" }, "strategy": {}, "action": "updateltp" }, "expectStatus": 200 },
-    { "name": "data.cboe.nonInit", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "CBOE" }, "strategy": {}, "action": "updateltp" } },
-    { "name": "data.nse.nosymbol", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "name": "x", "symboltype": "Indices", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
-    { "name": "data.nse.unsupportedtype", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "GOLD", "symboltype": "Commodity", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
-    { "name": "data.noslash", "groups": ["data"], "method": "POST", "path": "/data", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
+    { "name": "data.noauth", "groups": ["data"], "method": "POST", "path": "/data/", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" }, "knownDiff": "D16", "compareBody": false },
+    { "name": "data.init.nse", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "NSE" }, "action": "init" }, "expectStatus": 200 },
+    { "name": "data.init.cboe", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "CBOE" }, "action": "init" }, "knownDiff": "D15" },
+    { "name": "data.init.noexchange", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
+    { "name": "data.invalidexchange", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "XYZ" }, "strategy": {}, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.cboe.nonInit", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "CBOE" }, "strategy": {}, "action": "updateltp" } },
+    { "name": "data.nse.nosymbol", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "name": "x", "symboltype": "Indices", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.nse.unsupportedtype", "groups": ["data"], "method": "POST", "path": "/data/", "auth": "access", "body": { "portfolio": { "exchange": "NSE" }, "strategy": { "symbol": "GOLD", "symboltype": "Commodity", "trades": [] }, "action": "updateltp" }, "expectStatus": 200 },
+    { "name": "data.noslash", "groups": ["data"], "method": "POST", "path": "/data", "auth": "access", "body": { "portfolio": {}, "action": "init" }, "expectStatus": 200 },
 
     {
-      "name": "live.indices.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry"],
+      "name": "live.indices.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access", "requires": ["niftyExpiry"],
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "symbol": "NIFTY", "tradetype": "Future", "buyorsell": "Buy", "quantity": 1, "price": 0, "lasttradedprice": 0, "isexit": false }] } }
     },
     {
-      "name": "live.indices.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry", "niftyStrike"],
+      "name": "live.indices.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access", "requires": ["niftyExpiry", "niftyStrike"],
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateall", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "symbol": "NIFTY", "tradetype": "Call", "buyorsell": "Buy", "quantity": 1, "selectedstrike": "{{num:niftyStrike}}", "price": 0, "lasttradedprice": 0, "isexit": false }, { "symbol": "NIFTY", "tradetype": "Put", "buyorsell": "Sell", "quantity": 1, "selectedstrike": "{{num:niftyStrike}}", "price": 0, "lasttradedprice": 0, "isexit": true }] } }
     },
     {
-      "name": "live.indices.expiries", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["niftyExpiry", "niftyStrike"],
+      "name": "live.indices.expiries", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access", "requires": ["niftyExpiry", "niftyStrike"],
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "getexpiries", "strategy": { "symbol": "NIFTY", "symboltype": "Indices", "expiry": "{{niftyExpiry}}", "trades": [{ "tradetype": "Call", "selectedstrike": "{{num:niftyStrike}}", "isexit": false }] } }
     },
     {
-      "name": "live.equity.quote", "groups": ["data", "live"], "method": "POST", "path": "/data/",
+      "name": "live.equity.quote", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access",
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateexit", "strategy": { "symbol": "INFY", "symboltype": "Equity", "trades": [{ "symbol": "INFY", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 10, "price": 0, "lasttradedprice": 0, "isexit": true }] } }
     },
     {
-      "name": "live.equity.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["equityExpiry", "equityStrike"],
+      "name": "live.equity.options", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access", "requires": ["equityExpiry", "equityStrike"],
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "INFY", "symboltype": "Equity", "expiry": "{{equityExpiry}}", "trades": [{ "symbol": "INFY", "tradetype": "Call", "buyorsell": "Buy", "quantity": 1, "selectedstrike": "{{num:equityStrike}}", "price": 0, "lasttradedprice": 0, "isexit": false }] } }
     },
     {
-      "name": "live.equity.basket", "groups": ["data", "live"], "method": "POST", "path": "/data/",
+      "name": "live.equity.basket", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access",
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symboltype": "Equity", "ismultiplesymbol": true, "trades": [{ "symbol": "INFY", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 5, "price": 1500, "lasttradedprice": 0, "isexit": false }, { "symbol": "TCS", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 2, "price": 3500, "lasttradedprice": 0, "isexit": false }, { "symbol": "NOTAREALSYM", "tradetype": "Equity", "buyorsell": "Buy", "quantity": 1, "price": 1, "lasttradedprice": 0, "isexit": false }] } }
     },
     {
-      "name": "live.currency.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "requires": ["currencyExpiry"],
+      "name": "live.currency.futures", "groups": ["data", "live"], "method": "POST", "path": "/data/", "auth": "access", "requires": ["currencyExpiry"],
       "ignoreKeys": ["price", "lasttradedprice"],
       "body": { "portfolio": { "exchange": "NSE" }, "action": "updateltp", "strategy": { "symbol": "USDINR", "symboltype": "Currency", "expiry": "{{currencyExpiry}}", "trades": [{ "symbol": "USDINR", "tradetype": "Future", "buyorsell": "Buy", "quantity": 1, "price": 0, "lasttradedprice": 0, "isexit": false }] } }
     },
