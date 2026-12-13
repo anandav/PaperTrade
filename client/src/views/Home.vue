@@ -1,190 +1,491 @@
 <template>
-  <div class="landing-page">
+  <div id="top" class="atelier-home">
     <section class="hero">
-      <div class="orb orb-one" aria-hidden="true"></div>
-      <div class="orb orb-two" aria-hidden="true"></div>
-      <div class="grid-lines" aria-hidden="true"></div>
-
-      <div class="hero-copy">
-        <div class="eyebrow"><span aria-hidden="true"></span> Risk-free practice</div>
-        <h1>
-          Paper trade options<br />
-          and futures with <em>confidence.</em>
-        </h1>
-        <p>
-          Build multi-leg strategies, open payoff graphs on demand, and practice
-          NSE-style workflows without putting real money at risk.
-        </p>
-        <div class="hero-actions">
-          <router-link
-            v-if="isLoggedIn"
-            to="/papertrade"
-            class="button button-primary"
-          >
-            Open Paper Trade <span class="button-arrow" aria-hidden="true">→</span>
-          </router-link>
-          <a
-            v-else
-            href="#"
-            class="button button-primary"
-            @click.prevent="b2cLogin"
-          >
-            Get started <span class="button-arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="#features" class="button button-secondary">See features</a>
-        </div>
-        <p class="trusted">
-          Portfolios, strategies, LTP, and charts in one workspace.
-        </p>
-      </div>
-
-      <div class="market-card" aria-label="Sample strategy preview">
-        <div class="card-top">
-          <div>
-            <span class="card-label">Strategy preview</span>
-            <strong>NIFTY iron fly</strong>
-          </div>
-          <span class="live-dot">Sim</span>
-        </div>
-        <div class="card-change">
-          <span>+ ₹ 12,450.00</span>
-          <small>Sample net PnL shape</small>
-        </div>
-        <div class="legs">
-          <div v-for="leg in previewLegs" :key="leg.label" class="leg-row">
-            <span>{{ leg.label }}</span>
-            <strong :class="leg.side === 'Buy' ? 'buy' : 'sell'">{{
-              leg.side
-            }}</strong>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <svg
-            viewBox="0 0 560 230"
-            preserveAspectRatio="none"
-            role="img"
-            aria-label="Sample payoff style chart"
-          >
-            <defs>
-              <linearGradient id="home-payoff-fill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#15803d" stop-opacity=".4" />
-                <stop offset="1" stop-color="#15803d" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              class="chart-area"
-              d="M0 188 L36 175 L69 181 L106 145 L142 155 L182 118 L214 132 L253 106 L290 116 L326 72 L361 84 L398 48 L429 66 L468 30 L505 43 L560 8 L560 230 L0 230 Z"
-            />
-            <path
-              class="chart-line"
-              d="M0 188 L36 175 L69 181 L106 145 L142 155 L182 118 L214 132 L253 106 L290 116 L326 72 L361 84 L398 48 L429 66 L468 30 L505 43 L560 8"
-            />
-            <circle cx="468" cy="30" r="5" />
-            <circle cx="560" cy="8" r="5" />
-          </svg>
-          <div class="chart-label label-a" aria-hidden="true">OTM</div>
-          <div class="chart-label label-b" aria-hidden="true">ATM</div>
-          <div class="chart-label label-c" aria-hidden="true">ITM</div>
-        </div>
-        <div class="positions">
-          <span>Open legs</span>
-          <strong>04</strong>
-          <div class="position-bars" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="feature-section">
-      <div class="section-intro">
-        <span class="section-kicker">Why PaperTrade</span>
-        <h2>
-          Everything you need to<br />
-          practice the full workflow.
-        </h2>
-      </div>
-      <div class="features">
-        <article v-for="(feature, index) in features" :key="feature.title">
-          <div class="feature-number" aria-hidden="true">
-            {{ String(index + 1).padStart(2, "0") }}
-          </div>
-          <h3>{{ feature.title }}</h3>
-          <p>{{ feature.body }}</p>
-          <div class="feature-mark" aria-hidden="true">{{ feature.mark }}</div>
-        </article>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <span class="section-kicker">Ready when you are</span>
-      <h2>
-        Your next trade can<br />
-        be a practice one.
-      </h2>
-      <a
-        v-if="!isLoggedIn"
-        href="#"
-        class="button button-primary"
-        @click.prevent="b2cLogin"
+      <svg
+        class="hero-art"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMaxYMid slice"
+        aria-hidden="true"
       >
-        Create your free workspace
-        <span class="button-arrow" aria-hidden="true">→</span>
-      </a>
-      <router-link v-else to="/papertrade" class="button button-primary">
-        Open Paper Trade
-        <span class="button-arrow" aria-hidden="true">→</span>
-      </router-link>
+        <defs>
+          <linearGradient id="fluteLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#072D22" />
+            <stop offset="48%" stop-color="#0E4938" />
+            <stop offset="100%" stop-color="#052119" />
+          </linearGradient>
+          <linearGradient id="saffronSun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFD06B" />
+            <stop offset="55%" stop-color="#FFB627" />
+            <stop offset="100%" stop-color="#D97E04" />
+          </linearGradient>
+          <linearGradient id="mintGlass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DDF7EC" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#6AC4A2" stop-opacity="0.08" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="78%" cy="46%" r="48%">
+            <stop offset="0%" stop-color="#FFB627" stop-opacity="0.34" />
+            <stop offset="55%" stop-color="#196A50" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#06291F" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1440" height="900" fill="#06291F" />
+
+        <g opacity="0.9">
+          <rect x="760" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="812" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="864" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="916" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="968" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1020" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1072" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1124" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1176" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1228" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1280" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1332" y="0" width="44" height="900" fill="url(#fluteLight)" />
+          <rect x="1384" y="0" width="56" height="900" fill="url(#fluteLight)" />
+        </g>
+
+        <rect width="1440" height="900" fill="url(#sunGlow)" />
+
+        <path d="M 880 900 A 380 380 0 0 1 1440 520 L 1440 900 Z" fill="url(#saffronSun)" />
+        <path d="M 970 900 A 290 290 0 0 1 1440 610 L 1440 900 Z" fill="#06291F" />
+        <path d="M 1035 900 A 225 225 0 0 1 1440 675 L 1440 900 Z" fill="url(#mintGlass)" />
+
+        <rect
+          x="910"
+          y="230"
+          width="136"
+          height="440"
+          rx="68"
+          fill="url(#mintGlass)"
+          stroke="#DDF7EC"
+          stroke-opacity="0.35"
+          stroke-width="1.5"
+        />
+        <circle cx="1170" cy="310" r="108" fill="url(#saffronSun)" />
+        <circle cx="1220" cy="310" r="76" fill="#06291F" />
+        <path
+          d="M 790 660 L 960 660 L 1090 480 L 1280 480 L 1440 330"
+          fill="none"
+          stroke="#FFD06B"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.9"
+        />
+      </svg>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-inner">
+          <h1>Rehearse every leg before the market opens.</h1>
+          <p class="hero-lead">
+            Simulate NIFTY and BANKNIFTY option structures, balance equity baskets, and import holdings in one calm workspace.
+          </p>
+          <div class="hero-action">
+            <router-link v-if="isLoggedIn" to="/papertrade" class="cta-btn cta-saffron">
+              Open workspace
+            </router-link>
+            <button v-else type="button" class="cta-btn cta-saffron" @click="b2cLogin">
+              Launch free sandbox
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <section id="payoff" class="section-alabaster">
+      <div class="container">
+        <div class="payoff-head">
+          <div>
+            <h2>See how every option leg behaves at expiry.</h2>
+            <p class="section-copy">
+              Compare defined-risk wings, ratio spreads, and short-premium structures with live NSE option chain pricing before placing a real order.
+            </p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Choose an option payoff profile">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeStrategy === 'strangle'"
+              :class="['seg-btn', { 'is-active': activeStrategy === 'strangle' }]"
+              @click="activeStrategy = 'strangle'"
+            >
+              Hedged NIFTY strangle
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeStrategy === 'ratio'"
+              :class="['seg-btn', { 'is-active': activeStrategy === 'ratio' }]"
+              @click="activeStrategy = 'ratio'"
+            >
+              BANKNIFTY call ratio
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeStrategy === 'lizard'"
+              :class="['seg-btn', { 'is-active': activeStrategy === 'lizard' }]"
+              @click="activeStrategy = 'lizard'"
+            >
+              FINNIFTY jade lizard
+            </button>
+          </div>
+        </div>
+
+        <div v-if="activeStrategy === 'strangle'" class="payoff-panel">
+          <div class="curve-stage">
+            <svg
+              class="curve-svg"
+              viewBox="0 0 680 260"
+              role="img"
+              aria-label="Payoff curve for hedged NIFTY strangle showing flat profit plateau between 24300 and 24700"
+            >
+              <line x1="48" y1="145" x2="640" y2="145" stroke="#081C15" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5" />
+              <polygon points="186,145 245,68 445,68 504,145" fill="#0B5E42" fill-opacity="0.18" />
+              <polygon points="48,205 140,205 186,145 48,145" fill="#A9320B" fill-opacity="0.16" />
+              <polygon points="504,145 550,205 640,205 640,145" fill="#A9320B" fill-opacity="0.16" />
+              <polyline points="48,205 140,205 245,68 445,68 550,205 640,205" fill="none" stroke="#06291F" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="186" cy="145" r="5.5" fill="#FFB627" stroke="#081C15" stroke-width="2" />
+              <circle cx="504" cy="145" r="5.5" fill="#FFB627" stroke="#081C15" stroke-width="2" />
+              <text x="48" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">24,000</text>
+              <text x="160" y="242" fill="#081C15" font-family="DM Sans, sans-serif" font-size="14" font-weight="600">24,185 BE</text>
+              <text x="318" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">24,500</text>
+              <text x="470" y="242" fill="#081C15" font-family="DM Sans, sans-serif" font-size="14" font-weight="600">24,815 BE</text>
+              <text x="592" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">25,000</text>
+              <text x="275" y="48" fill="#0B5E42" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Max profit +₹17,250</text>
+            </svg>
+            <dl class="curve-metrics tabular">
+              <div>
+                <dt>Net credit</dt>
+                <dd>+₹17,250</dd>
+              </div>
+              <div>
+                <dt>Defined max loss</dt>
+                <dd>-₹12,750</dd>
+              </div>
+              <div>
+                <dt>Profit zone</dt>
+                <dd>24,185 to 24,815</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h3>Weekly hedged NIFTY strangle</h3>
+            <p class="section-copy">
+              Short inner wings collect theta decay while outer protective legs cap tail risk and trim margin requirements.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Side</th>
+                    <th>Contract</th>
+                    <th class="num">Qty</th>
+                    <th class="num">LTP</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td class="side-buy">Buy</td>
+                    <td>NIFTY 24000 PE</td>
+                    <td class="num">150</td>
+                    <td class="num">₹28.40</td>
+                  </tr>
+                  <tr>
+                    <td class="side-sell">Sell</td>
+                    <td>NIFTY 24300 PE</td>
+                    <td class="num">150</td>
+                    <td class="num">₹92.00</td>
+                  </tr>
+                  <tr>
+                    <td class="side-sell">Sell</td>
+                    <td>NIFTY 24700 CE</td>
+                    <td class="num">150</td>
+                    <td class="num">₹81.60</td>
+                  </tr>
+                  <tr>
+                    <td class="side-buy">Buy</td>
+                    <td>NIFTY 25000 CE</td>
+                    <td class="num">150</td>
+                    <td class="num">₹30.20</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div v-else-if="activeStrategy === 'ratio'" class="payoff-panel">
+          <div class="curve-stage">
+            <svg
+              class="curve-svg"
+              viewBox="0 0 680 260"
+              role="img"
+              aria-label="Payoff curve for BANKNIFTY call ratio spread peaking at 52500"
+            >
+              <line x1="48" y1="150" x2="640" y2="150" stroke="#081C15" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5" />
+              <polygon points="48,132 230,132 410,56 540,150 48,150" fill="#0B5E42" fill-opacity="0.18" />
+              <polygon points="540,150 640,224 640,150" fill="#A9320B" fill-opacity="0.16" />
+              <polyline points="48,132 230,132 410,56 640,224" fill="none" stroke="#06291F" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="540" cy="150" r="5.5" fill="#FFB627" stroke="#081C15" stroke-width="2" />
+              <text x="48" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">51,500</text>
+              <text x="206" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">52,000</text>
+              <text x="384" y="242" fill="#0B5E42" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">52,500 peak</text>
+              <text x="512" y="242" fill="#081C15" font-family="DM Sans, sans-serif" font-size="14" font-weight="600">53,060 BE</text>
+              <text x="342" y="38" fill="#0B5E42" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Peak +₹33,600</text>
+            </svg>
+            <dl class="curve-metrics tabular">
+              <div>
+                <dt>Net credit</dt>
+                <dd>+₹3,600</dd>
+              </div>
+              <div>
+                <dt>Peak at 52,500</dt>
+                <dd>+₹33,600</dd>
+              </div>
+              <div>
+                <dt>Upper breakeven</dt>
+                <dd>53,060</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h3>BANKNIFTY 1x2 call ratio spread</h3>
+            <p class="section-copy">
+              Captures a measured move higher with zero downside expiry loss when opened for a modest net credit.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Side</th>
+                    <th>Contract</th>
+                    <th class="num">Qty</th>
+                    <th class="num">LTP</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td class="side-buy">Buy</td>
+                    <td>BANKNIFTY 52000 CE</td>
+                    <td class="num">60</td>
+                    <td class="num">₹420.00</td>
+                  </tr>
+                  <tr>
+                    <td class="side-sell">Sell</td>
+                    <td>BANKNIFTY 52500 CE</td>
+                    <td class="num">120</td>
+                    <td class="num">₹240.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="payoff-panel">
+          <div class="curve-stage">
+            <svg
+              class="curve-svg"
+              viewBox="0 0 680 260"
+              role="img"
+              aria-label="Payoff curve for FINNIFTY jade lizard showing zero upside risk"
+            >
+              <line x1="48" y1="150" x2="640" y2="150" stroke="#081C15" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5" />
+              <polygon points="168,150 260,72 455,72 535,126 640,126 640,150" fill="#0B5E42" fill-opacity="0.18" />
+              <polygon points="48,224 168,150 48,150" fill="#A9320B" fill-opacity="0.16" />
+              <polyline points="48,224 260,72 455,72 535,126 640,126" fill="none" stroke="#06291F" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="168" cy="150" r="5.5" fill="#FFB627" stroke="#081C15" stroke-width="2" />
+              <text x="142" y="242" fill="#081C15" font-family="DM Sans, sans-serif" font-size="14" font-weight="600">23,290 BE</text>
+              <text x="236" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">23,500</text>
+              <text x="430" y="242" fill="#355248" font-family="DM Sans, sans-serif" font-size="14">23,900</text>
+              <text x="562" y="242" fill="#0B5E42" font-family="DM Sans, sans-serif" font-size="14" font-weight="600">No upside loss</text>
+              <text x="292" y="52" fill="#0B5E42" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Max profit +₹13,650</text>
+            </svg>
+            <dl class="curve-metrics tabular">
+              <div>
+                <dt>Net credit</dt>
+                <dd>+₹13,650</dd>
+              </div>
+              <div>
+                <dt>Upside risk</dt>
+                <dd>₹0 (fully covered)</dd>
+              </div>
+              <div>
+                <dt>Lower breakeven</dt>
+                <dd>23,290</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h3>FINNIFTY jade lizard</h3>
+            <p class="section-copy">
+              Combines a short put with a short call spread sized so total credit exceeds the call spread width.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Side</th>
+                    <th>Contract</th>
+                    <th class="num">Qty</th>
+                    <th class="num">LTP</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td class="side-sell">Sell</td>
+                    <td>FINNIFTY 23500 PE</td>
+                    <td class="num">65</td>
+                    <td class="num">₹118.00</td>
+                  </tr>
+                  <tr>
+                    <td class="side-sell">Sell</td>
+                    <td>FINNIFTY 23900 CE</td>
+                    <td class="num">65</td>
+                    <td class="num">₹136.00</td>
+                  </tr>
+                  <tr>
+                    <td class="side-buy">Buy</td>
+                    <td>FINNIFTY 24100 CE</td>
+                    <td class="num">65</td>
+                    <td class="num">₹44.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atelier-import" class="section-mint">
+      <div class="container atelier-split">
+        <div class="photo-frame">
+          <img
+            :src="statementFoldImg"
+            alt="Folded saffron, sky-mint, and alabaster art paper sheets resting upright against fluted dark emerald stone in morning sunlight"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div>
+          <h2>Turn messy broker exports into balanced equity baskets.</h2>
+          <p class="section-copy">
+            Import plain equity rows from CSV, XLSX, or PDF statements into a single multi-symbol basket, then rebalance quantities against your target capital split using live NSE quotes.
+          </p>
+
+          <div class="basket-ledger">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Holding</th>
+                    <th class="num">Imported qty</th>
+                    <th class="num">Target split</th>
+                    <th class="num">Live LTP</th>
+                    <th class="num">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td>HDFCBANK</td>
+                    <td class="num">60</td>
+                    <td class="num">25.0%</td>
+                    <td class="num">₹1,748.00</td>
+                    <td class="num side-buy">+11 shares</td>
+                  </tr>
+                  <tr>
+                    <td>RELIANCE</td>
+                    <td class="num">75</td>
+                    <td class="num">20.0%</td>
+                    <td class="num">₹1,294.40</td>
+                    <td class="num side-buy">+2 shares</td>
+                  </tr>
+                  <tr>
+                    <td>INFY</td>
+                    <td class="num">65</td>
+                    <td class="num">20.0%</td>
+                    <td class="num">₹1,886.50</td>
+                    <td class="num side-sell">-12 shares</td>
+                  </tr>
+                  <tr>
+                    <td>TCS</td>
+                    <td class="num">22</td>
+                    <td class="num">18.0%</td>
+                    <td class="num">₹4,142.00</td>
+                    <td class="num side-sell">-1 share</td>
+                  </tr>
+                  <tr>
+                    <td>ICICIBANK</td>
+                    <td class="num">45</td>
+                    <td class="num">17.0%</td>
+                    <td class="num">₹1,312.20</td>
+                    <td class="num side-buy">+19 shares</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="basket-summary tabular">
+              <span>Target basket capital: ₹5,00,000</span>
+              <span>Single-save partial exits supported</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="section-saffron">
+      <div class="container closing-row">
+        <div class="closing-text">
+          <h2>Build conviction with live NSE quotes and zero capital risk.</h2>
+          <p class="section-copy">
+            Open an account in seconds and rehearse multi-leg options and equity splits at real market prices.
+          </p>
+        </div>
+        <router-link v-if="isLoggedIn" to="/papertrade" class="cta-btn cta-forest">
+          Open workspace
+        </router-link>
+        <button v-else type="button" class="cta-btn cta-forest" @click="b2cLogin">
+          Start practicing now
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <a class="brand-wordmark" href="#top">PaperTrade</a>
+        <ul class="footer-links">
+          <li><a href="#payoff">Multi-leg options</a></li>
+          <li><a href="#atelier-import">Equity baskets</a></li>
+          <li><a href="#atelier-import">Statement import</a></li>
+        </ul>
+        <span class="footer-note">Risk-free NSE options and equity basket sandbox.</span>
+      </div>
+    </footer>
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
 import { apiUrl } from "../config";
+import statementFoldImg from "../assets/home/statement-fold.jpg";
 
 export default {
   name: "Home",
   data() {
     return {
-      previewLegs: [
-        { label: "24500 CE", side: "Sell" },
-        { label: "24500 PE", side: "Sell" },
-        { label: "24600 CE", side: "Buy" },
-        { label: "24400 PE", side: "Buy" },
-      ],
-      features: [
-        {
-          title: "Portfolios and strategies",
-          body: "Organize books, search portfolios, and manage multi-leg strategies without clutter.",
-          mark: "↗",
-        },
-        {
-          title: "Payoff graphs on demand",
-          body: "Open a clear payoff view whenever you need to compare risk, reward, and key price levels.",
-          mark: "◌",
-        },
-        {
-          title: "LTP and market data",
-          body: "Keep an eye on prices and positions while you test how each decision affects your trade.",
-          mark: "⌁",
-        },
-        {
-          title: "Multi-leg options workflow",
-          body: "Add calls, puts, and futures, exit trades, and track simulated totals in one focused workspace.",
-          mark: "◇",
-        },
-        {
-          title: "A workspace that fits you",
-          body: "Choose a light or dark workspace that stays comfortable through every planning session.",
-          mark: "☾",
-        },
-        {
-          title: "Your practice, saved",
-          body: "Sign in to keep your portfolios and strategies ready for the next time you want to learn.",
-          mark: "▹",
-        },
-      ],
+      activeStrategy: "strangle",
+      statementFoldImg,
     };
   },
   computed: {
@@ -199,692 +500,460 @@ export default {
 </script>
 
 <style scoped>
-.landing-page {
-  --ink: #17263c;
-  --paper: #f8f4ee;
-  --hero-surface: #f7f1e8;
-  --feature-surface: #f3ebe0;
-  --cta-surface: #ebc89a;
-  --accent: #e07a2f;
-  --accent-deep: #b45309;
-  --accent-warm: #e89b4d;
-  --muted: #56677a;
-  --card: #17263c;
-  --font-display: Georgia, "Times New Roman", Times, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-  --type-hero: clamp(2.5rem, 4.8vw, 4.25rem);
-  --type-section: clamp(2rem, 3.8vw, 3.25rem);
-  --type-title: clamp(1.25rem, 1.6vw, 1.5rem);
-  --type-body: 1rem;
-  --type-ui: 0.8125rem;
-  --type-label: 0.6875rem;
-  --type-meta: 0.75rem;
-  --type-micro: 0.625rem;
-  --space-page-x: max(7vw, 2.625rem);
-  --radius-control: 0.25rem;
-  background: var(--paper);
+.atelier-home {
+  --forest: #06291f;
+  --forest-mid: #0c3b2d;
+  --alabaster: #f6faf8;
+  --mint: #ddf7ec;
+  --saffron: #ffb627;
+  --saffron-hover: #ffc857;
+  --ink: #081c15;
+  --muted: #355248;
+  --muted-on-forest: #bce0d2;
+  --hairline: rgba(8, 28, 21, 0.18);
+  --buy: #0b5e42;
+  --sell: #a9320b;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --text-heading: clamp(1.875rem, 3.3vw, 2.75rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.58;
   color: var(--ink);
-  min-height: 100vh;
-  font-family: var(--font-display);
-  font-size: var(--type-body);
-  line-height: 1.5;
-  overflow-x: hidden;
-  padding-bottom: 3.25rem;
-  scroll-behavior: smooth;
+  background: var(--alabaster);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  text-align: left;
 }
+
+.atelier-home img {
+  display: block;
+  max-width: 100%;
+}
+
+.atelier-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: min(1220px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
 .hero {
-  min-height: 650px;
-  padding: 10rem var(--space-page-x) 5.375rem;
   position: relative;
-  background: var(--hero-surface);
-  overflow: hidden;
+  min-height: 94dvh;
+  background: var(--forest);
+  color: var(--alabaster);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  padding: 8.5rem 0 5.25rem;
+  overflow: hidden;
 }
-.grid-lines {
+
+.hero-art {
   position: absolute;
   inset: 0;
-  opacity: 0.45;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  background-image: linear-gradient(#e8ddd0 1px, transparent 1px),
-    linear-gradient(90deg, #e8ddd0 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-}
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(2px);
-  pointer-events: none;
-}
-.orb-one {
-  width: 420px;
-  height: 420px;
-  background: #f3d9b8;
-  right: -70px;
-  top: -135px;
-}
-.orb-two {
-  width: 330px;
-  height: 330px;
-  border: 52px solid #ecd9c2;
-  left: -160px;
-  bottom: -190px;
-}
-.hero-copy {
-  width: 57%;
-  max-width: 690px;
-  position: relative;
   z-index: 1;
 }
-.eyebrow,
-.section-kicker {
-  color: var(--accent-deep);
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.3;
-  text-transform: uppercase;
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    95deg,
+    rgba(6, 41, 31, 0.94) 0%,
+    rgba(6, 41, 31, 0.84) 46%,
+    rgba(6, 41, 31, 0.12) 78%,
+    rgba(6, 41, 31, 0) 100%
+  );
 }
-.eyebrow {
-  display: flex;
-  gap: 0.55rem;
-  align-items: center;
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 780px;
 }
-.eyebrow span {
-  width: 20px;
-  height: 1px;
-  background: var(--accent-deep);
-  flex-shrink: 0;
-}
+
 .hero h1 {
-  font-family: var(--font-display);
-  font-size: var(--type-hero);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1.08;
-  margin: 1.25rem 0 1.15rem;
-  max-width: 18ch;
-  text-wrap: balance;
-}
-.hero h1 em {
-  color: var(--accent-deep);
-  font-style: italic;
-}
-.hero-copy > p:not(.trusted) {
-  max-width: 36rem;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: var(--type-body);
-  font-weight: 400;
-  letter-spacing: 0.005em;
-  line-height: 1.65;
   margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.15rem, 6.8vw, 6.15rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--alabaster);
 }
-.hero-actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  flex-wrap: wrap;
+
+.hero-lead {
+  margin: 1.65rem 0 0;
+  max-width: 48ch;
+  font-size: var(--text-body);
+  color: var(--muted-on-forest);
 }
-.button {
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  box-sizing: border-box;
-  cursor: pointer;
+
+.hero-action {
+  margin-top: 2.25rem;
+}
+
+.cta-btn {
   display: inline-flex;
-  font-family: var(--font-sans);
-  font-size: var(--type-ui);
-  font-weight: 700;
+  align-items: center;
   justify-content: center;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  min-height: 2.75rem;
-  padding: 0.85rem 1.2rem;
-  text-decoration: none;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
 }
-.button:hover {
-  transform: translateY(-2px);
-}
-.button:active {
-  transform: translateY(0);
-}
-.button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.button-arrow {
-  font-size: 1.125rem;
-  font-weight: 400;
-  margin-left: 0.85rem;
-  line-height: 1;
-}
-.button-primary {
-  background: var(--accent);
-  color: #10212a;
-}
-.button-primary:hover {
-  background: var(--accent-warm);
-}
-.button-primary:active {
-  background: #d4691f;
-}
-.button-secondary {
-  background: rgba(255, 255, 255, 0.55);
-  border-color: #e2d0b8;
+
+.cta-saffron {
+  background: var(--saffron);
   color: var(--ink);
 }
-.button-secondary:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: #d4bfa0;
+
+.cta-saffron:hover,
+.cta-saffron:focus-visible {
+  background: var(--saffron-hover);
+  transform: translateY(-2px);
+  outline: none;
 }
-.button-secondary:active {
-  background: #fff;
+
+.cta-forest {
+  background: var(--ink);
+  color: var(--alabaster);
 }
-.trusted {
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: var(--type-meta);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.45;
-  margin: 2rem 0 0;
-  max-width: 36rem;
+
+.cta-forest:hover,
+.cta-forest:focus-visible {
+  background: var(--forest-mid);
+  transform: translateY(-2px);
+  outline: none;
 }
-.market-card {
-  background: var(--card);
-  border-radius: 0.125rem;
-  box-shadow: 0 28px 70px rgba(29, 54, 65, 0.24);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  padding: 1.65rem 1.75rem 1.4rem;
-  position: absolute;
-  right: max(6vw, 2.25rem);
-  top: 9.625rem;
-  transform: rotate(2.5deg);
-  width: min(38vw, 495px);
-  z-index: 2;
+
+.section-alabaster {
+  background: var(--alabaster);
+  padding: 6.25rem 0;
 }
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
+
+.section-mint {
+  background: var(--mint);
+  padding: 6.25rem 0;
+  border-top: 1px solid var(--hairline);
 }
-.card-top > div {
-  display: grid;
-  gap: 0.5rem;
-  min-width: 0;
+
+.section-saffron {
+  background: var(--saffron);
+  color: var(--ink);
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--hairline);
 }
-.card-label {
-  color: #b8c4d0;
-  font-family: var(--font-sans);
-  font-size: var(--type-micro);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-.card-top strong {
+
+.atelier-home h2 {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 400;
+  font-size: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.atelier-home h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  color: var(--ink);
 }
-.live-dot {
-  align-items: center;
-  color: #f0b27a;
-  display: flex;
-  flex-shrink: 0;
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 600;
-  gap: 0.35rem;
-  height: fit-content;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
+
+.section-copy {
+  margin: 1rem 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--text-body);
 }
-.live-dot:before {
-  background: var(--accent);
-  border-radius: 50%;
-  content: "";
-  height: 6px;
-  width: 6px;
+
+.section-saffron .section-copy {
+  color: var(--ink);
 }
-.card-change {
+
+.payoff-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
-  margin-top: 0.95rem;
-  align-items: baseline;
-}
-.card-change span {
-  color: #f0b27a;
-  font-family: var(--font-sans);
-  font-size: var(--type-ui);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-}
-.card-change small {
-  color: #a3b1c0;
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  line-height: 1.3;
-}
-.legs {
-  margin-top: 1rem;
-  display: grid;
-  gap: 0.5rem;
-}
-.leg-row {
-  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: var(--type-ui);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-  padding: 0.5rem 0.65rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid #314055;
-  border-radius: 0.125rem;
+  gap: 2rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--hairline);
 }
-.leg-row span {
-  color: #c5d0db;
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.25rem;
+  background: #ffffff;
 }
-.leg-row .buy {
-  color: #4ade80;
-  font-weight: 700;
-}
-.leg-row .sell {
-  color: #f87171;
-  font-weight: 700;
-}
-.chart-wrap {
-  height: 150px;
-  margin: 1.15rem -0.3rem 0;
-  position: relative;
-}
-.chart-wrap svg {
-  height: 100%;
-  overflow: visible;
-  width: 100%;
-}
-.chart-area {
-  fill: url(#home-payoff-fill);
-}
-.chart-line {
-  fill: none;
-  stroke: #15803d;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-.chart-wrap circle {
-  fill: var(--card);
-  stroke: #22c55e;
-  stroke-width: 3;
-}
-.chart-label {
-  bottom: -4px;
-  color: #97a6b5;
-  font-family: var(--font-sans);
-  font-size: var(--type-micro);
+
+.seg-btn {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  position: absolute;
-  text-transform: uppercase;
+  color: var(--ink);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
-.label-a {
-  left: 5%;
+
+.seg-btn.is-active {
+  background: var(--forest);
+  color: var(--alabaster);
 }
-.label-b {
-  left: 46%;
-}
-.label-c {
-  right: 2%;
-}
-.positions {
-  align-items: center;
-  border-top: 1px solid #314055;
-  color: #b0bccd;
-  display: flex;
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 500;
-  gap: 0.55rem;
-  line-height: 1.3;
-  margin-top: 0.9rem;
-  padding-top: 1rem;
-}
-.positions strong {
-  color: #fff;
-  font-size: var(--type-ui);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-.position-bars {
-  display: flex;
-  gap: 3px;
-  margin-left: auto;
-}
-.position-bars i {
-  background: #4f6175;
-  display: block;
-  height: 16px;
-  width: 8px;
-}
-.position-bars i:nth-child(2),
-.position-bars i:nth-child(4) {
-  background: var(--accent);
-}
-.feature-section {
-  background: var(--paper);
-  padding: 6.5rem var(--space-page-x);
-  scroll-margin-top: 5rem;
-}
-.section-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.85rem;
-  max-width: 42rem;
-}
-.section-intro h2,
-.cta-section h2 {
-  font-family: var(--font-display);
-  font-size: var(--type-section);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  margin: 0;
-  max-width: 16ch;
-  text-wrap: balance;
-}
-.features {
+
+.payoff-panel {
   display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 3.5rem;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: start;
+  padding-top: 2.5rem;
 }
-.features article {
-  background: var(--feature-surface);
-  display: flex;
-  flex-direction: column;
-  min-height: 260px;
-  padding: 1.75rem;
-  position: relative;
+
+.curve-stage {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
 }
-.feature-number {
-  color: var(--accent-deep);
-  font-family: var(--font-sans);
-  font-size: var(--type-label);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
+
+.curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
-.features h3 {
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  margin: 2.25rem 0 0.65rem;
-  max-width: 14ch;
-  text-wrap: balance;
+
+.curve-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
 }
-.features p {
+
+.curve-metrics dt {
+  font-size: var(--text-sm);
   color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  letter-spacing: 0.005em;
-  line-height: 1.65;
+  margin: 0 0 0.2rem;
+}
+
+.curve-metrics dd {
   margin: 0;
-  max-width: 32ch;
-  padding-bottom: 2rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
 }
-.feature-mark {
-  bottom: 1.4rem;
-  color: var(--accent-deep);
-  font-family: var(--font-sans);
-  font-size: 1.5rem;
-  line-height: 1;
-  position: absolute;
-  right: 1.5rem;
-  pointer-events: none;
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 1.25rem;
 }
-.cta-section {
+
+.atelier-home table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.atelier-home th {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.atelier-home td {
+  font-size: var(--text-body);
+  color: var(--ink);
+  padding: 0.9rem 0.75rem 0.9rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+
+.atelier-home th.num,
+.atelier-home td.num {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 0.75rem;
+  white-space: nowrap;
+}
+
+.side-buy {
+  font-weight: 700;
+  color: var(--buy);
+}
+
+.side-sell {
+  font-weight: 700;
+  color: var(--sell);
+}
+
+.atelier-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 4rem;
   align-items: center;
-  background: var(--cta-surface);
+}
+
+.photo-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 48px rgba(6, 41, 31, 0.14);
+  background: var(--forest);
+}
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.basket-ledger {
+  margin-top: 1.5rem;
+}
+
+.basket-summary {
   display: flex;
-  flex-direction: column;
-  min-height: 22rem;
-  justify-content: center;
-  padding: 4.5rem 1.5rem 5rem;
-  text-align: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
 }
-.cta-section .section-kicker {
-  margin-bottom: 0;
+
+.closing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
 }
-.cta-section h2 {
-  margin: 1rem 0 1.75rem;
-  max-width: 14ch;
+
+.closing-text {
+  max-width: 680px;
 }
-.cta-section .button {
-  min-width: 14.5rem;
+
+.site-footer {
+  background: var(--forest);
+  color: var(--alabaster);
+  padding: 2.75rem 0 4.75rem;
 }
-.cta-section .button-primary {
-  background: var(--ink);
-  color: #fff;
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--alabaster);
+  line-height: 1;
 }
-.cta-section .button-primary:hover {
-  background: #28415e;
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
 }
-.cta-section .button-primary:active {
-  background: #1a2e42;
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.cta-section .button:focus-visible {
-  outline-color: var(--ink);
+
+.footer-links a,
+.footer-note {
+  font-size: var(--text-sm);
+  color: var(--muted-on-forest);
 }
-@media (max-width: 1100px) {
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--saffron);
+  outline: none;
 }
-@media (max-width: 850px) {
-  .hero {
-    min-height: auto;
-    padding-top: 8.5rem;
-    padding-bottom: 35rem;
-  }
-  .hero-copy {
-    width: 100%;
-  }
-  .hero h1 {
-    max-width: none;
-  }
-  .market-card {
-    left: 50%;
-    right: auto;
-    top: auto;
-    bottom: 3.75rem;
-    transform: translateX(-50%) rotate(1.5deg);
-    width: min(78vw, 480px);
-  }
-  .section-intro h2 {
-    max-width: none;
-  }
-  .features {
+
+@media (max-width: 960px) {
+  .payoff-panel,
+  .atelier-split {
     grid-template-columns: 1fr;
-    margin-top: 2.5rem;
   }
-  .features article {
-    min-height: 13.75rem;
-  }
-  .features h3 {
-    margin-top: 1.75rem;
-    max-width: none;
-  }
-  .features p {
-    max-width: 42ch;
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 41, 31, 0.72) 0%,
+      rgba(6, 41, 31, 0.88) 65%,
+      rgba(6, 41, 31, 0.96) 100%
+    );
   }
 }
-@media (max-width: 520px) {
-  .landing-page {
-    --space-page-x: 1.5rem;
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 2rem);
   }
+
   .hero {
-    padding-bottom: 32.5rem;
+    min-height: 82dvh;
+    padding: 7rem 0 3.75rem;
   }
-  .hero-actions {
-    align-items: stretch;
-    flex-direction: column;
+
+  .section-alabaster,
+  .section-mint,
+  .section-saffron {
+    padding: 4.25rem 0;
   }
-  .button {
-    width: 100%;
-  }
-  .market-card {
-    bottom: 3rem;
-    padding: 1.35rem;
-    width: calc(100% - 3rem);
-  }
-  .chart-wrap {
-    height: 7.5rem;
-  }
-  .feature-section {
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
-  }
-  .features article {
-    padding: 1.5rem;
-  }
-  .cta-section {
-    min-height: 20rem;
-    padding: 3.5rem 1.5rem 4rem;
-  }
-  .cta-section h2 {
-    max-width: none;
-  }
-  .cta-section .button {
-    min-width: 0;
-    width: 100%;
-    max-width: 22rem;
+
+  .curve-metrics {
+    grid-template-columns: 1fr;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .landing-page {
-    scroll-behavior: auto;
-  }
-  .button {
+  .cta-btn,
+  .seg-btn {
     transition: none;
   }
-  .button:hover,
-  .button:active {
-    transform: none;
-  }
-}
-</style>
-
-<style>
-.dark .landing-page {
-  --ink: #edf5f0;
-  --paper: #101923;
-  --hero-surface: #121f29;
-  --feature-surface: #172630;
-  --cta-surface: #3a2818;
-  --accent: #e89b4d;
-  --accent-deep: #e89b4d;
-  --accent-warm: #f5c78a;
-  --muted: #a6b6c3;
-  --card: #1b2f3c;
-  background: var(--paper);
-}
-.dark .landing-page .grid-lines {
-  background-image: linear-gradient(
-      rgba(180, 120, 60, 0.22) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(180, 120, 60, 0.22) 1px, transparent 1px);
-}
-.dark .landing-page .orb-one {
-  background: #3d2a1c;
-}
-.dark .landing-page .orb-two {
-  border-color: #3a2818;
-}
-.dark .landing-page .hero-copy > p:not(.trusted),
-.dark .landing-page .features p,
-.dark .landing-page .trusted {
-  color: var(--muted);
-  letter-spacing: 0.015em;
-  line-height: 1.75;
-  font-weight: 400;
-}
-.dark .landing-page .hero h1 em {
-  color: #f0b27a;
-}
-.dark .landing-page .button-primary {
-  background: var(--accent);
-  color: #10212a;
-}
-.dark .landing-page .button-primary:hover {
-  background: var(--accent-warm);
-}
-.dark .landing-page .button-primary:active {
-  background: #d4a05a;
-}
-.dark .landing-page .button-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: #314552;
-  color: #edf5f0;
-}
-.dark .landing-page .button-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: #456274;
-}
-.dark .landing-page .button:focus-visible {
-  outline-color: var(--accent);
-}
-.dark .landing-page .market-card {
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
-}
-.dark .landing-page .card-label,
-.dark .landing-page .card-change small,
-.dark .landing-page .chart-label,
-.dark .landing-page .positions {
-  color: #a0b1bf;
-}
-.dark .landing-page .leg-row {
-  background: rgba(0, 0, 0, 0.15);
-  border-color: #38505d;
-}
-.dark .landing-page .positions {
-  border-top-color: #38505d;
-}
-.dark .landing-page .cta-section .button-primary {
-  background: var(--accent);
-  color: #10212a;
-}
-.dark .landing-page .cta-section .button-primary:hover {
-  background: var(--accent-warm);
-}
-.dark .landing-page .cta-section .button:focus-visible {
-  outline-color: var(--accent);
-}
-.dark .landing-page .cta-section .section-kicker {
-  color: #f0b27a;
 }
 </style>
