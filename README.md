@@ -1,41 +1,44 @@
 # PaperTrade
-This is a simple trading simulator that allows you to test your trading strategies without putting any real money at risk. It is inspired by Sensibull papertrade, Tradingview papertrade, and tastyworks.
 
-<!-- 
-![PaperTrade CI](https://github.com/anandav/PaperTrade/actions/workflows/master_nse-papertrade-app.yml/badge.svg)
-[![Papertrade](https://github.com/anandav/PaperTrade/actions/workflows/master_nse-papertrade-app.yml/badge.svg)](https://github.com/anandav/PaperTrade/actions/workflows/master_nse-papertrade-app.yml) -->
+Trading simulator for rehearsing multi-leg NSE option strategies, equity baskets, and broker statement imports without risking real capital.
 
-## Server
-The server folder contains the Node/Express API code and runs on port 9090. To start it use `npm run dev` in the server folder.
+## API (`api/PaperTrade.Api`)
 
-## .NET API (`api/PaperTrade.Api`)
-An ASP.NET Core (.NET 10) port of the API runs on port 9090 by default (`launchSettings.json`).
+ASP.NET Core (.NET 10) API running on port `9090` by default (`launchSettings.json`).
+
 - Build: `cd api && dotnet build`
 - Test: `cd api && dotnet test`
-- Run: `cd api/PaperTrade.Api && dotnet run` (set `PORT=9091` if running alongside the Node server)
-- Config: Copy `api/PaperTrade.Api/.env.sample` to `api/PaperTrade.Api/.env` (or it falls back to `server/.env` outside production)
-- Docker Compose: `docker compose up` exposes the `api` service on port 9091 (`9091:9090`) alongside `server` (`9090:9090`) and `client` (`8080:8080`)
+- Run: `cd api/PaperTrade.Api && dotnet run`
+- Config: Copy `api/PaperTrade.Api/.env.sample` to `api/PaperTrade.Api/.env` and fill in your MongoDB Atlas connection string, `JWT_SECRET`, auth settings, and NSE endpoints. In production (`NODE_ENV=production` with `AZURE_KEY_VAULT_URL`), secrets are loaded from Azure Key Vault.
 
-## Client 
-The client folder contains SPA code and it's runs on port 8080. To start App use `npm run dev` in the client folder.
+## Client (`client/`)
 
-BSD and Linux users can run `npm run dev` from the application root directory to start both Client & Server.
+Vue 3 SPA running on port `8080`.
 
-## Backend 
-Web API uses MongoDB Atlas, change the connection string in the `.env` file to point to your MongoDB instance (not tested in local instances).
+- Install: `cd client && npm install`
+- Dev: `cd client && npm run dev`
+- Build: `cd client && npm run build`
+- Lint: `cd client && npm run lint`
 
- ## Build 
- Client build (npm run build) will build the app and move the dist to the '/server/public' folder.
+## Master Data Functions (`masterdata/MasterData.Functions`)
 
- ## Screenshot
+.NET 10 isolated Azure Functions timer job that refreshes static NSE datasets (`indices`, `fo_stocks`, `currency`, `lotsizes`, `equities`) into Cosmos DB for MongoDB.
 
- ![Screenshot](https://gitlab.com/anandav/PaperTrade/-/raw/master/Screenshot.png "Screenshot")
+- Build: `cd masterdata/MasterData.Functions && dotnet build`
+- Config: Copy `local.settings.sample.json` to `local.settings.json`
 
----
-> :warning: Required nodejs 16 LTS.
-> :warning: Make sure to rename `.env.sample` to `.env` files for both server and client
-> :warning: chagne the endpoint in server `.env` to get live update from NSE (Unfortunatily I can't share those API urls)
-> :warning: Change the endpoint in server's `.env` file to get live updates from NSE. (Unfortunately, I can't share those API URLs.)
-> :warning: Delete functionality won't ask for conformation, use 'double click' to delete.
+## Docker Compose
 
+```bash
+docker compose up
+```
 
+Exposes `client` on port `8080` and `api` on port `9090` (reading `api/PaperTrade.Api/.env`).
+
+## Legacy Node Server
+
+The retired Node/Express `server/` implementation and its deployment workflow are archived on the Git branch `archive/node-server`.
+
+## Screenshot
+
+![Screenshot](https://gitlab.com/anandav/PaperTrade/-/raw/master/Screenshot.png "Screenshot")

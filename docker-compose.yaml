@@ -1,21 +1,11 @@
 services:
   client:
-    build: 
+    build:
       context: ./client
       dockerfile: ./Dockerfile
     image: pt-client
     ports:
       - 8080:8080
-
-  server:
-    build:
-      context: ./server
-      dockerfile: ./Dockerfile
-    image: pt-server
-    ports:
-      - 9090:9090
-    env_file:
-      - ./server/.env
 
   api:
     build:
@@ -23,9 +13,9 @@ services:
       dockerfile: ./Dockerfile.production
     image: pt-api
     ports:
-      - 9091:9090
+      - 9090:9090
     env_file:
-      - ./server/.env
+      - ./api/PaperTrade.Api/.env
     environment:
       - NODE_ENV=development
       - PORT=9090

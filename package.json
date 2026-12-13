@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Do papertrade with out losing your capital. Inspired by Sensibull and Tradingview paper trades.",
   "main": "index.js",
-  "postinstall": "(cd server && npm install); (cd client && npm install)",
+  "postinstall": "cd client && npm install",
   "scripts": {
     "prebuild": "ls .",
-    "dev": "npm run dev --prefix ./client & npm run dev --prefix ./server",
-    "echo": "echo \"use `npm run dev` from both client and server folder \" && exit 1"
+    "dev": "dotnet run --project ./api/PaperTrade.Api & npm run dev --prefix ./client",
+    "echo": "echo \"use dotnet run in api/PaperTrade.Api and npm run dev in client\" && exit 1"
   },
   "repository": {
     "type": "git",

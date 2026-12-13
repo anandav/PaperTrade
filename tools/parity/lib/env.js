@@ -4,6 +4,7 @@ const path = require("path");
 const PARITY_DIR = path.resolve(__dirname, "..");
 const REPO_DIR = path.resolve(PARITY_DIR, "..", "..");
 const SERVER_DIR = path.join(REPO_DIR, "server");
+const API_DIR = path.join(REPO_DIR, "api", "PaperTrade.Api");
 const OUT_DIR = path.join(PARITY_DIR, "out");
 
 function parseEnvFile(file) {
@@ -31,9 +32,10 @@ function parseEnvFile(file) {
 }
 
 function loadEnv() {
+  const api = parseEnvFile(path.join(API_DIR, ".env"));
   const server = parseEnvFile(path.join(SERVER_DIR, ".env"));
   const local = parseEnvFile(path.join(PARITY_DIR, "local.env"));
-  const merged = { ...server, ...local };
+  const merged = { ...api, ...server, ...local };
   for (const [key, value] of Object.entries(merged)) {
     if (process.env[key] === undefined) {
       process.env[key] = value;
