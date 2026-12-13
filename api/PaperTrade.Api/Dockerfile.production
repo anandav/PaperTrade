@@ -3,10 +3,10 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY PaperTrade.Api.csproj ./
-RUN dotnet restore -r linux-x64
+RUN dotnet restore -r linux-x64 -p:SelfContained=false -p:PublishReadyToRun=true
 
 COPY . .
-RUN dotnet publish PaperTrade.Api.csproj -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -p:DebugType=none -p:DebugSymbols=false -o /app/publish --no-restore
+RUN dotnet publish PaperTrade.Api.csproj -c Release -r linux-x64 -p:SelfContained=false -p:PublishReadyToRun=true -p:DebugType=none -p:DebugSymbols=false -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS runtime
 
