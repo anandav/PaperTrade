@@ -1,11 +1,17 @@
 using System.Text;
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Bson;
 using PaperTrade.Api.Auth;
+using PaperTrade.Api.Common;
 using PaperTrade.Api.Config;
+using PaperTrade.Api.Data;
+using PaperTrade.Api.Endpoints;
 
 namespace PaperTrade.Api.Tests;
 
@@ -96,8 +102,51 @@ public class AuthTests
     [InlineData("/dataa", false)]
     [InlineData("/auth/b2c/refresh", false)]
     [InlineData("/api-docs", false)]
+    [InlineData("/health", false)]
     public void Protected_paths_match_express_mounts(string path, bool expected) =>
         Assert.Equal(expected, NodeJwt.IsProtected(new PathString(path)));
+
+    [Fact]
+    public async Task Health_endpoint_returns_ok_without_authentication()
+    {
+        var config = new AppConfig
+        {
+            JwtSecret = "health-test-secret",
+            DbConnectionString = "mongodb://127.0.0.1:27017/test",
+        };
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.Logging.ClearProviders();
+        builder.Services.AddSingleton(config);
+        builder.Services.AddSingleton(new MongoContext(config));
+        builder.Services.ConfigureHttpJsonOptions(o => JsonDefaults.Configure(o.SerializerOptions));
+        builder.Services.AddNodeJwt(config);
+
+        var app = builder.Build();
+        app.UseMiddleware<ErrorHandlingMiddleware>();
+        app.UseMiddleware<AuthGateMiddleware>();
+        app.UseRouting();
+        app.MapHealthEndpoints();
+        app.UseEndpoints(_ => { });
+        var pipeline = ((IApplicationBuilder)app).Build();
+
+        async Task<(int Status, string Body)> SendAsync(string method)
+        {
+            var ctx = new DefaultHttpContext { RequestServices = app.Services };
+            ctx.Request.Method = method;
+            ctx.Request.Path = "/health";
+            var ms = new MemoryStream();
+            ctx.Response.Body = ms;
+            await pipeline(ctx);
+            return (ctx.Response.StatusCode, Encoding.UTF8.GetString(ms.ToArray()));
+        }
+
+        var get = await SendAsync("GET");
+        Assert.Equal(200, get.Status);
+        Assert.Equal("{\"status\":\"ok\"}", get.Body);
+
+        var head = await SendAsync("HEAD");
+        Assert.Equal(200, head.Status);
+    }
 
     private static string Payload(string token) => Encoding.UTF8.GetString(Base64UrlEncoder.DecodeBytes(token.Split('.')[1]));
 }

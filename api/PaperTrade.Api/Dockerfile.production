@@ -3,12 +3,12 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY PaperTrade.Api.csproj ./
-RUN dotnet restore
+RUN dotnet restore -r linux-x64
 
 COPY . .
-RUN dotnet publish PaperTrade.Api.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish PaperTrade.Api.csproj -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -p:DebugType=none -p:DebugSymbols=false -o /app/publish --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS runtime
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ COPY --from=build --chown=$APP_UID:$APP_UID /app/publish ./
 
 ENV PORT=9090
 ENV NODE_ENV=production
-ENV ASPNETCORE_HTTP_PORTS=9090
+ENV ASPNETCORE_HTTP_PORTS=
 
 EXPOSE 9090
 

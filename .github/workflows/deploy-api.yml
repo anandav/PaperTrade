@@ -70,3 +70,65 @@ jobs:
         registryUrl: registry.digitalocean.com
         registryUsername: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
         registryPassword: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+
+    - name: Configure health probes
+      if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      run: |
+        az config set extension.use_dynamic_install=yes_without_prompt
+        az containerapp show \
+          --name ${{ env.CONTAINER_APP_NAME }} \
+          --resource-group ${{ env.RESOURCE_GROUP }} \
+          --output json > /tmp/containerapp.json
+        if python3 - <<'PY'
+        import json, sys
+        with open("/tmp/containerapp.json") as f:
+            app = json.load(f)
+        template = app["properties"]["template"]
+        container = template["containers"][0]
+        desired = [
+            {
+                "type": "Startup",
+                "httpGet": {"path": "/health", "port": 9090, "scheme": "HTTP"},
+                "initialDelaySeconds": 1,
+                "periodSeconds": 1,
+                "timeoutSeconds": 2,
+                "failureThreshold": 10,
+                "successThreshold": 1,
+            },
+            {
+                "type": "Readiness",
+                "httpGet": {"path": "/health", "port": 9090, "scheme": "HTTP"},
+                "periodSeconds": 2,
+                "timeoutSeconds": 2,
+                "failureThreshold": 3,
+                "successThreshold": 1,
+            },
+        ]
+        existing = container.get("probes") or []
+        def norm(probes):
+            out = {}
+            for p in probes:
+                hg = p.get("httpGet") or {}
+                out[p.get("type")] = (
+                    hg.get("path"),
+                    hg.get("port"),
+                    p.get("periodSeconds"),
+                    p.get("failureThreshold"),
+                )
+            return out
+        if norm(existing) == norm(desired):
+            sys.exit(1)
+        if "resources" in container and isinstance(container["resources"], dict):
+            container["resources"].pop("ephemeralStorage", None)
+        container["probes"] = desired
+        patch = {"properties": {"template": {"containers": template["containers"]}}}
+        with open("/tmp/probes.yaml", "w") as out:
+            json.dump(patch, out)
+        sys.exit(0)
+        PY
+        then
+          az containerapp update \
+            --name ${{ env.CONTAINER_APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --yaml /tmp/probes.yaml
+        fi

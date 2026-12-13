@@ -36,8 +36,6 @@ try
         throw new InvalidOperationException("Database connection string not provided");
     }
     mongo = new MongoContext(config);
-    await mongo.PingAsync();
-    bootLogger.LogInformation("MongoDB connected");
 }
 catch (Exception ex)
 {
@@ -73,7 +71,6 @@ builder.Services.AddSingleton(config);
 builder.Services.AddSingleton(mongo);
 builder.Services.AddSingleton<MasterDataContext>();
 builder.Services.AddSingleton<MasterDataService>();
-builder.Services.AddHostedService(sp => sp.GetRequiredService<MasterDataService>());
 builder.Services.AddSingleton<TtlCache>();
 builder.Services.AddSingleton<NseClient>();
 builder.Services.AddSingleton<EquityQuotes>();
@@ -118,6 +115,7 @@ app.Use((context, next) =>
 });
 
 app.MapGet("/", () => Results.Redirect("/api-docs"));
+app.MapHealthEndpoints();
 app.MapAuthEndpoints();
 app.MapStrategyEndpoints();
 app.MapPortfolioEndpoints();
@@ -133,10 +131,44 @@ app.UseEndpoints(_ => { });
 
 app.Run(_ => throw new ApiException(StatusCodes.Status404NotFound, "Not Found"));
 
+static async Task WarmMongoAsync(MongoContext mongoContext, ILogger logger, CancellationToken cancellationToken)
+{
+    try
+    {
+        await mongoContext.PingAsync(cancellationToken);
+        logger.LogInformation("MongoDB connected");
+    }
+    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+    {
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "MongoDB connection check failed");
+    }
+}
+
+static async Task WarmMasterDataAsync(MasterDataService masterDataService, ILogger logger, CancellationToken cancellationToken)
+{
+    try
+    {
+        await masterDataService.StartAsync(cancellationToken);
+    }
+    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+    {
+    }
+    catch (Exception ex)
+    {
+        logger.LogWarning(ex, "Master data warmup failed");
+    }
+}
+
+var masterData = app.Services.GetRequiredService<MasterDataService>();
 app.Lifetime.ApplicationStarted.Register(() =>
 {
     app.Logger.LogInformation("Service Started on port {Port}", config.Port);
     app.Logger.LogInformation("Environment: {Environment}", config.NodeEnv);
+    _ = WarmMongoAsync(mongo, app.Logger, app.Lifetime.ApplicationStopping);
+    _ = WarmMasterDataAsync(masterData, app.Logger, app.Lifetime.ApplicationStopping);
 });
 
 await app.RunAsync();
