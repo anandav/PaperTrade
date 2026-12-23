@@ -83,16 +83,27 @@ export const ALLOCATION_MODES = [
 
 const EPSILON = 1e-9;
 
+function marketPrice(item) {
+  const ltp = Number(item.lasttradedprice);
+  if (ltp > 0) {
+    return ltp;
+  }
+  const price = Number(item.price);
+  return price > 0 ? price : 0;
+}
+
 function holding(item) {
   const holdQty = Number(item.holdqty) > 0 ? Math.floor(Number(item.holdqty)) : 0;
   const holdAvg = holdQty && Number(item.avgprice) > 0 ? Number(item.avgprice) : 0;
-  const price = Number(item.price) || 0;
-  const held = holdAvg > 0 && price > 0;
+  const ltp = marketPrice(item);
+  const held = holdAvg > 0 && ltp > 0;
   return {
     holdQty,
     holdAvg,
-    pnl: held ? (price - holdAvg) * holdQty : 0,
-    pnlPercent: held ? ((price - holdAvg) / holdAvg) * 100 : 0,
+    marketPrice: ltp,
+    held,
+    pnl: held ? (ltp - holdAvg) * holdQty : 0,
+    pnlPercent: held ? ((ltp - holdAvg) / holdAvg) * 100 : 0,
   };
 }
 
@@ -165,12 +176,11 @@ export function computeSplit(amount, items, useLeftover, mode = "equal") {
     const qty = counted ? shares[item.symbol] : 0;
     const cost = qty * (Number(item.price) || 0);
     const target = counted ? targets[item.symbol] : 0;
-    const { holdQty, holdAvg, pnl, pnlPercent } = holding(item);
+    const { holdQty, holdAvg, marketPrice: ltp, held, pnl, pnlPercent } = holding(item);
     const invested = holdQty * holdAvg;
     const finalQty = holdQty + qty;
     const finalAvg = finalQty ? (invested + cost) / finalQty : 0;
-    const price = Number(item.price) || 0;
-    const afterHeld = holdQty > 0 && finalAvg > 0 && price > 0;
+    const afterHeld = holdAvg > 0 && finalAvg > 0 && ltp > 0;
     return {
       ...item,
       counted,
@@ -180,13 +190,16 @@ export function computeSplit(amount, items, useLeftover, mode = "equal") {
       diff: counted ? cost - target : 0,
       holdQty,
       holdAvg,
+      marketPrice: ltp,
+      hasPnl: held,
       pnl,
       pnlPercent,
       invested,
       finalQty,
       finalAvg,
-      finalPnl: afterHeld ? (price - finalAvg) * finalQty : 0,
-      finalPnlPercent: afterHeld ? ((price - finalAvg) / finalAvg) * 100 : 0,
+      hasFinalPnl: afterHeld,
+      finalPnl: afterHeld ? (ltp - finalAvg) * finalQty : 0,
+      finalPnlPercent: afterHeld ? ((ltp - finalAvg) / finalAvg) * 100 : 0,
     };
   });
 

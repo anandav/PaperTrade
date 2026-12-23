@@ -158,7 +158,7 @@
             </div>
             <div class="table-cell px-1 py-2 grp-now">
               <span
-                v-if="row.holdAvg && row.price > 0"
+                v-if="row.hasPnl"
                 class="tooltip"
                 :class="{
                   'text-green-700 dark:text-green-400': row.pnlPercent > 0,
@@ -210,7 +210,7 @@
             </div>
             <div class="table-cell px-1 py-2 grp-after">
               <span
-                v-if="row.holdQty && row.finalAvg && row.price > 0"
+                v-if="row.hasFinalPnl"
                 class="tooltip"
                 :class="{
                   'text-green-700 dark:text-green-400': row.finalPnlPercent > 0,
@@ -309,14 +309,14 @@ const COLUMNS = [
   { key: "held", label: "Held Qty", group: "now", groupLabel: "Now", tip: "Shares you already own", value: (r) => r.holdQty || null },
   { key: "avg", label: "Avg Price", group: "now", tip: "Your average buy price so far", value: (r) => r.holdAvg || null },
   { key: "ltp", label: "LTP", group: "now", tip: "Last traded price on NSE. Edit the row to set it by hand", value: (r) => r.lasttradedprice || null },
-  { key: "pnl", label: "P&L %", group: "now", tip: "Profit or loss on shares held, at Buy Price", value: (r) => (r.holdAvg && r.price > 0 ? r.pnlPercent : null) },
+  { key: "pnl", label: "P&L %", group: "now", tip: "Profit or loss on shares held, at LTP (or Buy Price if LTP is empty)", value: (r) => (r.hasPnl ? r.pnlPercent : null) },
   { key: "qty", label: "Buy Qty", group: "buy", groupLabel: "This buy", tip: "New shares to buy with this plan", value: (r) => (r.counted ? r.qty : null) },
   { key: "price", label: "Buy Price", group: "buy", tip: "Price you plan to buy at. Starts as LTP, edit it for a limit price", value: (r) => r.price || null },
   { key: "cost", label: "Buy Amount", group: "buy", tip: "Buy Qty x Buy Price", value: (r) => (r.counted ? r.cost : null) },
   { key: "diff", label: "vs Target", group: "buy", tip: "Buy Amount minus this stock share of the plan amount. Negative means under target because only whole shares can be bought", value: (r) => (r.counted ? r.diff : null) },
   { key: "finalQty", label: "Total Qty", group: "after", groupLabel: "After", tip: "Held + Buy Qty", value: (r) => r.finalQty || null },
   { key: "finalAvg", label: "New Avg", group: "after", tip: "Average price after this buy", value: (r) => r.finalAvg || null },
-  { key: "finalPnl", label: "P&L %", group: "after", tip: "Profit or loss on Total Qty at New Avg, at Buy Price. Compare with P&L % under Now to see how much this buy averages", value: (r) => (r.holdQty && r.finalAvg && r.price > 0 ? r.finalPnlPercent : null) },
+  { key: "finalPnl", label: "P&L %", group: "after", tip: "Profit or loss on Total Qty at New Avg, at LTP (or Buy Price if LTP is empty). Compare with P&L % under Now to see how much this buy averages", value: (r) => (r.hasFinalPnl ? r.finalPnlPercent : null) },
 ];
 
 const SYMBOL_COLUMN = { key: "symbol", label: "Symbol", value: (r) => r.symbol };
